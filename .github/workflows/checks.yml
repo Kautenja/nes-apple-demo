@@ -15,4 +15,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Check documentation and project metadata
-        run: python3 scripts/check_repository.py
+        run: ./main.sh check

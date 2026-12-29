@@ -25,13 +25,12 @@ From the repository root, run these checks with Git and Python 3.9 or newer.
 No Xcode installation or Python packages are needed.
 
 ```sh
-python3 scripts/check_repository.py
-git diff --check
-git diff --cached --check
+./main.sh check
 ```
 
-The script checks local Markdown file links, documentation whitespace,
-asset catalog JSON and property lists. The manual **Repository checks**
+The command checks Bash syntax, staged and unstaged Git whitespace,
+local Markdown links, documentation whitespace, asset catalog JSON and
+property lists. The manual **Repository checks**
 workflow runs the same script on GitHub. These checks do not compile or
 launch the app.
 

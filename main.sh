@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")"
+root="$PWD"
+project=nesSwift.xcodeproj
+derived="$root/.build/DerivedData"
+demos=(ChaosCartridge BitCrusher Orbit16)
+
+usage() {
+    cat <<'EOF'
+Usage: ./main.sh <command> [options]
+
+  check                  Check repository files and Git whitespace without Xcode
+  open                   Open the project in Xcode
+  build [Debug|Release]  Build the iOS Simulator app (default Debug)
+  run [demo]             Build Debug, install and launch on a booted simulator
+  test                   Build the macOS CLI and step each bundled demo once
+  clean                  Remove only .build/DerivedData
+  help                   Show this help
+
+Demo names: ChaosCartridge (default), BitCrusher, Orbit16
+Set SIMULATOR_UDID to select a specific booted simulator.
+Set IPHONEOS_DEPLOYMENT_TARGET to override the simulator default of 17.0.
+EOF
+}
+
+usage_error() {
+    printf 'Error: %s\nRun ./main.sh help for usage.\n' "$1" >&2
+    exit 2
+}
+
+build_simulator() {
+    xcodebuild -project "$project" -scheme "NES Emulator iOS" \
+        -configuration "$1" -destination "generic/platform=iOS Simulator" \
+        -derivedDataPath "$derived" \
+        "IPHONEOS_DEPLOYMENT_TARGET=${IPHONEOS_DEPLOYMENT_TARGET:-17.0}" build
+}
+
+run_demo() {
+    local demo="$1" device="${SIMULATOR_UDID:-booted}" identifier
+    local app="$derived/Build/Products/Debug-iphonesimulator/NES Emulator.app"
+    case "$demo" in
+        ChaosCartridge|BitCrusher|Orbit16) ;;
+        *) usage_error "Unknown demo: $demo" ;;
+    esac
+
+    build_simulator Debug
+    identifier=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")
+    xcrun simctl install "$device" "$app"
+    xcrun simctl launch --terminate-running-process "$device" "$identifier" -Demo "$demo"
+}
+
+test_demos() {
+    local demo
+    xcodebuild -project "$project" -scheme nesSwift -configuration Debug \
+        -destination 'platform=macOS' -derivedDataPath "$derived" \
+        CODE_SIGNING_ALLOWED=NO build
+    for demo in "${demos[@]}"; do
+        printf 'Stepping %s\n' "$demo"
+        "$derived/Build/Products/Debug/nesSwift" "$root/ROMs/$demo.nes"
+    done
+}
+
+case "${1:-help}" in
+    build|run) (( $# <= 2 )) || usage_error "Too many arguments for $1" ;;
+    *) (( $# <= 1 )) || usage_error "Unexpected argument: $2" ;;
+esac
+
+case "${1:-help}" in
+    help|-h|--help) usage ;;
+    check)
+        bash -n main.sh
+        python3 scripts/check_repository.py
+        git diff --check
+        git diff --cached --check
+        ;;
+    open) open "$project" ;;
+    build)
+        case "${2-Debug}" in
+            Debug|Release) build_simulator "${2-Debug}" ;;
+            *) usage_error "Expected Debug or Release" ;;
+        esac
+        ;;
+    run) run_demo "${2-ChaosCartridge}" ;;
+    test) test_demos ;;
+    clean)
+        [[ ! -L .build ]] || usage_error "Refusing to clean through a .build symlink"
+        rm -rf -- "$derived"
+        ;;
+    *) usage_error "Unknown command: $1" ;;
+esac

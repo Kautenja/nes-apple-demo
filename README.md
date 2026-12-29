@@ -37,6 +37,22 @@ save files local. Do not attach game images to issues or pull requests.
 
 ## Development
 
+From the repository root, use [main.sh](main.sh) for local development.
+
+```sh
+./main.sh help
+./main.sh check
+./main.sh build Release
+./main.sh run Orbit16
+./main.sh test
+```
+
+Build, run and test require Xcode on macOS. The simulator build defaults
+to Debug with an iOS 17.0 deployment target. Boot a simulator before
+running the app. Set `SIMULATOR_UDID` to select one if several are running.
+The smoke test uses the macOS command-line target to step each bundled
+demo for one frame. It does not check rendered pixels or touch controls.
+
 See [Contributing](CONTRIBUTING.md) for repository checks and style guides.
 The [architecture overview](docs/architecture.md) traces input, emulation
 and rendering across the three languages.
