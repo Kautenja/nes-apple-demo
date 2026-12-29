@@ -1,26 +1,45 @@
 # nes-iOS
 
-![IMG_0820](https://user-images.githubusercontent.com/2184469/58431766-f666ba80-8074-11e9-9d5e-4e58a4d1f787.png)
+A Nintendo Entertainment System emulator for iOS. The Swift and UIKit app
+displays the console screen and handles touch controls. An Objective-C++
+bridge connects it to a C++ emulator adapted from
+[nes-py](https://github.com/Kautenja/nes-py).
 
-An NES emulator for iOS based on the [nes-py](https://github.com/Kautenja/nes-py) emulation system.
+## Explore the project
 
-# Usage
+Open `nesSwift.xcodeproj` in Xcode on macOS and select the
+`NES Emulator iOS` target. The project specifies Swift 5 and GNU C++14.
+Compatibility with current Xcode and iOS versions is unverified.
 
-Download the repository and open the Xcode project using Xcode > 10.
-No additional frameworks (i.e., Cocoa pods, carthage repositories, or 
-swift packages) are necessary to build and install the code.
+Start with [GameViewController.swift](NES%20Emulator%20iOS/GameViewController.swift)
+to follow a button press or frame update. At launch, `loadGame()` looks
+up a cartridge by name in the application bundle. Check the target's
+Copy Bundle Resources phase if a file exists on disk but lookup fails.
 
-# Compatibility
+## Cartridge support
 
-[nes-py](https://github.com/Kautenja/nes-py) implements some, but not 
-all, of the cartridge mappers required to run certain ROMs. You can 
-check the compatibility for each ROM in the following
-[list](https://github.com/Kautenja/nes-py/blob/master/nesmapper.txt).
+The [local mapper factory](nesSwift/nes/src/mapper.cpp) selects one of four
+implementations. A matching mapper alone does not guarantee a game will run.
 
-# Disclaimer
+| iNES mapper | Implementation |
+| ----------- | -------------- |
+| 0           | NROM           |
+| 1           | SxROM          |
+| 2           | UxROM          |
+| 3           | CNROM          |
 
-**This project is provided for educational purposes only. It is not
-affiliated with and has not been approved by Nintendo.** Furthermore,
-arbitrary code execution is forbidden in iOS AppStore apps so this 
-project is provided open-source only with no immediate plans for 
-publication on the AppStore or through other means (i.e., Jailbreak).
+Use cartridge images you have permission to use. Keep personal ROMs and
+save files local. Do not attach game images to issues or pull requests.
+
+## Development
+
+See [Contributing](CONTRIBUTING.md) for repository checks and style guides.
+The [architecture overview](docs/architecture.md) traces input, emulation
+and rendering across the three languages.
+
+## License
+
+The emulator source is available under the [MIT License](LICENSE).
+Cartridge images are separate from the emulator source. Check the
+license supplied with each cartridge before redistributing it.
+This educational project is independent of Nintendo.

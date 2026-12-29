@@ -1,0 +1,41 @@
+# macOS and editor state
+.DS_Store
+*.swp
+*~
+
+# Preserve shared Xcode projects, workspaces and schemes.
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.build/
+*.xcarchive
+*.xcresult
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# Local configuration and signing material
+.env
+.env.*
+!.env.example
+*.local.xcconfig
+*.mobileprovision
+*.p12
+*.p8
+*.pfx
+*.key
+*.pem
+
+# Local cartridges and save data.
+*.[nN][eE][sS]
+*.fds
+*.sav
+*.srm
+*.state
+
+# Bundled demos referenced by the Xcode project
+!/ROMs/BitCrusher.nes
+!/ROMs/ChaosCartridge.nes
+!/ROMs/Orbit16.nes
+!/ROMs/LicenseRef-RackNES-Cartridge.txt
