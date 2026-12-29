@@ -9,7 +9,11 @@ bridge connects it to a C++ emulator adapted from
 
 Open `nesSwift.xcodeproj` in Xcode on macOS and select the
 `NES Emulator iOS` target. The project specifies Swift 5 and GNU C++14.
-Compatibility with current Xcode and iOS versions is unverified.
+For Xcode 27.3, override the iOS deployment target to 15.0 or later
+when building for the simulator.
+
+The app opens **Chaos Cartridge**. See the [RackNES demos](ROMs/README.md)
+for controls and instructions to switch to Bit Crusher or Orbit 16.
 
 Start with [GameViewController.swift](NES%20Emulator%20iOS/GameViewController.swift)
 to follow a button press or frame update. At launch, `loadGame()` looks

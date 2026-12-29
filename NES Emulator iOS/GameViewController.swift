@@ -84,13 +84,12 @@ class GameViewController: UIViewController {
 
     /// Load a new game into the system from a ROM file.
     func loadGame() {
-        // try to load the dummy ROM from the bundle
-        if let romPath = Bundle.main.path(forResource: "super-mario-bros", ofType: "nes") {
-            emulator = NESEmulator(romPath: romPath)
-        } else {
-            print("ROM path broken")
-            return
+        let demo = UserDefaults.standard.string(forKey: "Demo")
+        let requestedPath = demo.flatMap { Bundle.main.path(forResource: $0, ofType: "nes") }
+        guard let path = requestedPath ?? Bundle.main.path(forResource: "ChaosCartridge", ofType: "nes") else {
+            fatalError("Missing bundled ChaosCartridge.nes")
         }
+        emulator = NESEmulator(romPath: path)
         emulator.reset()
         // try to create a CGContext wrapped around the NES screen buffer
         guard let _context = CGContext(data: emulator.getScreenBuffer()!,
