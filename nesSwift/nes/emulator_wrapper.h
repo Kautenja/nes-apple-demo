@@ -54,7 +54,16 @@
 /// Reset the emulator to its default state
 - (void)reset;
 
-/// Perform a step on the emulator.
+/// Sample rate in Hz and nominal NTSC frame duration in seconds.
+@property (class, readonly) double audioSampleRate;
+@property (class, readonly) double frameDuration;
+
+/// Signed mono PCM for the last step. The pointer is borrowed until deallocation.
+/// Consume audioSampleCount samples before stepping, resetting or restoring.
+@property (readonly, nonatomic) const int16_t * _Nonnull audioSamples;
+@property (readonly, nonatomic) NSUInteger audioSampleCount;
+
+/// Run one frame, replacing the previous PCM block even if it was never read.
 - (void)step;
 
 /// Backup the current emulator state.

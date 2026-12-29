@@ -4,36 +4,51 @@
 //
 //  Copyright (c) 2019 Christian Kauten. All rights reserved.
 //
+//  Pattern-fetch state adapted from nes-py 301da52f7f75de38 (MIT).
+//  See docs/licenses/THIRD-PARTY.txt for provenance.
+//
 
-#ifndef PPU_HPP
-#define PPU_HPP
+#ifndef NES_PPU_HPP
+#define NES_PPU_HPP
 
-#include "common.hpp"
 #include "picture_bus.hpp"
-#include "main_bus.hpp"
+#include <array>
+#include <functional>
+#include <string>
+
+namespace NES {
 
 /// The number of visible scan lines (i.e., the height of the screen)
-const int VISIBLE_SCANLINES = 240;
+static constexpr int VISIBLE_SCANLINES = 240;
 /// The number of visible dots per scan line (i.e., the width of the screen)
-const int SCANLINE_VISIBLE_DOTS = 256;
+static constexpr int SCANLINE_VISIBLE_DOTS = 256;
 /// The number of cycles per scanline
-const int SCANLINE_CYCLE_LENGTH = 341;
-/// The last cycle of a scan line
-const int SCANLINE_END_CYCLE = 341;
+static constexpr int SCANLINE_CYCLE_LENGTH = 341;
+/// The last cycle of a scan line (changed from 340 to fix render glitch)
+static constexpr int SCANLINE_END_CYCLE = 341;
 /// The last scanline per frame
-const int FRAME_END_SCANLINE = 261;
+static constexpr int FRAME_END_SCANLINE = 261;
 
-/// The Picture Processing Unit (PPU) for the NES
-class PPU {
-
-private:
-    /// The callback to fire when entering vertical blanking mode
-    std::function<void(void)> vblank_callback;
+/// Only the pipeline and OAM belong to a snapshot. Keep callbacks, the
+/// display buffers in the live machine.
+class PPUState {
+ protected:
     /// The OAM memory (sprites)
-    std::vector<NES_Byte> sprite_memory;
+    std::vector<NES_Byte> sprite_memory = std::vector<NES_Byte>(64 * 4);
     /// OAM memory (sprites) for the next scanline
     std::vector<NES_Byte> scanline_sprites;
 
+    /// Pattern bytes already fetched for CHR-latch mappers. These bytes must
+    /// survive a snapshot: rereading CHR could observe a different bank.
+    bool latch_background_valid = false;
+    NES_Address latch_background_address = 0;
+    NES_Byte latch_background_page = 0;
+    NES_Byte latch_background_low = 0;
+    NES_Byte latch_background_high = 0;
+    std::array<NES_Byte, 16> latch_sprite_patterns = {};
+
+    /// Sprite pattern addresses captured for the timed MMC3 fetch slots.
+    std::array<NES_Address, 8> irq_sprite_addresses = {};
     /// The current pipeline state of the PPU
     enum State {
         PRE_RENDER,
@@ -98,14 +113,31 @@ private:
     /// The value to increment the data address by
     NES_Address data_address_increment;
 
+ public:
+    PPUState() { scanline_sprites.reserve(8); }
+};
+
+class PPU : public PPUState {
+ private:
+    /// The callback to fire when entering vertical blanking mode
+    Callback vblank_callback;
+    /// Fetch selected sprite rows in OAM order, including covered/hidden rows.
+    void fetch_latched_sprite_patterns(PictureBus& bus);
+
+    void clock_mapper_address(PictureBus& bus);
+
     /// The internal screen data structure as a vector representation of a
     /// matrix of height matching the visible scans lines and width matching
-    /// the number of visible scan line dots
-    NES_Pixel screen[VISIBLE_SCANLINES][SCANLINE_VISIBLE_DOTS];
+    /// the number of visible scan line dots. the data type is 8-bit NES pixel
+    /// index corresponding to a value in the NES palette
+    NES_Byte nes_pixels[VISIBLE_SCANLINES][SCANLINE_VISIBLE_DOTS] = {};
+    NES_Pixel screen[VISIBLE_SCANLINES][SCANLINE_VISIBLE_DOTS] = {};
 
-public:
-    /// Initialize a new PPU.
-    PPU() : sprite_memory(64 * 4) { };
+ public:
+    /// A completed CPU PPUADDR write drives the external address bus.
+    void observe_cpu_address(PictureBus& bus) {
+        if (is_first_write) bus.observe_address(data_address);
+    }
 
     /// Perform a single cycle on the PPU.
     void cycle(PictureBus& bus);
@@ -114,7 +146,10 @@ public:
     void reset();
 
     /// Set the interrupt callback for the CPU.
-    inline void set_interrupt_callback(std::function<void(void)> cb) { vblank_callback = cb; };
+    ///
+    /// @param cb the callback for handling interrupts from the PPU
+    ///
+    inline void set_interrupt_callback(Callback cb) { vblank_callback = cb; }
 
     /// TODO: doc
     void do_DMA(const NES_Byte* page_ptr);
@@ -158,23 +193,39 @@ public:
     ///
     /// @param address the new OAM data address
     ///
-    inline void set_OAM_address(NES_Byte address) { sprite_data_address = address; };
+    inline void set_OAM_address(NES_Byte address) {
+        sprite_data_address = address;
+    }
 
     /// Read a byte from OAM memory at the sprite data address.
     ///
     /// @return the byte at the given address in OAM memory
     ///
-    inline NES_Byte get_OAM_data() { return sprite_memory[sprite_data_address]; };
+    inline NES_Byte get_OAM_data() const {
+        return sprite_memory[sprite_data_address];
+    }
 
     /// Write a byte to OAM memory at the sprite data address.
     ///
     /// @param value the byte to write to the given address
     ///
-    inline void set_OAM_data(NES_Byte value) { sprite_memory[sprite_data_address++] = value; };
+    inline void set_OAM_data(NES_Byte value) {
+        sprite_memory[sprite_data_address++] = value;
+    }
+
+    /// Read-only diagnostic view; sample at frame completion on the engine thread.
+    inline const NES_Byte* get_palette_buffer() const { return *nes_pixels; }
+
+    /// True for the three PPU dots following publication of a complete frame.
+    /// A caller stepping three dots per CPU cycle observes this exactly once.
+    inline bool is_video_frame_complete() const {
+        return pipeline_state == PRE_RENDER && cycles >= 1 && cycles <= 3;
+    }
 
     /// Return a pointer to the screen buffer.
-    inline NES_Pixel* get_screen_buffer() { return *screen; };
-
+    inline NES_Pixel* get_screen_buffer() { return *screen; }
 };
 
-#endif // PPU_HPP
+}  // namespace NES
+
+#endif  // NES_PPU_HPP

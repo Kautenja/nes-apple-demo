@@ -5,16 +5,57 @@
 //  Copyright (c) 2019 Christian Kauten. All rights reserved.
 //
 
-#ifndef COMMON_HPP
-#define COMMON_HPP
+#ifndef NES_COMMON_HPP
+#define NES_COMMON_HPP
 
+// resolve an issue with MSVC overflow during compilation (Windows)
+#define _CRT_DECLARE_NONSTDC_NAMES 0
 #include <cstdint>
+#include <functional>
+
+/// a NOP debugging statement
+#define NES_DEBUG(x) do {} while (0)
+/// the actual debugging statement
+// #include <iostream>
+// #define NES_DEBUG(x) do { std::cerr << x << std::endl; } while (0)
+
+namespace NES {
 
 /// A shortcut for a byte
-using NES_Byte = uint8_t;
+typedef uint8_t NES_Byte;
 /// A shortcut for a memory address (16-bit)
-using NES_Address = uint16_t;
+typedef uint16_t NES_Address;
 /// A shortcut for a single pixel in memory
-using NES_Pixel = uint32_t;
+typedef uint32_t NES_Pixel;
+/// a type definition for a basic callback method
+typedef std::function<void(void)> Callback;
 
-#endif // COMMON_HPP
+/// The number of cycles per frame on the NES
+static constexpr uint64_t CYCLES_PER_FRAME = 29781;
+/// The default clock rate of the NES
+/// NTSC CPU cycles per second, approximately 60.1 frames per second.
+static constexpr uint64_t CLOCK_RATE = 1789773;
+
+/// Accumulate in sample-rate units so integral Hz and host rates give exact
+/// one-second totals. Preserve fractional phase across sample-rate changes.
+class CycleScheduler {
+ private:
+    double remainder = 0;
+    double previous_rate = 0;
+
+ public:
+    unsigned advance(uint64_t clock_hz, double sample_rate) {
+        if (sample_rate != previous_rate) {
+            if (previous_rate) remainder *= sample_rate / previous_rate;
+            previous_rate = sample_rate;
+        }
+        remainder += clock_hz;
+        const unsigned count = static_cast<unsigned>(remainder / sample_rate);
+        remainder -= count * sample_rate;
+        return count;
+    }
+};
+
+}  // namespace NES
+
+#endif  // NES_COMMON_HPP

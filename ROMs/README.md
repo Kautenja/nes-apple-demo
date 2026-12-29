@@ -10,7 +10,7 @@ run `python3 ROMs/launcher/build.py` from the repository root to rebuild
 
 ## Cartridge support
 
-The app bundles seven mapper 0 demos. Use the file stem as the launch name.
+The app bundles seven NROM demos and two MMC3 games.
 
 | Demo              | Launch name       |
 | ----------------- | ----------------- |
@@ -21,16 +21,18 @@ The app bundles seven mapper 0 demos. Use the file stem as the launch name.
 | Orbit 16          | `Orbit16`         |
 | Pulse Bay         | `PulseBay`        |
 | Radio 1985        | `Radio1985`       |
+| Raster Dreams     | `RasterDreams`    |
+| Trash Dash        | `TrashDash`       |
 
-Three ROMs are available in the repository only. `RasterDreams.nes` and
-`TrashDash.nes` require mapper 4 (MMC3), which this core does not support.
-`Launcher.nes` relies on RackNES to populate the menu and load selections.
+Only `Launcher.nes` stays outside the app. It relies on the RackNES host to
+populate its menu and load selections.
 
 ## Playing a demo
 
-Open the controller menu to select a demo. **Restart** reloads the selected demo. **Pause** and
-**Resume** stop and start emulation. The emulator displays these demos
-without audio.
+Open the controller menu to select a demo. **Restart** reloads it.
+**Pause** stops both picture and sound. The speaker button lets you mute
+audio while playing. **Pulse Bay** starts silent. Hold a note to hear it.
+In **Noise Department**, press **A** to trigger a sound.
 
 In **Chaos Cartridge**, press **A** to freeze or resume the animation.
 Press **Left** or **Right** to switch engines.

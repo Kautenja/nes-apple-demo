@@ -2,6 +2,8 @@
 // Copyright © 2019 Kautenja. All rights reserved.
 
 import SwiftUI
+import AVFAudio
+import Combine
 
 enum Pad: UInt8 {
     case a = 1, b = 2, select = 4, start = 8, up = 16, down = 32, left = 64, right = 128
@@ -32,8 +34,15 @@ struct ConsoleView: View {
                         .labelStyle(.titleAndIcon)
                         .font(.headline)
                 }
-                .fixedSize()
-                Spacer()
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                Spacer(minLength: 0)
+                Button(console.audioUnavailable ? "Retry sound" : (console.muted ? "Unmute" : "Mute"),
+                       systemImage: console.audioUnavailable ? "speaker.badge.exclamationmark" :
+                        (console.muted ? "speaker.slash.fill" : "speaker.wave.2.fill")) {
+                    console.toggleSound()
+                    focused = true
+                }
                 Button(console.paused ? "Resume" : "Pause",
                        systemImage: console.paused ? "play.fill" : "pause.fill") {
                     console.togglePause()
@@ -108,6 +117,24 @@ struct ConsoleView: View {
             focused = phase == .active
         }
         .onDisappear { console.setActive(false) }
+        #if os(iOS) || os(visionOS)
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)
+            .receive(on: RunLoop.main)) { note in
+            guard let type = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt else { return }
+            if type == AVAudioSession.InterruptionType.began.rawValue {
+                if !console.muted { console.suspendSound() }
+            } else {
+                let options = note.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
+                if AVAudioSession.InterruptionOptions(rawValue: options).contains(.shouldResume) {
+                    console.updateSound()
+                }
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.mediaServicesWereResetNotification)
+            .receive(on: RunLoop.main)) { _ in
+            console.updateSound()
+        }
+        #endif
     }
 
     private var display: some View {

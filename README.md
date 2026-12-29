@@ -2,7 +2,8 @@
 
 A Nintendo Entertainment System emulator with a SwiftUI interface for
 touch and keyboard input. An Objective-C++ bridge connects the app to
-a C++ core adapted from [nes-py](https://github.com/Kautenja/nes-py).
+the [RackNES core](https://github.com/Arhythmetic-Units/RackNES/tree/cadf3615ab27d2a0064564506c54fceebc955b98/src/nes),
+adapted from [nes-py](https://github.com/Kautenja/nes-py).
 
 ## Explore the project
 
@@ -13,7 +14,9 @@ The `NES Emulator iOS` target specifies iOS 17 and visionOS 1. The
 
 The app starts with **Chaos Cartridge** by default. Use the controller
 menu to switch demos, **Pause** to suspend play or **Restart** to reload
-the current cartridge. See the [demo controls](ROMs/README.md) for keyboard
+the current cartridge. The speaker button mutes or restores the two pulse
+voices, triangle, noise and DMC sample playback together. If audio is
+unavailable, use the same button to retry. See the [demo controls](ROMs/README.md) for keyboard
 shortcuts and launch arguments.
 
 Start in [NESApp.swift](NES%20Emulator%20iOS/NESApp.swift) for window creation, cartridge loading and frame
@@ -23,15 +26,18 @@ through the bridge to the next frame.
 
 ## Cartridge support
 
-The [local mapper factory](nesSwift/nes/src/mapper.cpp) selects one of four
+The [local mapper factory](nesSwift/nes/include/cartridge.hpp) selects one of seven
 implementations. A matching mapper alone does not guarantee a game will run.
 
 | iNES mapper | Implementation |
 | ----------- | -------------- |
 | 0           | NROM           |
-| 1           | SxROM          |
-| 2           | UxROM          |
+| 1           | MMC1           |
+| 2           | UNROM          |
 | 3           | CNROM          |
+| 4           | MMC3B/C        |
+| 7           | AxROM          |
+| 9           | MMC2           |
 
 Use cartridge images you have permission to use. Keep personal ROMs and
 save files local. Do not attach game images to issues or pull requests.
@@ -55,15 +61,19 @@ running the app. Set `SIMULATOR_UDID` to select one if several are running.
 Use `./main.sh mac` to build and launch the native Mac app. Device builds
 require a signing team selected locally in Xcode.
 
-The smoke test checks the native frame dimensions, row stride, controller
-ports and pixel variation after 60 frames of each demo. Test the SwiftUI
-controls separately.
+The tests check bank switching, all five audio voices and 90 frames of
+each demo. They verify video, controller ports, snapshot restoration,
+PCM timing and offline stereo rendering through the app’s audio graph.
+Test the SwiftUI controls and speaker output separately.
 
 See [Contributing](CONTRIBUTING.md) for repository checks and style guides.
 
 ## License
 
-The emulator source is available under the [MIT License](LICENSE).
+The original app code retains its [MIT License](LICENSE). The imported
+RackNES core uses [GPL-3.0-or-later](ROMs/launcher/LICENSE) and includes
+[LGPL sound components](docs/licenses/LGPL-2.1.txt). See the
+[engine notices](docs/licenses/THIRD-PARTY.txt) for attribution and terms.
 Cartridge images are separate from the emulator source. Check the
 license supplied with each cartridge before redistributing it.
 This educational project is independent of Nintendo.

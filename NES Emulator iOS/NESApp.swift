@@ -27,6 +27,8 @@ enum Demo: String, CaseIterable {
     case noise = "NoiseDepartment"
     case pulse = "PulseBay"
     case radio = "Radio1985"
+    case raster = "RasterDreams"
+    case trash = "TrashDash"
 
     var title: String {
         switch self {
@@ -37,6 +39,8 @@ enum Demo: String, CaseIterable {
         case .noise: "Noise Department"
         case .pulse: "Pulse Bay"
         case .radio: "Radio 1985"
+        case .raster: "Raster Dreams"
+        case .trash: "Trash Dash"
         }
     }
 }
@@ -48,6 +52,9 @@ final class Console {
     private(set) var frame: CGImage?
     private(set) var error: String?
     private(set) var paused = false
+    private(set) var muted = false
+    private(set) var audioUnavailable = false
+    private var audio: ConsoleAudio?
     private var emulator: NESEmulator?
     private var timer: Timer?
     private var active = false
@@ -108,9 +115,38 @@ final class Console {
         emulator?.getController(0)?.pointee = keys | touches
     }
 
+    func toggleSound() {
+        if !audioUnavailable { muted.toggle() }
+        updateSound()
+    }
+
+    func suspendSound() {
+        audio?.stop()
+        audio = nil
+        audioUnavailable = true
+    }
+
+    func updateSound() {
+        audio?.stop()
+        audio = nil
+        audioUnavailable = false
+        guard timer != nil, !muted else { return }
+        guard let output = ConsoleAudio() else {
+            audioUnavailable = true
+            return
+        }
+        do {
+            try output.start()
+            audio = output
+        } catch {
+            audioUnavailable = true
+        }
+    }
+
     private func stop() {
         timer?.invalidate()
         timer = nil
+        updateSound()
         keys = 0
         touches = 0
         emulator?.getController(0)?.pointee = 0
@@ -118,7 +154,7 @@ final class Console {
 
     private func start() {
         guard active, !paused, error == nil, emulator != nil, timer == nil else { return }
-        let clock = Timer(timeInterval: 1.0 / 60, repeats: true) { [weak self] clock in
+        let clock = Timer(timeInterval: NESEmulator.frameDuration, repeats: true) { [weak self] clock in
             MainActor.assumeIsolated {
                 guard let self else {
                     clock.invalidate()
@@ -128,6 +164,7 @@ final class Console {
             }
         }
         timer = clock
+        updateSound()
         RunLoop.main.add(clock, forMode: .common)
     }
 
@@ -137,7 +174,22 @@ final class Console {
         let select = keyboardFocused &&
             GCKeyboard.coalesced?.keyboardInput?.button(forKeyCode: .rightShift)?.isPressed == true
         press(Pad.select.rawValue, down: select, keyboard: true)
-        emulator.step()
+        if let audio, !audio.running {
+            // An output route change can stop the graph on any platform.
+            // Reopen once. If it fails, keep video running and offer retry.
+            updateSound()
+        }
+        let steps = audio?.framesNeeded ?? 1
+        guard steps > 0 else { return }
+        for _ in 0..<steps {
+            emulator.step()
+            do {
+                try audio?.enqueue(emulator)
+            } catch {
+                suspendSound()
+                break
+            }
+        }
         let stride = Int(emulator.bytesPerRow)
         let height = Int(emulator.height)
         let data = Data(bytes: emulator.getScreenBuffer(), count: height * stride)

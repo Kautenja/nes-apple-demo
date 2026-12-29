@@ -5,34 +5,29 @@
 //  Copyright (c) 2019 Christian Kauten. All rights reserved.
 //
 
-#ifndef CPUOPCODES_HPP
-#define CPUOPCODES_HPP
+#ifndef NES_CPU_OPCODES_HPP
+#define NES_CPU_OPCODES_HPP
 
 #include "common.hpp"
 
-const auto INSTRUCTION_MODE_MASK = 0x3;
+namespace NES {
 
-const auto OPERATION_MASK = 0xe0;
-const auto OPERATION_SHIFT = 5;
+static constexpr auto INSTRUCTION_MODE_MASK = 0x3;
 
-const auto ADRESS_MODE_MASK = 0x1c;
-const auto ADDRESS_MODE_SHIFT = 2;
+static constexpr auto OPERATION_MASK = 0xe0;
+static constexpr auto OPERATION_SHIFT = 5;
 
-const auto BRANCH_INSTRUCTION_MASK = 0x1f;
-const auto BRANCH_INSTRUCTION_MASK_RESULT = 0x10;
-const auto BRANCH_CONDITION_MASK = 0x20;
-const auto BRANCH_ON_FLAG_SHIFT = 6;
+static constexpr auto ADRESS_MODE_MASK = 0x1c;
+static constexpr auto ADDRESS_MODE_SHIFT = 2;
 
-const auto NMI_VECTOR = 0xfffa;
-const auto RESET_VECTOR = 0xfffc;
-const auto IRQ_VECTOR = 0xfffe;
+static constexpr auto BRANCH_INSTRUCTION_MASK = 0x1f;
+static constexpr auto BRANCH_INSTRUCTION_MASK_RESULT = 0x10;
+static constexpr auto BRANCH_CONDITION_MASK = 0x20;
+static constexpr auto BRANCH_ON_FLAG_SHIFT = 6;
 
-enum BranchOnFlag {
-    NEGATIVE,
-    OVERFLOW_, // OVERFLOW is already used in objective-c
-    CARRY,
-    ZERO,
-};
+static constexpr auto NMI_VECTOR = 0xfffa;
+static constexpr auto RESET_VECTOR = 0xfffc;
+static constexpr auto IRQ_VECTOR = 0xfffe;
 
 enum Operation1 {
     ORA,
@@ -86,75 +81,57 @@ enum Operation0 {
 
 /// Implied mode opcodes
 enum OperationImplied {
-    NOP = 0xea,
     BRK = 0x00,
-    JSR = 0x20,
-    RTI = 0x40,
-    RTS = 0x60,
-
-    JMP  = 0x4C,
-    JMPI = 0x6C, //JMP Indirect
-
     PHP = 0x08,
-    PLP = 0x28,
-    PHA = 0x48,
-    PLA = 0x68,
-
-    DEY = 0x88,
-    DEX = 0xca,
-    TAY = 0xa8,
-    INY = 0xc8,
-    INX = 0xe8,
-
     CLC = 0x18,
+    JSR = 0x20,
+    PLP = 0x28,
     SEC = 0x38,
+    RTI = 0x40,
+    PHA = 0x48,
+    JMP  = 0x4C,
     CLI = 0x58,
+    RTS = 0x60,
+    PLA = 0x68,
+    JMPI = 0x6C,  // JMP indirect
     SEI = 0x78,
-    TYA = 0x98,
-    CLV = 0xb8,
-    CLD = 0xd8,
-    SED = 0xf8,
-
+    DEY = 0x88,
     TXA = 0x8a,
+    TYA = 0x98,
     TXS = 0x9a,
+    TAY = 0xa8,
     TAX = 0xaa,
+    CLV = 0xb8,
     TSX = 0xba,
+    INY = 0xc8,
+    DEX = 0xca,
+    CLD = 0xd8,
+    INX = 0xe8,
+    NOP = 0xea,
+    SED = 0xf8,
 };
 
-/// A structure for working with the flags register
-typedef union {
-    struct {
-        bool N : 1,
-             V : 1,
-             ONE : 1,
-             B : 1,
-             D : 1,
-             I : 1,
-             Z : 1,
-             C : 1;
-    } bits;
-    NES_Byte byte;
-} CPU_Flags;
-
-/// a mapping of opcodes to the number of cycles used by the opcode. 0 implies
-/// an unused opcode.
-const NES_Byte OPERATION_CYCLES[0x100] = {
-    7, 6, 0, 0, 0, 3, 5, 0, 3, 2, 2, 0, 0, 4, 6, 0,
-    2, 5, 0, 0, 0, 4, 6, 0, 2, 4, 0, 0, 0, 4, 7, 0,
-    6, 6, 0, 0, 3, 3, 5, 0, 4, 2, 2, 0, 4, 4, 6, 0,
-    2, 5, 0, 0, 0, 4, 6, 0, 2, 4, 0, 0, 0, 4, 7, 0,
-    6, 6, 0, 0, 0, 3, 5, 0, 3, 2, 2, 0, 3, 4, 6, 0,
-    2, 5, 0, 0, 0, 4, 6, 0, 2, 4, 0, 0, 0, 4, 7, 0,
-    6, 6, 0, 0, 0, 3, 5, 0, 4, 2, 2, 0, 5, 4, 6, 0,
-    2, 5, 0, 0, 0, 4, 6, 0, 2, 4, 0, 0, 0, 4, 7, 0,
-    0, 6, 0, 0, 3, 3, 3, 0, 2, 0, 2, 0, 4, 4, 4, 0,
-    2, 6, 0, 0, 4, 4, 4, 0, 2, 5, 2, 0, 0, 5, 0, 0,
-    2, 6, 2, 0, 3, 3, 3, 0, 2, 2, 2, 0, 4, 4, 4, 0,
-    2, 5, 0, 0, 4, 4, 4, 0, 2, 4, 2, 0, 4, 4, 4, 0,
-    2, 6, 0, 0, 3, 3, 5, 0, 2, 2, 2, 0, 4, 4, 6, 0,
-    2, 5, 0, 0, 0, 4, 6, 0, 2, 4, 0, 0, 0, 4, 7, 0,
-    2, 6, 0, 0, 3, 3, 5, 0, 2, 2, 2, 2, 4, 4, 6, 0,
-    2, 5, 0, 0, 0, 4, 6, 0, 2, 4, 0, 0, 0, 4, 7, 0,
+/// a mapping of opcodes to the number of cycles used by the opcode.
+static constexpr NES_Byte OPERATION_CYCLES[256] = {
+//  0 1 2 3 4 5 6 7 8 9 A B C D E F
+    0,6,2,8,3,3,5,5,3,2,2,2,4,4,6,6,// 0
+    3,5,2,8,4,4,6,6,2,4,2,7,4,4,7,7,// 1
+    6,6,2,8,3,3,5,5,4,2,2,2,4,4,6,6,// 2
+    3,5,2,8,4,4,6,6,2,4,2,7,4,4,7,7,// 3
+    6,6,2,8,3,3,5,5,3,2,2,2,3,4,6,6,// 4
+    3,5,2,8,4,4,6,6,2,4,2,7,4,4,7,7,// 5
+    6,6,2,8,3,3,5,5,4,2,2,2,5,4,6,6,// 6
+    3,5,2,8,4,4,6,6,2,4,2,7,4,4,7,7,// 7
+    2,6,2,6,3,3,3,3,2,2,2,2,4,4,4,4,// 8
+    3,6,2,6,4,4,4,4,2,5,2,5,5,5,5,5,// 9
+    2,6,2,6,3,3,3,3,2,2,2,2,4,4,4,4,// A
+    3,5,2,5,4,4,4,4,2,4,2,4,4,4,4,4,// B
+    2,6,2,8,3,3,5,5,2,2,2,2,4,4,6,6,// C
+    3,5,2,8,4,4,6,6,2,4,2,7,4,4,7,7,// D
+    2,6,2,8,3,3,5,5,2,2,2,2,4,4,6,6,// E
+    3,5,0,8,4,4,6,6,2,4,2,7,4,4,7,7 // F
 };
 
-#endif // CPUOPCODES_HPP
+}  // namespace NES
+
+#endif  // NES_CPU_OPCODES_HPP

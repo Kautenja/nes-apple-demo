@@ -1,0 +1,107 @@
+//  Program:      nes-py
+//  File:         mapper_NROM.hpp
+//  Description:  An implementation of the NROM mapper
+//
+//  Copyright (c) 2019 Christian Kauten. All rights reserved.
+//
+
+#ifndef NES_MAPPERS_MAPPER_NROM_HPP
+#define NES_MAPPERS_MAPPER_NROM_HPP
+
+#include <vector>
+#include "../rom.hpp"
+
+namespace NES {
+
+/// The NROM mapper (mapper #0).
+class MapperNROM : public ROM::Mapper {
+ private:
+    /// whether there are 1 or 2 banks
+    bool is_one_bank;
+    /// whether this mapper uses character RAM
+    bool has_character_ram;
+    /// the character RAM on the mapper
+    std::vector<NES_Byte> character_ram;
+
+ public:
+    /// Create a new mapper with a rom.
+    ///
+    /// @param cart a reference to a rom for the mapper to access
+    ///
+    explicit MapperNROM(ROM& cart) : Mapper(cart),
+        is_one_bank(rom.getROM().size() == 0x4000),
+        has_character_ram(rom.getVROM().size() == 0) {
+        if (has_character_ram) {
+            character_ram.resize(0x2000);
+            NES_DEBUG("Uses character RAM");
+        }
+    }
+
+    /// Create a mapper as a copy of another mapper.
+    MapperNROM(const MapperNROM& other) : ROM::Mapper(other),
+        is_one_bank(other.is_one_bank),
+        has_character_ram(other.has_character_ram),
+        character_ram(other.character_ram) { }
+
+    /// Destroy this mapper.
+    ~MapperNROM() override { }
+
+    /// Clone the mapper, i.e., the virtual copy constructor
+    MapperNROM* clone() override { return new MapperNROM(*this); }
+
+    void copy_state(const Mapper& source) override {
+        const auto& other = static_cast<const MapperNROM&>(source);
+        extended_ram = other.extended_ram;
+        character_ram = other.character_ram;
+    }
+
+    /// Read a byte from the PRG RAM.
+    ///
+    /// @param address the 16-bit address of the byte to read
+    /// @return the byte located at the given address in PRG RAM
+    ///
+    inline NES_Byte readPRG(NES_Address address) override {
+        if (!is_one_bank)
+            return rom.getROM()[address - 0x8000];
+        else  // mirrored
+            return rom.getROM()[(address - 0x8000) & 0x3fff];
+    }
+
+    /// Write a byte to an address in the PRG RAM.
+    ///
+    /// @param address the 16-bit address to write to
+    /// @param value the byte to write to the given address
+    ///
+    inline void writePRG(NES_Address address, NES_Byte value) override {
+        NES_DEBUG("ROM memory write attempt at " << +address << " to set " << +value);
+    }
+
+    /// Read a byte from the CHR RAM.
+    ///
+    /// @param address the 16-bit address of the byte to read
+    /// @return the byte located at the given address in CHR RAM
+    ///
+    inline NES_Byte readCHR(NES_Address address) override {
+        if (has_character_ram)
+            return character_ram[address];
+        else
+            return rom.getVROM()[address];
+    }
+
+    /// Write a byte to an address in the CHR RAM.
+    ///
+    /// @param address the 16-bit address to write to
+    /// @param value the byte to write to the given address
+    ///
+    inline void writeCHR(NES_Address address, NES_Byte value) override {
+        if (has_character_ram) {
+            character_ram[address] = value;
+        } else {
+            NES_DEBUG("Read-only CHR memory write attempt at " << std::hex << address);
+        }
+    }
+};
+
+}  // namespace NES
+
+#endif // NES_MAPPERS_MAPPER_NROM_HPP

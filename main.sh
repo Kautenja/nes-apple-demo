@@ -5,7 +5,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 root="$PWD"
 project=nesSwift.xcodeproj
 derived="$root/.build/DerivedData"
-demos=(ChaosCartridge BitCrusher BreakbeatBandit NoiseDepartment Orbit16 PulseBay Radio1985)
+demos=(ChaosCartridge BitCrusher BreakbeatBandit NoiseDepartment Orbit16 PulseBay Radio1985 RasterDreams TrashDash)
 
 usage() {
     cat <<'EOF'
@@ -16,12 +16,12 @@ Usage: ./main.sh <command> [options]
   build [Debug|Release]  Build the iOS Simulator app (default Debug)
   run [demo]             Build Debug, install and launch on a booted simulator
   mac                    Build and launch the native macOS app
-  test                   Check demo frames and controller ports with the macOS CLI
+  test                   Check mapper banks, audio, video and controller ports
   clean                  Remove only .build/DerivedData
   help                   Show this help
 
 Demo names: ChaosCartridge (default), BitCrusher, BreakbeatBandit,
-            NoiseDepartment, Orbit16, PulseBay, Radio1985
+            NoiseDepartment, Orbit16, PulseBay, Radio1985, RasterDreams, TrashDash
 Set SIMULATOR_UDID to select a specific booted simulator.
 Set IPHONEOS_DEPLOYMENT_TARGET to override the simulator default of 17.0.
 EOF
@@ -58,6 +58,10 @@ run_demo() {
 
 test_demos() {
     local demo
+    mkdir -p "$derived"
+    xcrun clang++ -std=gnu++14 -O2 -InesSwift/nes/include -InesSwift/nes/include/apu \
+        tests/engine.cpp nesSwift/nes/src/apu/*.cpp -o "$derived/engine-test"
+    "$derived/engine-test" "$derived/engine-test.bin"
     xcodebuild -project "$project" -scheme nesSwift -configuration Debug \
         -destination 'platform=macOS' -derivedDataPath "$derived" \
         CODE_SIGNING_ALLOWED=NO build

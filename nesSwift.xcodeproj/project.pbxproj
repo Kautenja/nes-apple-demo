@@ -7,68 +7,63 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		05D9465D7B354E40191CB229 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 58253DD09AB2D37FD8F91F8D /* LICENSE */; };
 		095005C7229B797A003CAF8E /* BitCrusher.nes in Resources */ = {isa = PBXBuildFile; fileRef = 095005C6229B797A003CAF8E /* BitCrusher.nes */; };
-		A1B2C3D4E5F60718293A4B52 /* BitCrusher.nes in Resources */ = {isa = PBXBuildFile; fileRef = 095005C6229B797A003CAF8E /* BitCrusher.nes */; };
 		095005C9229B8E00003CAF8E /* Orbit16.nes in Resources */ = {isa = PBXBuildFile; fileRef = 095005C8229B8E00003CAF8E /* Orbit16.nes */; };
-		CA7D0000AABBCCDD00000001 /* BreakbeatBandit.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000000 /* BreakbeatBandit.nes */; };
-		CA7D0000AABBCCDD00000011 /* NoiseDepartment.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000010 /* NoiseDepartment.nes */; };
-		CA7D0000AABBCCDD00000021 /* PulseBay.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000020 /* PulseBay.nes */; };
-		CA7D0000AABBCCDD00000031 /* Radio1985.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000030 /* Radio1985.nes */; };
-		A1B2C3D4E5F60718293A4B54 /* Orbit16.nes in Resources */ = {isa = PBXBuildFile; fileRef = 095005C8229B8E00003CAF8E /* Orbit16.nes */; };
-		CA7D0000AABBCCDD00000002 /* BreakbeatBandit.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000000 /* BreakbeatBandit.nes */; };
-		CA7D0000AABBCCDD00000012 /* NoiseDepartment.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000010 /* NoiseDepartment.nes */; };
-		CA7D0000AABBCCDD00000022 /* PulseBay.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000020 /* PulseBay.nes */; };
-		CA7D0000AABBCCDD00000032 /* Radio1985.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000030 /* Radio1985.nes */; };
 		095005CB229B8E00003CAF8E /* LicenseRef-RackNES-Cartridge.txt in Resources */ = {isa = PBXBuildFile; fileRef = 095005CA229B8E00003CAF8E /* LicenseRef-RackNES-Cartridge.txt */; };
-		A1B2C3D4E5F60718293A4B55 /* LicenseRef-RackNES-Cartridge.txt in Resources */ = {isa = PBXBuildFile; fileRef = 095005CA229B8E00003CAF8E /* LicenseRef-RackNES-Cartridge.txt */; };
 		09AE3D1C229B05260008C759 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D1B229B05260008C759 /* main.swift */; };
 		09AE3D62229B05520008C759 /* ppu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D47229B05520008C759 /* ppu.cpp */; };
-		09AE3D63229B05520008C759 /* mapper.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D48229B05520008C759 /* mapper.cpp */; };
-		09AE3D64229B05520008C759 /* cartridge.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D49229B05520008C759 /* cartridge.cpp */; };
-		09AE3D65229B05520008C759 /* emulator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D4A229B05520008C759 /* emulator.cpp */; };
-		09AE3D67229B05520008C759 /* picture_bus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D4C229B05520008C759 /* picture_bus.cpp */; };
-		09AE3D68229B05520008C759 /* main_bus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D4D229B05520008C759 /* main_bus.cpp */; };
-		09AE3D69229B05520008C759 /* controller.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D4E229B05520008C759 /* controller.cpp */; };
-		09AE3D6A229B05520008C759 /* mapper_CNROM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D50229B05520008C759 /* mapper_CNROM.cpp */; };
-		09AE3D6B229B05520008C759 /* mapper_UxROM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D51229B05520008C759 /* mapper_UxROM.cpp */; };
-		09AE3D6C229B05520008C759 /* mapper_NROM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D52229B05520008C759 /* mapper_NROM.cpp */; };
-		09AE3D6D229B05520008C759 /* mapper_SxROM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D53229B05520008C759 /* mapper_SxROM.cpp */; };
 		09AE3D6E229B05520008C759 /* cpu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D54229B05520008C759 /* cpu.cpp */; };
 		09AE3D76229B16360008C759 /* emulator_wrapper.mm in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D75229B16360008C759 /* emulator_wrapper.mm */; };
 		09AE3DD4229B29560008C759 /* NESApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3DD3229B29550008C759 /* NESApp.swift */; };
-		A1B2C3D4E5F60718293A4B50 /* NESApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3DD3229B29550008C759 /* NESApp.swift */; };
 		09AE3DD6229B29560008C759 /* ConsoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3DD5229B29560008C759 /* ConsoleView.swift */; };
-		A1B2C3D4E5F60718293A4B51 /* ConsoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3DD5229B29560008C759 /* ConsoleView.swift */; };
 		09AE3DFA229B2A130008C759 /* ppu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D47229B05520008C759 /* ppu.cpp */; };
-		09AE3DFB229B2A130008C759 /* mapper.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D48229B05520008C759 /* mapper.cpp */; };
-		09AE3DFC229B2A130008C759 /* cartridge.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D49229B05520008C759 /* cartridge.cpp */; };
-		09AE3DFD229B2A130008C759 /* emulator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D4A229B05520008C759 /* emulator.cpp */; };
-		09AE3DFE229B2A130008C759 /* picture_bus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D4C229B05520008C759 /* picture_bus.cpp */; };
-		09AE3DFF229B2A130008C759 /* main_bus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D4D229B05520008C759 /* main_bus.cpp */; };
-		09AE3E00229B2A130008C759 /* controller.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D4E229B05520008C759 /* controller.cpp */; };
-		09AE3E01229B2A130008C759 /* mapper_CNROM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D50229B05520008C759 /* mapper_CNROM.cpp */; };
-		09AE3E02229B2A130008C759 /* mapper_UxROM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D51229B05520008C759 /* mapper_UxROM.cpp */; };
-		09AE3E03229B2A130008C759 /* mapper_NROM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D52229B05520008C759 /* mapper_NROM.cpp */; };
-		09AE3E04229B2A130008C759 /* mapper_SxROM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D53229B05520008C759 /* mapper_SxROM.cpp */; };
 		09AE3E05229B2A130008C759 /* cpu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D54229B05520008C759 /* cpu.cpp */; };
 		09AE3E06229B2A130008C759 /* emulator_wrapper.mm in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D75229B16360008C759 /* emulator_wrapper.mm */; };
 		09AE3E07229B2AE30008C759 /* ppu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D47229B05520008C759 /* ppu.cpp */; };
-		09AE3E08229B2AE30008C759 /* mapper.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D48229B05520008C759 /* mapper.cpp */; };
-		09AE3E09229B2AE30008C759 /* cartridge.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D49229B05520008C759 /* cartridge.cpp */; };
-		09AE3E0A229B2AE30008C759 /* emulator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D4A229B05520008C759 /* emulator.cpp */; };
-		09AE3E0B229B2AE30008C759 /* picture_bus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D4C229B05520008C759 /* picture_bus.cpp */; };
-		09AE3E0C229B2AE30008C759 /* main_bus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D4D229B05520008C759 /* main_bus.cpp */; };
-		09AE3E0D229B2AE30008C759 /* controller.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D4E229B05520008C759 /* controller.cpp */; };
-		09AE3E0E229B2AE30008C759 /* mapper_CNROM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D50229B05520008C759 /* mapper_CNROM.cpp */; };
-		09AE3E0F229B2AE30008C759 /* mapper_UxROM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D51229B05520008C759 /* mapper_UxROM.cpp */; };
-		09AE3E10229B2AE30008C759 /* mapper_NROM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D52229B05520008C759 /* mapper_NROM.cpp */; };
-		09AE3E11229B2AE30008C759 /* mapper_SxROM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D53229B05520008C759 /* mapper_SxROM.cpp */; };
 		09AE3E12229B2AE30008C759 /* cpu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D54229B05520008C759 /* cpu.cpp */; };
 		09AE3E13229B2AE30008C759 /* emulator_wrapper.mm in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D75229B16360008C759 /* emulator_wrapper.mm */; };
 		09AE3E16229B2CA20008C759 /* ChaosCartridge.nes in Resources */ = {isa = PBXBuildFile; fileRef = 09AE3E15229B2CA20008C759 /* ChaosCartridge.nes */; };
-		A1B2C3D4E5F60718293A4B53 /* ChaosCartridge.nes in Resources */ = {isa = PBXBuildFile; fileRef = 09AE3E15229B2CA20008C759 /* ChaosCartridge.nes */; };
 		09AE3E19229B4D370008C759 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 09AE3E18229B4D370008C759 /* Assets.xcassets */; };
+		09BC43F7B71F0346234F72D0 /* Nes_Apu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8864D9BA312686F28CE9CE8B /* Nes_Apu.cpp */; };
+		11AB24063A430A6B03CE7DF2 /* RasterDreams.nes in Resources */ = {isa = PBXBuildFile; fileRef = C8DA32490D1B7612D3421C73 /* RasterDreams.nes */; };
+		17D9E970007274EF4C8DF88D /* THIRD-PARTY.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0EA6B41B90E82CC9276545C8 /* THIRD-PARTY.txt */; };
+		A0210B87BF5D4A87ABE6AD22 /* ConsoleAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D01EE618E704103333BA0D0 /* ConsoleAudio.swift */; };
+		18C863387B89A51459A80A4C /* ConsoleAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D01EE618E704103333BA0D0 /* ConsoleAudio.swift */; };
+		3CDE6E7464EBAFE7D5A734E6 /* Nes_Oscs.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5618D595154D96195CACB3EF /* Nes_Oscs.cpp */; };
+		4D46DBB3C4BA1FC94DE8B4C7 /* Nes_Oscs.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5618D595154D96195CACB3EF /* Nes_Oscs.cpp */; };
+		53833674F6532F0CDFA3FB8D /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 58253DD09AB2D37FD8F91F8D /* LICENSE */; };
+		5F1D8A3722A3B099D5D14C09 /* apu_snapshot.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6D7AFC115FEBCD8BD01E9268 /* apu_snapshot.cpp */; };
+		6FD1EA87B80750B89FE2411C /* Blip_Buffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4194280B267DCC9B49E20A46 /* Blip_Buffer.cpp */; };
+		70933C045A900537C8C42769 /* TrashDash.nes in Resources */ = {isa = PBXBuildFile; fileRef = B54B6DBD2CB66F14110025F4 /* TrashDash.nes */; };
+		796E0F2EE2051065F38C4502 /* THIRD-PARTY.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0EA6B41B90E82CC9276545C8 /* THIRD-PARTY.txt */; };
+		83A346DECE0482EB599EE5E7 /* Blip_Buffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4194280B267DCC9B49E20A46 /* Blip_Buffer.cpp */; };
+		901EDDBFB807117105526CC9 /* LGPL-2.1.txt in Resources */ = {isa = PBXBuildFile; fileRef = 4004236E27FC15CFDE7A56CE /* LGPL-2.1.txt */; };
+		A000E45447F8DDAB988A6992 /* ConsoleAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D01EE618E704103333BA0D0 /* ConsoleAudio.swift */; };
+		A1B2C3D4E5F60718293A4B50 /* NESApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3DD3229B29550008C759 /* NESApp.swift */; };
+		A1B2C3D4E5F60718293A4B51 /* ConsoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3DD5229B29560008C759 /* ConsoleView.swift */; };
+		A1B2C3D4E5F60718293A4B52 /* BitCrusher.nes in Resources */ = {isa = PBXBuildFile; fileRef = 095005C6229B797A003CAF8E /* BitCrusher.nes */; };
+		A1B2C3D4E5F60718293A4B53 /* ChaosCartridge.nes in Resources */ = {isa = PBXBuildFile; fileRef = 09AE3E15229B2CA20008C759 /* ChaosCartridge.nes */; };
+		A1B2C3D4E5F60718293A4B54 /* Orbit16.nes in Resources */ = {isa = PBXBuildFile; fileRef = 095005C8229B8E00003CAF8E /* Orbit16.nes */; };
+		A1B2C3D4E5F60718293A4B55 /* LicenseRef-RackNES-Cartridge.txt in Resources */ = {isa = PBXBuildFile; fileRef = 095005CA229B8E00003CAF8E /* LicenseRef-RackNES-Cartridge.txt */; };
+		A630A0AD2B1F9FFE4D4BF94B /* LGPL-2.1.txt in Resources */ = {isa = PBXBuildFile; fileRef = 4004236E27FC15CFDE7A56CE /* LGPL-2.1.txt */; };
+		A88B45229D752C0D1BCA5F61 /* Nes_Oscs.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5618D595154D96195CACB3EF /* Nes_Oscs.cpp */; };
+		AA68D7743BCE373B9CE66ADE /* apu_snapshot.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6D7AFC115FEBCD8BD01E9268 /* apu_snapshot.cpp */; };
 		ACE000000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 09AE3E18229B4D370008C759 /* Assets.xcassets */; };
+		CA7D0000AABBCCDD00000001 /* BreakbeatBandit.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000000 /* BreakbeatBandit.nes */; };
+		CA7D0000AABBCCDD00000002 /* BreakbeatBandit.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000000 /* BreakbeatBandit.nes */; };
+		CA7D0000AABBCCDD00000011 /* NoiseDepartment.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000010 /* NoiseDepartment.nes */; };
+		CA7D0000AABBCCDD00000012 /* NoiseDepartment.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000010 /* NoiseDepartment.nes */; };
+		CA7D0000AABBCCDD00000021 /* PulseBay.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000020 /* PulseBay.nes */; };
+		CA7D0000AABBCCDD00000022 /* PulseBay.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000020 /* PulseBay.nes */; };
+		CA7D0000AABBCCDD00000031 /* Radio1985.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000030 /* Radio1985.nes */; };
+		CA7D0000AABBCCDD00000032 /* Radio1985.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000030 /* Radio1985.nes */; };
+		D2DF322B8B93FB98CF975731 /* Nes_Apu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8864D9BA312686F28CE9CE8B /* Nes_Apu.cpp */; };
+		D5AA50240952E044D98957F1 /* Nes_Apu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8864D9BA312686F28CE9CE8B /* Nes_Apu.cpp */; };
+		E673578AE81DDF9EB8D3C5E1 /* TrashDash.nes in Resources */ = {isa = PBXBuildFile; fileRef = B54B6DBD2CB66F14110025F4 /* TrashDash.nes */; };
+		E89FF0D7E6D3F21C8DBCEC1B /* RasterDreams.nes in Resources */ = {isa = PBXBuildFile; fileRef = C8DA32490D1B7612D3421C73 /* RasterDreams.nes */; };
+		F7739C6A08F3D6309B70BD4E /* Blip_Buffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4194280B267DCC9B49E20A46 /* Blip_Buffer.cpp */; };
+		FD625B0CB56525CD856E6C00 /* apu_snapshot.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6D7AFC115FEBCD8BD01E9268 /* apu_snapshot.cpp */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -86,10 +81,6 @@
 /* Begin PBXFileReference section */
 		095005C6229B797A003CAF8E /* BitCrusher.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = BitCrusher.nes; sourceTree = "<group>"; };
 		095005C8229B8E00003CAF8E /* Orbit16.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = Orbit16.nes; sourceTree = "<group>"; };
-		CA7D0000AABBCCDD00000000 /* BreakbeatBandit.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = BreakbeatBandit.nes; sourceTree = "<group>"; };
-		CA7D0000AABBCCDD00000010 /* NoiseDepartment.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = NoiseDepartment.nes; sourceTree = "<group>"; };
-		CA7D0000AABBCCDD00000020 /* PulseBay.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = PulseBay.nes; sourceTree = "<group>"; };
-		CA7D0000AABBCCDD00000030 /* Radio1985.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = Radio1985.nes; sourceTree = "<group>"; };
 		095005CA229B8E00003CAF8E /* LicenseRef-RackNES-Cartridge.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LicenseRef-RackNES-Cartridge.txt"; sourceTree = "<group>"; };
 		09AE3D18229B05260008C759 /* nesSwift */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = nesSwift; sourceTree = BUILT_PRODUCTS_DIR; };
 		09AE3D1B229B05260008C759 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
@@ -100,26 +91,10 @@
 		09AE3D29229B05520008C759 /* picture_bus.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = picture_bus.hpp; sourceTree = "<group>"; };
 		09AE3D2A229B05520008C759 /* main_bus.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = main_bus.hpp; sourceTree = "<group>"; };
 		09AE3D2B229B05520008C759 /* emulator.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = emulator.hpp; sourceTree = "<group>"; };
-		09AE3D2D229B05520008C759 /* mapper_SxROM.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = mapper_SxROM.hpp; sourceTree = "<group>"; };
-		09AE3D2E229B05520008C759 /* mapper_NROM.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = mapper_NROM.hpp; sourceTree = "<group>"; };
-		09AE3D2F229B05520008C759 /* mapper_UxROM.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = mapper_UxROM.hpp; sourceTree = "<group>"; };
-		09AE3D30229B05520008C759 /* mapper_CNROM.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = mapper_CNROM.hpp; sourceTree = "<group>"; };
 		09AE3D31229B05520008C759 /* common.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = common.hpp; sourceTree = "<group>"; };
 		09AE3D32229B05520008C759 /* ppu.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = ppu.hpp; sourceTree = "<group>"; };
-		09AE3D33229B05520008C759 /* log.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = log.hpp; sourceTree = "<group>"; };
-		09AE3D34229B05520008C759 /* mapper.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = mapper.hpp; sourceTree = "<group>"; };
 		09AE3D35229B05520008C759 /* cartridge.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = cartridge.hpp; sourceTree = "<group>"; };
 		09AE3D47229B05520008C759 /* ppu.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ppu.cpp; sourceTree = "<group>"; };
-		09AE3D48229B05520008C759 /* mapper.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = mapper.cpp; sourceTree = "<group>"; };
-		09AE3D49229B05520008C759 /* cartridge.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = cartridge.cpp; sourceTree = "<group>"; };
-		09AE3D4A229B05520008C759 /* emulator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = emulator.cpp; sourceTree = "<group>"; };
-		09AE3D4C229B05520008C759 /* picture_bus.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = picture_bus.cpp; sourceTree = "<group>"; };
-		09AE3D4D229B05520008C759 /* main_bus.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = main_bus.cpp; sourceTree = "<group>"; };
-		09AE3D4E229B05520008C759 /* controller.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = controller.cpp; sourceTree = "<group>"; };
-		09AE3D50229B05520008C759 /* mapper_CNROM.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = mapper_CNROM.cpp; sourceTree = "<group>"; };
-		09AE3D51229B05520008C759 /* mapper_UxROM.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = mapper_UxROM.cpp; sourceTree = "<group>"; };
-		09AE3D52229B05520008C759 /* mapper_NROM.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = mapper_NROM.cpp; sourceTree = "<group>"; };
-		09AE3D53229B05520008C759 /* mapper_SxROM.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = mapper_SxROM.cpp; sourceTree = "<group>"; };
 		09AE3D54229B05520008C759 /* cpu.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = cpu.cpp; sourceTree = "<group>"; };
 		09AE3D72229B06570008C759 /* nes-Bridging-Header.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = "nes-Bridging-Header.hpp"; sourceTree = "<group>"; };
 		09AE3D75229B16360008C759 /* emulator_wrapper.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = emulator_wrapper.mm; sourceTree = "<group>"; };
@@ -129,8 +104,41 @@
 		09AE3DD5229B29560008C759 /* ConsoleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleView.swift; sourceTree = "<group>"; };
 		09AE3DDD229B29560008C759 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		09AE3DE2229B29560008C759 /* NES Emulator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "NES Emulator.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		09AE3E15229B2CA20008C759 /* ChaosCartridge.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ChaosCartridge.nes"; sourceTree = "<group>"; };
+		09AE3E15229B2CA20008C759 /* ChaosCartridge.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = ChaosCartridge.nes; sourceTree = "<group>"; };
 		09AE3E18229B4D370008C759 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0EA6B41B90E82CC9276545C8 /* THIRD-PARTY.txt */ = {isa = PBXFileReference; includeInIndex = 1; name = "THIRD-PARTY.txt"; path = "docs/licenses/THIRD-PARTY.txt"; sourceTree = "<group>"; };
+		119F4AC2050FDBCFE67DCFC7 /* mapper9_MMC2.hpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.h; path = mapper9_MMC2.hpp; sourceTree = "<group>"; };
+		14408FA1E342BFC3B8D0508B /* mapper4_MMC3.hpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.h; path = mapper4_MMC3.hpp; sourceTree = "<group>"; };
+		1909763E2F8F0C8920A013DD /* mapper2_UNROM.hpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.h; path = mapper2_UNROM.hpp; sourceTree = "<group>"; };
+		1D01EE618E704103333BA0D0 /* ConsoleAudio.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ConsoleAudio.swift; sourceTree = "<group>"; };
+		211AD5B8728B93757E39723E /* mapper0_NROM.hpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.h; path = mapper0_NROM.hpp; sourceTree = "<group>"; };
+		2633C0A36ED04A793B0527C3 /* apu.hpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.h; path = apu.hpp; sourceTree = "<group>"; };
+		312648FBD98E9BA13E697793 /* cstdint.hpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.h; path = cstdint.hpp; sourceTree = "<group>"; };
+		4004236E27FC15CFDE7A56CE /* LGPL-2.1.txt */ = {isa = PBXFileReference; includeInIndex = 1; name = "LGPL-2.1.txt"; path = "docs/licenses/LGPL-2.1.txt"; sourceTree = "<group>"; };
+		4194280B267DCC9B49E20A46 /* Blip_Buffer.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; path = Blip_Buffer.cpp; sourceTree = "<group>"; };
+		4DAFBB19055251ECE351C979 /* rom.hpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.h; path = rom.hpp; sourceTree = "<group>"; };
+		4F45009DEFF4D9300E62030A /* mapper1_MMC1.hpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.h; path = mapper1_MMC1.hpp; sourceTree = "<group>"; };
+		4F6D1A1964E7C8437725E4EC /* blargg_source.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = blargg_source.h; sourceTree = "<group>"; };
+		5618D595154D96195CACB3EF /* Nes_Oscs.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; path = Nes_Oscs.cpp; sourceTree = "<group>"; };
+		577860CAA6F3B405A612AC3E /* Nes_Apu.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Nes_Apu.h; sourceTree = "<group>"; };
+		58253DD09AB2D37FD8F91F8D /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; name = LICENSE; path = ROMs/launcher/LICENSE; sourceTree = "<group>"; };
+		5B90BA0035BD7F569CA24EC6 /* apu_snapshot.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = apu_snapshot.h; sourceTree = "<group>"; };
+		6D7AFC115FEBCD8BD01E9268 /* apu_snapshot.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; path = apu_snapshot.cpp; sourceTree = "<group>"; };
+		7EC910CBAEE72AFF1EC1F00B /* mapper7_AxROM.hpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.h; path = mapper7_AxROM.hpp; sourceTree = "<group>"; };
+		8864D9BA312686F28CE9CE8B /* Nes_Apu.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; path = Nes_Apu.cpp; sourceTree = "<group>"; };
+		8DC4C48E6080DAE232C5DDC9 /* mapper3_CNROM.hpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.h; path = mapper3_CNROM.hpp; sourceTree = "<group>"; };
+		94957D13A7067124BB0B19AB /* Nes_Oscs.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Nes_Oscs.h; sourceTree = "<group>"; };
+		97B380F43E5C29B540B98F5A /* blargg_common.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = blargg_common.h; sourceTree = "<group>"; };
+		A4F4CD674EC50703C45A9450 /* config.hpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.h; path = config.hpp; sourceTree = "<group>"; };
+		A7966A3134D91ACB43E2C690 /* Blip_Buffer.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Blip_Buffer.h; sourceTree = "<group>"; };
+		B54B6DBD2CB66F14110025F4 /* TrashDash.nes */ = {isa = PBXFileReference; includeInIndex = 1; path = TrashDash.nes; sourceTree = "<group>"; };
+		C8DA32490D1B7612D3421C73 /* RasterDreams.nes */ = {isa = PBXFileReference; includeInIndex = 1; path = RasterDreams.nes; sourceTree = "<group>"; };
+		CA7D0000AABBCCDD00000000 /* BreakbeatBandit.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = BreakbeatBandit.nes; sourceTree = "<group>"; };
+		CA7D0000AABBCCDD00000010 /* NoiseDepartment.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = NoiseDepartment.nes; sourceTree = "<group>"; };
+		CA7D0000AABBCCDD00000020 /* PulseBay.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = PulseBay.nes; sourceTree = "<group>"; };
+		CA7D0000AABBCCDD00000030 /* Radio1985.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = Radio1985.nes; sourceTree = "<group>"; };
+		F4A4454B582FBCE977ABF879 /* static_assert.hpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.h; path = static_assert.hpp; sourceTree = "<group>"; };
+		FA3DB02A5F10F649609C6A9A /* Blip_Synth.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Blip_Synth.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -165,6 +173,7 @@
 				09AE3D1A229B05260008C759 /* nesSwift */,
 				09AE3DD2229B29550008C759 /* NES Emulator iOS */,
 				09AE3D19229B05260008C759 /* Products */,
+				15A1E49C009122AF609A0E3F /* Engine licenses */,
 			);
 			sourceTree = "<group>";
 		};
@@ -212,9 +221,10 @@
 				09AE3D2C229B05520008C759 /* mappers */,
 				09AE3D31229B05520008C759 /* common.hpp */,
 				09AE3D32229B05520008C759 /* ppu.hpp */,
-				09AE3D33229B05520008C759 /* log.hpp */,
-				09AE3D34229B05520008C759 /* mapper.hpp */,
 				09AE3D35229B05520008C759 /* cartridge.hpp */,
+				2633C0A36ED04A793B0527C3 /* apu.hpp */,
+				454C43AC2EC3F04FABC7BA7E /* apu */,
+				4DAFBB19055251ECE351C979 /* rom.hpp */,
 			);
 			path = include;
 			sourceTree = "<group>";
@@ -222,10 +232,13 @@
 		09AE3D2C229B05520008C759 /* mappers */ = {
 			isa = PBXGroup;
 			children = (
-				09AE3D2D229B05520008C759 /* mapper_SxROM.hpp */,
-				09AE3D2E229B05520008C759 /* mapper_NROM.hpp */,
-				09AE3D2F229B05520008C759 /* mapper_UxROM.hpp */,
-				09AE3D30229B05520008C759 /* mapper_CNROM.hpp */,
+				211AD5B8728B93757E39723E /* mapper0_NROM.hpp */,
+				4F45009DEFF4D9300E62030A /* mapper1_MMC1.hpp */,
+				1909763E2F8F0C8920A013DD /* mapper2_UNROM.hpp */,
+				8DC4C48E6080DAE232C5DDC9 /* mapper3_CNROM.hpp */,
+				14408FA1E342BFC3B8D0508B /* mapper4_MMC3.hpp */,
+				7EC910CBAEE72AFF1EC1F00B /* mapper7_AxROM.hpp */,
+				119F4AC2050FDBCFE67DCFC7 /* mapper9_MMC2.hpp */,
 			);
 			path = mappers;
 			sourceTree = "<group>";
@@ -234,27 +247,10 @@
 			isa = PBXGroup;
 			children = (
 				09AE3D47229B05520008C759 /* ppu.cpp */,
-				09AE3D48229B05520008C759 /* mapper.cpp */,
-				09AE3D49229B05520008C759 /* cartridge.cpp */,
-				09AE3D4A229B05520008C759 /* emulator.cpp */,
-				09AE3D4C229B05520008C759 /* picture_bus.cpp */,
-				09AE3D4D229B05520008C759 /* main_bus.cpp */,
-				09AE3D4E229B05520008C759 /* controller.cpp */,
-				09AE3D4F229B05520008C759 /* mappers */,
 				09AE3D54229B05520008C759 /* cpu.cpp */,
+				5BA6662EB942FB4561521679 /* apu */,
 			);
 			path = src;
-			sourceTree = "<group>";
-		};
-		09AE3D4F229B05520008C759 /* mappers */ = {
-			isa = PBXGroup;
-			children = (
-				09AE3D50229B05520008C759 /* mapper_CNROM.cpp */,
-				09AE3D51229B05520008C759 /* mapper_UxROM.cpp */,
-				09AE3D52229B05520008C759 /* mapper_NROM.cpp */,
-				09AE3D53229B05520008C759 /* mapper_SxROM.cpp */,
-			);
-			path = mappers;
 			sourceTree = "<group>";
 		};
 		09AE3DD2229B29550008C759 /* NES Emulator iOS */ = {
@@ -264,6 +260,7 @@
 				09AE3DD5229B29560008C759 /* ConsoleView.swift */,
 				09AE3DDD229B29560008C759 /* Info.plist */,
 				09AE3E18229B4D370008C759 /* Assets.xcassets */,
+				1D01EE618E704103333BA0D0 /* ConsoleAudio.swift */,
 			);
 			path = "NES Emulator iOS";
 			sourceTree = "<group>";
@@ -279,8 +276,59 @@
 				CA7D0000AABBCCDD00000020 /* PulseBay.nes */,
 				CA7D0000AABBCCDD00000030 /* Radio1985.nes */,
 				095005CA229B8E00003CAF8E /* LicenseRef-RackNES-Cartridge.txt */,
+				C8DA32490D1B7612D3421C73 /* RasterDreams.nes */,
+				B54B6DBD2CB66F14110025F4 /* TrashDash.nes */,
 			);
 			path = ROMs;
+			sourceTree = "<group>";
+		};
+		15A1E49C009122AF609A0E3F /* Engine licenses */ = {
+			isa = PBXGroup;
+			children = (
+				58253DD09AB2D37FD8F91F8D /* LICENSE */,
+				4004236E27FC15CFDE7A56CE /* LGPL-2.1.txt */,
+				0EA6B41B90E82CC9276545C8 /* THIRD-PARTY.txt */,
+			);
+			name = "Engine licenses";
+			sourceTree = "<group>";
+		};
+		454C43AC2EC3F04FABC7BA7E /* apu */ = {
+			isa = PBXGroup;
+			children = (
+				A7966A3134D91ACB43E2C690 /* Blip_Buffer.h */,
+				FA3DB02A5F10F649609C6A9A /* Blip_Synth.h */,
+				577860CAA6F3B405A612AC3E /* Nes_Apu.h */,
+				94957D13A7067124BB0B19AB /* Nes_Oscs.h */,
+				5B90BA0035BD7F569CA24EC6 /* apu_snapshot.h */,
+				97B380F43E5C29B540B98F5A /* blargg_common.h */,
+				4F6D1A1964E7C8437725E4EC /* blargg_source.h */,
+				997BF2247B84FE74D554F1E8 /* boost */,
+			);
+			name = apu;
+			path = apu;
+			sourceTree = "<group>";
+		};
+		5BA6662EB942FB4561521679 /* apu */ = {
+			isa = PBXGroup;
+			children = (
+				4194280B267DCC9B49E20A46 /* Blip_Buffer.cpp */,
+				8864D9BA312686F28CE9CE8B /* Nes_Apu.cpp */,
+				5618D595154D96195CACB3EF /* Nes_Oscs.cpp */,
+				6D7AFC115FEBCD8BD01E9268 /* apu_snapshot.cpp */,
+			);
+			name = apu;
+			path = apu;
+			sourceTree = "<group>";
+		};
+		997BF2247B84FE74D554F1E8 /* boost */ = {
+			isa = PBXGroup;
+			children = (
+				A4F4CD674EC50703C45A9450 /* config.hpp */,
+				312648FBD98E9BA13E697793 /* cstdint.hpp */,
+				F4A4454B582FBCE977ABF879 /* static_assert.hpp */,
+			);
+			name = boost;
+			path = boost;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -392,6 +440,11 @@
 				095005CB229B8E00003CAF8E /* LicenseRef-RackNES-Cartridge.txt in Resources */,
 				095005C7229B797A003CAF8E /* BitCrusher.nes in Resources */,
 				09AE3E16229B2CA20008C759 /* ChaosCartridge.nes in Resources */,
+				05D9465D7B354E40191CB229 /* LICENSE in Resources */,
+				901EDDBFB807117105526CC9 /* LGPL-2.1.txt in Resources */,
+				17D9E970007274EF4C8DF88D /* THIRD-PARTY.txt in Resources */,
+				E89FF0D7E6D3F21C8DBCEC1B /* RasterDreams.nes in Resources */,
+				E673578AE81DDF9EB8D3C5E1 /* TrashDash.nes in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -408,6 +461,11 @@
 				CA7D0000AABBCCDD00000032 /* Radio1985.nes in Resources */,
 				A1B2C3D4E5F60718293A4B53 /* ChaosCartridge.nes in Resources */,
 				A1B2C3D4E5F60718293A4B52 /* BitCrusher.nes in Resources */,
+				53833674F6532F0CDFA3FB8D /* LICENSE in Resources */,
+				A630A0AD2B1F9FFE4D4BF94B /* LGPL-2.1.txt in Resources */,
+				796E0F2EE2051065F38C4502 /* THIRD-PARTY.txt in Resources */,
+				11AB24063A430A6B03CE7DF2 /* RasterDreams.nes in Resources */,
+				70933C045A900537C8C42769 /* TrashDash.nes in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -418,20 +476,15 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				09AE3D69229B05520008C759 /* controller.cpp in Sources */,
-				09AE3D67229B05520008C759 /* picture_bus.cpp in Sources */,
 				09AE3D1C229B05260008C759 /* main.swift in Sources */,
+				A0210B87BF5D4A87ABE6AD22 /* ConsoleAudio.swift in Sources */,
 				09AE3D62229B05520008C759 /* ppu.cpp in Sources */,
-				09AE3D6D229B05520008C759 /* mapper_SxROM.cpp in Sources */,
-				09AE3D6A229B05520008C759 /* mapper_CNROM.cpp in Sources */,
 				09AE3D76229B16360008C759 /* emulator_wrapper.mm in Sources */,
-				09AE3D68229B05520008C759 /* main_bus.cpp in Sources */,
-				09AE3D63229B05520008C759 /* mapper.cpp in Sources */,
-				09AE3D6C229B05520008C759 /* mapper_NROM.cpp in Sources */,
-				09AE3D65229B05520008C759 /* emulator.cpp in Sources */,
-				09AE3D64229B05520008C759 /* cartridge.cpp in Sources */,
 				09AE3D6E229B05520008C759 /* cpu.cpp in Sources */,
-				09AE3D6B229B05520008C759 /* mapper_UxROM.cpp in Sources */,
+				F7739C6A08F3D6309B70BD4E /* Blip_Buffer.cpp in Sources */,
+				09BC43F7B71F0346234F72D0 /* Nes_Apu.cpp in Sources */,
+				4D46DBB3C4BA1FC94DE8B4C7 /* Nes_Oscs.cpp in Sources */,
+				FD625B0CB56525CD856E6C00 /* apu_snapshot.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -440,20 +493,15 @@
 			buildActionMask = 2147483647;
 			files = (
 				09AE3DFA229B2A130008C759 /* ppu.cpp in Sources */,
-				09AE3DFB229B2A130008C759 /* mapper.cpp in Sources */,
-				09AE3DFC229B2A130008C759 /* cartridge.cpp in Sources */,
-				09AE3DFD229B2A130008C759 /* emulator.cpp in Sources */,
-				09AE3DFE229B2A130008C759 /* picture_bus.cpp in Sources */,
-				09AE3DFF229B2A130008C759 /* main_bus.cpp in Sources */,
-				09AE3E00229B2A130008C759 /* controller.cpp in Sources */,
-				09AE3E01229B2A130008C759 /* mapper_CNROM.cpp in Sources */,
-				09AE3E02229B2A130008C759 /* mapper_UxROM.cpp in Sources */,
-				09AE3E03229B2A130008C759 /* mapper_NROM.cpp in Sources */,
-				09AE3E04229B2A130008C759 /* mapper_SxROM.cpp in Sources */,
 				09AE3E05229B2A130008C759 /* cpu.cpp in Sources */,
 				09AE3E06229B2A130008C759 /* emulator_wrapper.mm in Sources */,
 				09AE3DD6229B29560008C759 /* ConsoleView.swift in Sources */,
 				09AE3DD4229B29560008C759 /* NESApp.swift in Sources */,
+				83A346DECE0482EB599EE5E7 /* Blip_Buffer.cpp in Sources */,
+				D5AA50240952E044D98957F1 /* Nes_Apu.cpp in Sources */,
+				A88B45229D752C0D1BCA5F61 /* Nes_Oscs.cpp in Sources */,
+				AA68D7743BCE373B9CE66ADE /* apu_snapshot.cpp in Sources */,
+				18C863387B89A51459A80A4C /* ConsoleAudio.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -464,18 +512,13 @@
 				A1B2C3D4E5F60718293A4B51 /* ConsoleView.swift in Sources */,
 				A1B2C3D4E5F60718293A4B50 /* NESApp.swift in Sources */,
 				09AE3E07229B2AE30008C759 /* ppu.cpp in Sources */,
-				09AE3E08229B2AE30008C759 /* mapper.cpp in Sources */,
-				09AE3E09229B2AE30008C759 /* cartridge.cpp in Sources */,
-				09AE3E0A229B2AE30008C759 /* emulator.cpp in Sources */,
-				09AE3E0B229B2AE30008C759 /* picture_bus.cpp in Sources */,
-				09AE3E0C229B2AE30008C759 /* main_bus.cpp in Sources */,
-				09AE3E0D229B2AE30008C759 /* controller.cpp in Sources */,
-				09AE3E0E229B2AE30008C759 /* mapper_CNROM.cpp in Sources */,
-				09AE3E0F229B2AE30008C759 /* mapper_UxROM.cpp in Sources */,
-				09AE3E10229B2AE30008C759 /* mapper_NROM.cpp in Sources */,
-				09AE3E11229B2AE30008C759 /* mapper_SxROM.cpp in Sources */,
 				09AE3E12229B2AE30008C759 /* cpu.cpp in Sources */,
 				09AE3E13229B2AE30008C759 /* emulator_wrapper.mm in Sources */,
+				6FD1EA87B80750B89FE2411C /* Blip_Buffer.cpp in Sources */,
+				D2DF322B8B93FB98CF975731 /* Nes_Apu.cpp in Sources */,
+				3CDE6E7464EBAFE7D5A734E6 /* Nes_Oscs.cpp in Sources */,
+				5F1D8A3722A3B099D5D14C09 /* apu_snapshot.cpp in Sources */,
+				A000E45447F8DDAB988A6992 /* ConsoleAudio.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -603,6 +646,10 @@
 				CODE_SIGN_STYLE = Automatic;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_INPUT_FILETYPE = automatic;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/nesSwift/nes/include/apu",
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "nesSwift/nes/nes-Bridging-Header.hpp";
 				SWIFT_PRECOMPILE_BRIDGING_HEADER = YES;
@@ -618,6 +665,10 @@
 				CODE_SIGN_STYLE = Automatic;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_INPUT_FILETYPE = automatic;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/nesSwift/nes/include/apu",
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "nesSwift/nes/nes-Bridging-Header.hpp";
 				SWIFT_PRECOMPILE_BRIDGING_HEADER = YES;
@@ -628,14 +679,16 @@
 		09AE3DF5229B29560008C759 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				GCC_OPTIMIZATION_LEVEL = 2;
-				INFOPLIST_FILE = "NES Emulator iOS/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=xr*]" = AppIconVision;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
-				XROS_DEPLOYMENT_TARGET = 1.0;
+				CODE_SIGN_STYLE = Automatic;
+				GCC_OPTIMIZATION_LEVEL = 2;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/nesSwift/nes/include/apu",
+				);
+				INFOPLIST_FILE = "NES Emulator iOS/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -643,24 +696,28 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.github.kautenja.NES-Emulator";
 				PRODUCT_NAME = "NES Emulator";
 				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
 				SWIFT_OBJC_BRIDGING_HEADER = "nesSwift/nes/nes-Bridging-Header.hpp";
 				SWIFT_PRECOMPILE_BRIDGING_HEADER = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 1.0;
 			};
 			name = Debug;
 		};
 		09AE3DF6229B29560008C759 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				GCC_OPTIMIZATION_LEVEL = 2;
-				INFOPLIST_FILE = "NES Emulator iOS/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=xr*]" = AppIconVision;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
-				XROS_DEPLOYMENT_TARGET = 1.0;
+				CODE_SIGN_STYLE = Automatic;
+				GCC_OPTIMIZATION_LEVEL = 2;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/nesSwift/nes/include/apu",
+				);
+				INFOPLIST_FILE = "NES Emulator iOS/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -668,22 +725,28 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.github.kautenja.NES-Emulator";
 				PRODUCT_NAME = "NES Emulator";
 				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
 				SWIFT_OBJC_BRIDGING_HEADER = "nesSwift/nes/nes-Bridging-Header.hpp";
 				SWIFT_PRECOMPILE_BRIDGING_HEADER = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				VALIDATE_PRODUCT = YES;
+				XROS_DEPLOYMENT_TARGET = 1.0;
 			};
 			name = Release;
 		};
 		09AE3DF8229B29560008C759 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				GENERATE_INFOPLIST_FILE = YES;
-				CODE_SIGN_IDENTITY = "-";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/nesSwift/nes/include/apu",
+				);
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -701,11 +764,15 @@
 		09AE3DF9229B29560008C759 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				GENERATE_INFOPLIST_FILE = YES;
-				CODE_SIGN_IDENTITY = "-";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/nesSwift/nes/include/apu",
+				);
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",

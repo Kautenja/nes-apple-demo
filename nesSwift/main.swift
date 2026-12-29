@@ -7,6 +7,33 @@
 //
 
 import Foundation
+import AVFAudio
+
+/// Render the same player graph as the app without opening a speaker.
+@MainActor
+func verifyPlayback(_ machine: NESEmulator) throws {
+    let engine = AVAudioEngine()
+    guard let output = ConsoleAudio(engine: engine),
+          let format = AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 2),
+          let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 512) else {
+        fatalError("Cannot create the offline audio graph")
+    }
+    try engine.enableManualRenderingMode(.offline, format: format, maximumFrameCount: 512)
+    try output.start()
+    defer { output.stop() }
+    for _ in 0..<3 { try output.enqueue(machine) }
+    var peak: Float = 0
+    for _ in 0..<4 {
+        guard try engine.renderOffline(512, to: buffer) == .success,
+              let data = buffer.floatChannelData else { fatalError("Audio render failed") }
+        for i in 0..<Int(buffer.frameLength) {
+            precondition(data[0][i].isFinite && data[1][i].isFinite)
+            peak = max(peak, abs(data[0][i]))
+        }
+    }
+    precondition(peak > 0, "Expected signal through the player and sample rate converter")
+}
+
 
 let defaultROM = URL(fileURLWithPath: #filePath)
     .deletingLastPathComponent().deletingLastPathComponent()
@@ -24,10 +51,28 @@ guard emu.width == 256, emu.height == 240, emu.bytesPerRow == 1024,
 emu.reset()
 let pixels = UnsafeBufferPointer(start: emu.getScreenBuffer(), count: Int(emu.pixels))
 let smokeTest = CommandLine.arguments.contains("--smoke-test")
-for _ in 0..<(smokeTest ? 60 : 1) {
+var peak = 0
+var sampleCount = 0
+var testedPlayback = false
+for frame in 0..<(smokeTest ? 90 : 1) {
+    if frame == 30 { player.pointee = 1 }
+    if frame == 50 { player.pointee = 0 }
     emu.step()
+    let count = Int(emu.audioSampleCount)
+    precondition((798...800).contains(count))
+    sampleCount += count
+    for sample in UnsafeBufferPointer(start: emu.audioSamples, count: count) {
+        peak = max(peak, abs(Int(sample)))
+    }
+    if smokeTest && !testedPlayback && peak > 128 {
+        try MainActor.assumeIsolated { try verifyPlayback(emu) }
+        testedPlayback = true
+    }
 }
 if smokeTest {
+    let expected = 90 * NESEmulator.frameDuration * NESEmulator.audioSampleRate
+    precondition(abs(Double(sampleCount) - expected) < 2)
+    precondition(testedPlayback, "Expected audible demo output")
     guard pixels.contains(where: { $0 != pixels[0] }) else {
         fatalError("Expected a nonuniform demo frame")
     }
@@ -37,5 +82,12 @@ if smokeTest {
     emu.step()
     precondition(player.pointee == 0x80)
     player.pointee = 0
+    emu.backup()
+    emu.step()
+    emu.restore()
+    precondition(emu.audioSampleCount == 0)
+    emu.step()
+    precondition(emu.audioSampleCount > 0)
+    print("PCM samples \(sampleCount), peak \(peak)")
 }
 print("\(emu.width) × \(emu.height), \(emu.bytesPerRow) bytes per row")

@@ -2,7 +2,7 @@
 
 ## Window and session
 
-The iOS and macOS targets share the [SwiftUI app sources](../NES%20Emulator%20iOS/).
+The iOS, visionOS and macOS builds share the [SwiftUI app sources](../NES%20Emulator%20iOS/).
 In `NESApp.swift`, `NESApp` creates a `WindowGroup`. Each `ConsoleView`
 keeps its own observable `Console` in SwiftUI state. That session owns
 the emulator, timer, held buttons, current frame and error state.
@@ -39,29 +39,50 @@ The [bridging header](../nesSwift/nes/nes-Bridging-Header.hpp) imports the
 to Swift. Controller, RAM and screen pointers borrow native storage and
 must never outlive their machine.
 
-The [cartridge loader](../nesSwift/nes/src/cartridge.cpp) checks the iNES
-signature and program ROM count and skips an optional trainer. The
-[mapper factory](../nesSwift/nes/src/mapper.cpp) selects an implementation
-using the [mapper ID](../nesSwift/nes/include/mapper.hpp). The emulator
-rejects unsupported IDs and owns the mapper used by both buses.
+The [ROM loader](../nesSwift/nes/include/rom.hpp) checks the iNES header
+and payload length. RackNES rejects trainers. The
+[cartridge factory](../nesSwift/nes/include/cartridge.hpp) checks board
+layouts, creates a mapper and gives both buses access to it. The app uses
+the CPU, PPU, APU and in-memory snapshot support from RackNES. Rack patch
+serialization and the composite video filter are omitted.
+
+## Audio and frame timing
+
+The main run loop ticks every 29,781 CPU cycles at 1,789,773 Hz. Each
+[emulator cycle](../nesSwift/nes/include/emulator.hpp) advances the PPU
+three dots and the CPU and APU once. Mapper and APU interrupts share the
+CPU IRQ line. The DMC reads cartridge samples through the main bus.
+
+The [APU](../nesSwift/nes/include/apu.hpp) mixes both pulse channels,
+triangle, noise and DMC into one Blip buffer at 48 kHz. The bridge drains
+all samples after each frame, even while muted. Its signed 16-bit buffer
+is valid until the next step, reset, restore or machine destruction.
+
+[ConsoleAudio](../NES%20Emulator%20iOS/ConsoleAudio.swift) copies PCM into
+floating-point buffers on the main actor. An AVAudioPlayerNode feeds the
+AVAudioEngine mixer, which converts to the output device format. The
+audio callback never reads emulator memory. Two frames prime playback.
+The session advances up to two frames when the queue runs low and skips
+a tick if four buffers are pending. Stopping the session discards the
+graph and its pending buffers. A new graph starts on resume or unmute.
 
 ## Frame capture
 
-1.  A timer on the main run loop requests a tick every 1/60 second.
-2.  `Console.tick()` calls the bridge. [Emulator::step](../nesSwift/nes/src/emulator.cpp)
-    advances the picture processing unit three cycles for each CPU cycle
-    over a fixed frame budget.
-3.  The session copies `height * bytesPerRow` bytes from the screen buffer
+1.  The PPU converts the completed frame to the app’s 256 × 240 RGB palette.
+2.  The session copies `height * bytesPerRow` bytes from the screen buffer
     into Swift `Data`. A Core Graphics provider retains that snapshot for
     the 32-bit `CGImage`. The next step can overwrite the native buffer
     without changing the displayed frame.
-4.  SwiftUI fits the image to the available space with interpolation off.
+3.  SwiftUI fits the image to the available space with interpolation off.
     If image creation fails, the session stops and reports a display error.
 
 ## Command-line smoke test
 
 [main.sh](../main.sh) builds the macOS `nesSwift` tool for `./main.sh test`
 and invokes it once per bundled demo. The [tool](../nesSwift/main.swift)
-checks the frame after 60 steps and exercises the controller byte. It bypasses
+checks video, controller input, audio and backup over 90 frames. It renders
+the player graph offline at 44.1 kHz stereo. The [native tests](../tests/engine.cpp)
+exercise the five voices separately and check mapper banks using synthetic
+data. The automated tests bypass
 SwiftUI, so input, scene transitions and image presentation need separate
 [manual checks](../CONTRIBUTING.md#runtime-changes).

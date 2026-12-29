@@ -9,14 +9,18 @@
 
 #import <Foundation/Foundation.h>
 #import "emulator_wrapper.h"
-#import "emulator.hpp"
+#include "include/emulator.hpp"
+#include <array>
 #include <memory>
 
 // Use an extension on NESEmulator because we need to use Emulator,
 // but we couldn't do it in mywrapper.h, which is visible from Swift and thus
 // can't contain C++ stuff.
 @interface NESEmulator () {
-    std::unique_ptr<Emulator> emulator;
+    std::unique_ptr<NES::Emulator> emulator;
+    // A frame produces ~799 samples. Leave room for fractional resampling.
+    std::array<int16_t, 1024> samples;
+    NSUInteger sampleCount;
 }
 @end
 
@@ -26,7 +30,8 @@
     self = [super init];
     if (self) {
         try {
-            emulator = std::make_unique<Emulator>(romPath.fileSystemRepresentation);
+            emulator = std::make_unique<NES::Emulator>();
+            if (!emulator->load_game(romPath.fileSystemRepresentation)) return nil;
         } catch (...) {
             return nil;
         }
@@ -47,7 +52,7 @@
 }
 
 - (int)bytesPerRow {
-    return sizeof(NES_Pixel) * self.width;
+    return sizeof(NES::NES_Pixel) * self.width;
 }
 
 - (UInt32*)getScreenBuffer {
@@ -63,18 +68,38 @@
 }
 
 - (void)reset {
+    sampleCount = 0;
     emulator->reset();
 }
 
++ (double)audioSampleRate {
+    return NES::APU::SAMPLE_RATE;
+}
+
++ (double)frameDuration {
+    return double(NES::CYCLES_PER_FRAME) / NES::CLOCK_RATE;
+}
+
+- (const int16_t *)audioSamples {
+    return samples.data();
+}
+
+- (NSUInteger)audioSampleCount {
+    return sampleCount;
+}
+
 - (void)step {
-    emulator->step();
+    for (uint64_t cycle = 0; cycle < NES::CYCLES_PER_FRAME; ++cycle)
+        emulator->cycle([] {});
+    sampleCount = emulator->read_audio(samples.data(), samples.size());
 }
 
 - (void)backup {
-    emulator->backup();
+    emulator->save();
 }
 
 - (void)restore {
+    sampleCount = 0;
     emulator->restore();
 }
 
