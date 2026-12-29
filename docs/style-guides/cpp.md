@@ -1,6 +1,6 @@
 # C++ style guide
 
-Keep the core independent of UIKit, Foundation and host timers. Use the
+Keep the core independent of SwiftUI, Foundation and host timers. Use the
 project's C++14 language level. Follow local naming in each subsystem,
 including `MapperNROM` and `get_screen_buffer`. Avoid unrelated renames.
 

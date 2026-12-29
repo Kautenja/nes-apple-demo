@@ -4,7 +4,7 @@ Read the [README](README.md), [contributor guide](CONTRIBUTING.md) and
 [architecture overview](docs/architecture.md) before changing behavior.
 Use the guides for the files you touch.
 
--   [Swift](docs/style-guides/swift.md) covers UIKit and input.
+-   [Swift](docs/style-guides/swift.md) covers SwiftUI, input and frame ownership.
 -   [Objective-C++](docs/style-guides/objective-cpp.md) covers the bridge.
 -   [C++](docs/style-guides/cpp.md) covers the emulator core.
 -   [Markdown](docs/style-guides/markdown.md) covers documentation.

@@ -1,46 +1,65 @@
 # How an input becomes a frame
 
-## App and controls
+## Window and session
 
-The iOS target uses [Main.storyboard](../NES%20Emulator%20iOS/Base.lproj/Main.storyboard)
-and [GameViewController](../NES%20Emulator%20iOS/GameViewController.swift).
-At launch, `loadGame()` looks up a bundled ROM, resets the emulator and
-wraps its screen buffer in a Core Graphics context. It also obtains a
-pointer to controller port zero. Each button action sets or clears one bit
-in that byte, so a release must preserve the other held buttons.
+The iOS and macOS targets share the [SwiftUI app sources](../NES%20Emulator%20iOS/).
+In `NESApp.swift`, `NESApp` creates a `WindowGroup`. Each `ConsoleView`
+keeps its own observable `Console` in SwiftUI state. That session owns
+the emulator, timer, held buttons, current frame and error state.
 
-## Language boundary
+On appearance the view loads the selected demo. The `Demo` launch default
+selects a bundled resource by name, falling back to Chaos Cartridge for
+an absent or unknown value. Choosing a demo or pressing Restart calls
+`Console.load`. It stops the clock, discards the previous frame and
+emulator, looks up the resource and resets a new machine. If loading
+fails, the view displays an error and lets the user choose another demo.
+
+## Input and lifecycle
+
+`ConsoleView.swift` maps gestures and key events to the same eight
+`Pad` bits. While the timer runs, `Console.press` updates separate
+keyboard and touch masks. It writes `keys | touches` to controller
+port zero. For example, releasing X leaves A pressed if a finger still
+holds the on-screen button. See the [key bindings](../ROMs/README.md).
+
+The main actor serializes input, stepping and frame capture. Pausing,
+leaving the active scene or hiding the view invalidates the timer and
+clears both masks and the native controller byte. Reactivating the scene
+starts the timer only if a machine is loaded, no error is present and
+the user has not paused. A second start cannot create a duplicate timer.
+
+## Native ownership and loading
 
 The [bridging header](../nesSwift/nes/nes-Bridging-Header.hpp) imports the
-[NESEmulator interface](../nesSwift/nes/emulator_wrapper.h). Its
-[Objective-C++ implementation](../nesSwift/nes/emulator_wrapper.mm)
-creates a C++ `Emulator` and forwards calls. The returned controller, RAM
-and screen pointers refer to native storage. Treat them as borrowed for
-the lifetime of that storage.
+[NESEmulator interface](../nesSwift/nes/emulator_wrapper.h). The
+[Objective-C++ wrapper](../nesSwift/nes/emulator_wrapper.mm) owns a C++
+`Emulator` through `std::unique_ptr`. Construction failures return `nil`
+to Swift. Controller, RAM and screen pointers borrow native storage and
+must never outlive their machine.
 
-## Frame loop
+The [cartridge loader](../nesSwift/nes/src/cartridge.cpp) checks the iNES
+signature and program ROM count and skips an optional trainer. The
+[mapper factory](../nesSwift/nes/src/mapper.cpp) selects an implementation
+using the [mapper ID](../nesSwift/nes/include/mapper.hpp). The emulator
+rejects unsupported IDs and owns the mapper used by both buses.
 
-A background timer requests a step every 1/60 second.
-[Emulator::step](../nesSwift/nes/src/emulator.cpp) runs three picture
-processing unit (PPU) cycles for each CPU cycle over a fixed frame budget.
-Swift then schedules `renderScreen()` on the main queue. It creates an image
-from the graphics context and updates the image view.
+## Frame capture
 
-Dispatching the UI update does not synchronize access to the native buffers.
-When changing timing, review what happens if the next step begins before
-the previous image is captured, or a touch arrives during a controller read.
+1.  A timer on the main run loop requests a tick every 1/60 second.
+2.  `Console.tick()` calls the bridge. [Emulator::step](../nesSwift/nes/src/emulator.cpp)
+    advances the picture processing unit three cycles for each CPU cycle
+    over a fixed frame budget.
+3.  The session copies `height * bytesPerRow` bytes from the screen buffer
+    into Swift `Data`. A Core Graphics provider retains that snapshot for
+    the 32-bit `CGImage`. The next step can overwrite the native buffer
+    without changing the displayed frame.
+4.  SwiftUI fits the image to the available space with interpolation off.
+    If image creation fails, the session stops and reports a display error.
 
-## Cartridge mapping
+## Command-line smoke test
 
-[Mapper::Type](../nesSwift/nes/include/mapper.hpp) defines the IDs.
-[Mapper::create](../nesSwift/nes/src/mapper.cpp) selects an implementation
-from [the mapper sources](../nesSwift/nes/src/mappers) or returns a null
-pointer for an unknown ID. Check both the factory and its callers when
-changing cartridge handling.
-
-## Other targets
-
-The Xcode project also declares a macOS app and a command-line tool.
-The [command-line entry point](../nesSwift/main.swift) exercises the
-bridge directly. It reads the native buffers, resets the emulator and
-steps one frame without UIKit.
+[main.sh](../main.sh) builds the macOS `nesSwift` tool for `./main.sh test`
+and invokes it once per bundled demo. The [tool](../nesSwift/main.swift)
+reads native buffers, resets the machine and steps one frame. It bypasses
+SwiftUI, so input, scene transitions and image presentation need separate
+[manual checks](../CONTRIBUTING.md#runtime-changes).

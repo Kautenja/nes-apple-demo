@@ -36,8 +36,11 @@ launch the app.
 
 ## Runtime changes
 
--   For controls, hold two buttons and release one. Verify that the other
-    stays active. Check cancellation and backgrounding as well.
+-   For input, hold on-screen A and press X. Release X and verify that A
+    stays active until the touch ends. Check the [keyboard map](ROMs/README.md).
+-   For lifecycle changes, pause and background the app. Verify that it
+    remains paused on return. Resume, change demos and check for stuck
+    buttons or a second timer.
 -   For rendering, compare frame dimensions, color and orientation. Record
     the device or simulator, OS and Xcode version.
 -   For core changes, use a small reproducible case. Include the mapper ID,

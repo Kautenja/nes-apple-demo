@@ -4,19 +4,21 @@ Use four spaces, opening braces on the declaration line, `UpperCamelCase`
 types and `lowerCamelCase` members. Prefer immutable values and narrow
 access. Use DocC comments for contracts that callers cannot infer from types.
 
-## UIKit and input
+## SwiftUI and input
 
--   Keep view updates on the main thread. Make timer ownership and shutdown
-    explicit, including what happens when a view disappears.
--   Check storyboard connections when renaming an outlet or action.
--   Keep controller masks unsigned and byte-sized. For example, release A
-    with `controller[0] &= ~mask` so holding B still works.
--   Handle missing resources and initialization failures before scheduling
-    frame updates. Avoid new force unwraps for fallible operations.
+-   Keep layout, focus and gestures in `ConsoleView`. Keep the observable
+    `Console` in view state so each window owns its own session.
+-   Keep timer and emulator access on the main actor. Check pause, scene
+    deactivation and view disappearance when changing the frame loop.
+-   Route button changes through `Console.press`. Update the keyboard and
+    touch masks independently. Releasing X while holding the
+    on-screen A button must leave A pressed.
+-   Surface load and display errors in the view. Allow the user to restart
+    or select another demo without relaunching the app.
 
 ## Native storage
 
-Keep the emulator alive while using borrowed pointers. Use the bridge's
-width, height and bytes per row when constructing a context. Explain which
-queue may access each buffer and how readers and writers coordinate.
-Review the [bridge guide](objective-cpp.md) for interface changes.
+Treat bridge pointers as borrowed. Keep them inside the owning session
+and copy pixels before publishing a frame. Use the native width, height
+and row stride when constructing a `CGImage`. Review the
+[bridge guide](objective-cpp.md) for interface changes.
