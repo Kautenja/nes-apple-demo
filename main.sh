@@ -20,8 +20,9 @@ Usage: ./main.sh <command> [options]
   clean                  Remove only .build/DerivedData
   help                   Show this help
 
-Demo names: ChaosCartridge (default), BitCrusher, BreakbeatBandit,
+Demo names: ChaosCartridge, BitCrusher, BreakbeatBandit,
             NoiseDepartment, Orbit16, PulseBay, Radio1985, RasterDreams, TrashDash
+Without a demo, restore the last cartridge or start Trash Dash.
 Set SIMULATOR_UDID to select a specific booted simulator.
 Set IPHONEOS_DEPLOYMENT_TARGET to override the simulator default of 17.0.
 EOF
@@ -43,17 +44,21 @@ run_demo() {
     local demo="$1" device="${SIMULATOR_UDID:-booted}" identifier
     local app="$derived/Build/Products/Debug-iphonesimulator/NES Demo.app"
     local candidate
-    for candidate in "${demos[@]}"; do
-        if [[ "$candidate" == "$demo" ]]; then
-            break
-        fi
-    done
-    [[ "$candidate" == "$demo" ]] || usage_error "Unknown demo: $demo"
+    set --
+    if [[ -n "$demo" ]]; then
+        for candidate in "${demos[@]}"; do
+            if [[ "$candidate" == "$demo" ]]; then
+                set -- -Demo "$demo"
+                break
+            fi
+        done
+        (( $# )) || usage_error "Unknown demo: $demo"
+    fi
 
     build_simulator Debug
     identifier=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")
     xcrun simctl install "$device" "$app"
-    xcrun simctl launch --terminate-running-process "$device" "$identifier" -Demo "$demo"
+    xcrun simctl launch --terminate-running-process "$device" "$identifier" "$@"
 }
 
 test_demos() {
@@ -95,7 +100,7 @@ case "${1:-help}" in
             *) usage_error "Expected Debug or Release" ;;
         esac
         ;;
-    run) run_demo "${2-ChaosCartridge}" ;;
+    run) run_demo "${2-}" ;;
     mac)
         xcodebuild -project "$project" -scheme "NES Demo macOS" \
             -configuration Debug -destination 'platform=macOS' \

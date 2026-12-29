@@ -63,9 +63,82 @@ final class ROMLibrary {
         }
     }
 
-    func remove(_ entry: SavedROM) throws {
+    func remove(_ entry: SavedROM, defaults: UserDefaults = .standard) throws {
         guard let index = entries.firstIndex(of: entry) else { return }
         try FileManager.default.removeItem(at: entries[index].url)
         entries.remove(at: index)
+        Cartridge.imported(entry).forgetIfSelected(defaults: defaults)
+    }
+}
+
+enum Demo: String, CaseIterable {
+    case chaos = "ChaosCartridge"
+    case crusher = "BitCrusher"
+    case orbit = "Orbit16"
+    case bandit = "BreakbeatBandit"
+    case noise = "NoiseDepartment"
+    case pulse = "PulseBay"
+    case radio = "Radio1985"
+    case raster = "RasterDreams"
+    case trash = "TrashDash"
+
+    var title: String {
+        switch self {
+        case .chaos: "Chaos Cartridge"
+        case .crusher: "Bit Crusher"
+        case .orbit: "Orbit 16"
+        case .bandit: "Breakbeat Bandit"
+        case .noise: "Noise Department"
+        case .pulse: "Pulse Bay"
+        case .radio: "Radio 1985"
+        case .raster: "Raster Dreams"
+        case .trash: "Trash Dash"
+        }
+    }
+}
+
+enum Cartridge: Equatable {
+    case bundled(Demo)
+    case imported(SavedROM)
+
+    var title: String {
+        switch self {
+        case .bundled(let demo): demo.title
+        case .imported(let rom): rom.title
+        }
+    }
+
+    // Bundled resource names have no extension. Imports retain their .nes
+    // suffix so a namesake stays distinct even if the app container moves.
+    private var identifier: String {
+        switch self {
+        case .bundled(let demo): demo.rawValue
+        case .imported(let rom): rom.url.lastPathComponent
+        }
+    }
+
+    private static let key = "LastCartridge"
+
+    static func startup(entries: [SavedROM], defaults: UserDefaults = .standard) -> Cartridge {
+        if let override = defaults.string(forKey: "Demo") {
+            return .bundled(Demo(rawValue: override) ?? .trash)
+        }
+        guard let saved = defaults.string(forKey: key) else { return .bundled(.trash) }
+        if let demo = Demo(rawValue: saved) { return .bundled(demo) }
+        if let rom = entries.first(where: { $0.url.lastPathComponent == saved }) {
+            return .imported(rom)
+        }
+        defaults.removeObject(forKey: key)
+        return .bundled(.trash)
+    }
+
+    func remember(defaults: UserDefaults = .standard) {
+        defaults.set(identifier, forKey: Self.key)
+    }
+
+    func forgetIfSelected(defaults: UserDefaults = .standard) {
+        if defaults.string(forKey: Self.key) == identifier {
+            defaults.removeObject(forKey: Self.key)
+        }
     }
 }

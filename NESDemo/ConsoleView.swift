@@ -47,7 +47,7 @@ struct ConsoleView: View {
         Section("Bundled") {
             ForEach(Demo.allCases, id: \.self) { demo in
                 Button(demo.title) {
-                    console.load(demo)
+                    console.select(.bundled(demo))
                     focused = true
                 }
             }
@@ -56,7 +56,7 @@ struct ConsoleView: View {
             Section("Imported") {
                 ForEach(library.entries) { entry in
                     Button(entry.title) {
-                        console.load(entry)
+                        console.select(.imported(entry))
                         focused = true
                     }
                 }
@@ -167,11 +167,11 @@ struct ConsoleView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: { _ in
-            Text("Only the app’s copy will be deleted. Windows playing it will return to a bundled demo.")
+            Text("Only the app’s copy will be deleted. Windows playing it will return to Trash Dash.")
         }
         .onChange(of: library.entries) { _, entries in
-            if let current = console.imported, !entries.contains(current) {
-                console.restoreDemo()
+            if case .imported(let current) = console.cartridge, !entries.contains(current) {
+                console.fallBackToTrashDash()
             }
         }
         .alert("Cartridge error", isPresented: Binding(
@@ -198,7 +198,7 @@ struct ConsoleView: View {
             console.setKeyboardFocus(value)
         }
         .onAppear {
-            console.restart()
+            console.startIfNeeded(in: library)
             if let error = library.readError {
                 console.importError = "Could not read imported ROMs. \(error)"
             }

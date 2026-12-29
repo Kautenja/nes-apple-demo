@@ -25,14 +25,38 @@ struct ROMLibraryTests {
         let bytes = try Data(contentsOf: first.url)
         precondition(bytes == Data([1]))
 
+        let suite = "ROMLibraryTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        func startup() -> Cartridge {
+            Cartridge.startup(entries: reopened.entries, defaults: defaults)
+        }
+        precondition(startup() == .bundled(.trash))
+        Cartridge.bundled(.orbit).remember(defaults: defaults)
+        precondition(startup() == .bundled(.orbit))
+        Cartridge.imported(second).remember(defaults: defaults)
+        precondition(startup() == .imported(second))
+        defaults.set("BitCrusher", forKey: "Demo")
+        precondition(startup() == .bundled(.crusher))
+        defaults.removeObject(forKey: "Demo")
+        precondition(startup() == .imported(second))
+
         // A source outside the library must never be removed.
-        try reopened.remove(SavedROM(url: staged))
+        try reopened.remove(SavedROM(url: staged), defaults: defaults)
         precondition(files.fileExists(atPath: staged.path))
-        try reopened.remove(first)
+        try reopened.remove(first, defaults: defaults)
         precondition(!files.fileExists(atPath: first.url.path))
         precondition(ROMLibrary(directory: directory).entries == [second])
-        try reopened.remove(second)
+        precondition(startup() == .imported(second))
+        try reopened.remove(second, defaults: defaults)
+        precondition(startup() == .bundled(.trash))
+
+        let namesake = SavedROM(url: directory.appending(component: "Orbit16.nes"))
+        Cartridge.imported(namesake).remember(defaults: defaults)
+        precondition(Cartridge.startup(entries: [namesake], defaults: defaults) == .imported(namesake))
+        precondition(startup() == .bundled(.trash))
+        precondition(Cartridge.startup(entries: [namesake], defaults: defaults) == .bundled(.trash))
         precondition(ROMLibrary(directory: directory).entries.isEmpty)
-        print("ROM library persistence, duplicate and removal tests passed")
+        print("ROM library persistence, selection, duplicate and removal tests passed")
     }
 }

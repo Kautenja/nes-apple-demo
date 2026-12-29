@@ -7,15 +7,20 @@ In `NESApp.swift`, `NESApp` creates a `WindowGroup`. Each `ConsoleView`
 keeps its own observable `Console` in SwiftUI state. That session owns
 the emulator, timer, held buttons, current frame and error state.
 
-On appearance the view loads the selected demo. The `Demo` launch default
-selects a bundled resource by name, falling back to Chaos Cartridge for
-an absent or unknown value. The picker and drop handler copy a selected
-`.nes` file into temporary storage while access is valid. The console
+Each new window opens the last successfully selected cartridge. The app
+stores its bundled resource name or imported filename in UserDefaults.
+Imported filenames keep their extension and resolve against the library
+in the current app container. An explicit `-Demo` argument overrides the
+saved choice for that launch. Missing or unreadable cartridges and first
+launches default to Trash Dash.
+
+The picker and drop handler copy a selected `.nes` file into temporary
+storage while access is valid. The console
 validates the staged copy by constructing a replacement machine. The
 shared [ROM library](../NESDemo/ROMLibrary.swift) then moves the copy
 into Application Support and rebuilds its menu list from disk on launch.
 Restart reads the saved file. Removing an entry returns each affected
-window to its last bundled demo.
+window to Trash Dash.
 
 Only after loading and saving succeed does the console stop the current
 machine, clear the frame, reset the replacement and resume play. A failed

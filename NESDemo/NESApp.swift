@@ -101,39 +101,12 @@ final class ImportedROM: Sendable {
     deinit { try? FileManager.default.removeItem(at: url) }
 }
 
-enum Demo: String, CaseIterable {
-    case chaos = "ChaosCartridge"
-    case crusher = "BitCrusher"
-    case orbit = "Orbit16"
-    case bandit = "BreakbeatBandit"
-    case noise = "NoiseDepartment"
-    case pulse = "PulseBay"
-    case radio = "Radio1985"
-    case raster = "RasterDreams"
-    case trash = "TrashDash"
-
-    var title: String {
-        switch self {
-        case .chaos: "Chaos Cartridge"
-        case .crusher: "Bit Crusher"
-        case .orbit: "Orbit 16"
-        case .bandit: "Breakbeat Bandit"
-        case .noise: "Noise Department"
-        case .pulse: "Pulse Bay"
-        case .radio: "Radio 1985"
-        case .raster: "Raster Dreams"
-        case .trash: "Trash Dash"
-        }
-    }
-}
-
 /// The main actor owns the native buffers. Only immutable copies leave it.
 @MainActor @Observable
 final class Console {
-    private(set) var imported: SavedROM?
-    var title: String { imported?.title ?? demo.title }
+    private(set) var cartridge = Cartridge.bundled(.trash)
+    var title: String { cartridge.title }
     var importError: String?
-    private var demo = Demo(rawValue: UserDefaults.standard.string(forKey: "Demo") ?? "") ?? .chaos
     private(set) var frame: CGImage?
     private(set) var error: String?
     private(set) var paused = false
@@ -171,37 +144,48 @@ final class Console {
         levels = Array(repeating: 1, count: 6)
     }
 
+    func startIfNeeded(in library: ROMLibrary) {
+        guard emulator == nil else { return }
+        let selection = Cartridge.startup(entries: library.entries)
+        if !open(selection) {
+            selection.forgetIfSelected()
+            fallBackToTrashDash()
+        }
+    }
+
     func restart() {
-        if let imported {
-            load(imported)
-        } else {
-            load(demo)
+        if !open(cartridge) {
+            cartridge.forgetIfSelected()
+            fallBackToTrashDash()
         }
     }
 
-    func load(_ selection: Demo) {
-        guard let path = Bundle.main.path(forResource: selection.rawValue, ofType: "nes"),
-              let machine = NESEmulator(romPath: path) else {
-            let message = "Could not load \(selection.title). Try another cartridge."
-            if emulator == nil { error = message } else { importError = message }
+    func fallBackToTrashDash() {
+        if !open(.bundled(.trash)) {
+            error = "Could not load Trash Dash. Try another cartridge."
+        }
+    }
+
+    func select(_ selection: Cartridge) {
+        guard open(selection) else {
+            importError = "Could not load \(selection.title). Try another cartridge."
             return
         }
-        demo = selection
-        imported = nil
-        install(machine)
+        selection.remember()
     }
 
-    func restoreDemo() {
-        load(demo)
-    }
-
-    func load(_ rom: SavedROM) {
-        guard let machine = NESEmulator(romPath: rom.url.path) else {
-            importError = "Could not load \(rom.title). Try importing the file again."
-            return
+    private func open(_ selection: Cartridge) -> Bool {
+        let url: URL?
+        switch selection {
+        case .bundled(let demo):
+            url = Bundle.main.url(forResource: demo.rawValue, withExtension: "nes")
+        case .imported(let rom):
+            url = rom.url
         }
-        imported = rom
+        guard let url, let machine = NESEmulator(romPath: url.path) else { return false }
+        cartridge = selection
         install(machine)
+        return true
     }
 
     func importROM(_ rom: ImportedROM, into library: ROMLibrary) {
@@ -210,8 +194,9 @@ final class Console {
             return
         }
         do {
-            imported = try library.save(staged: rom.url, title: rom.title)
+            cartridge = .imported(try library.save(staged: rom.url, title: rom.title))
             install(machine)
+            cartridge.remember()
         } catch {
             importError = "Could not save \(rom.title). \(error.localizedDescription)"
         }

@@ -37,7 +37,7 @@ func verifyPlayback(_ machine: NESEmulator) throws {
 
 let defaultROM = URL(fileURLWithPath: #filePath)
     .deletingLastPathComponent().deletingLastPathComponent()
-    .appendingPathComponent("ROMs/ChaosCartridge.nes")
+    .appendingPathComponent("ROMs/TrashDash.nes")
 let romPath = CommandLine.arguments.dropFirst().first ?? defaultROM.path
 guard let emu = NESEmulator(romPath: romPath) else {
     FileHandle.standardError.write(Data("Cannot load cartridge: \(romPath)\n".utf8))

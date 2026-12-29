@@ -13,12 +13,15 @@ uses the display name **NES Demo**.
 The `NES Demo iOS` target specifies iOS 17 and visionOS 1. The
 `NES Demo macOS` target specifies macOS 14.
 
-The app starts with **Chaos Cartridge** by default. Use the controller
-menu to switch demos, **Pause** to suspend play or **Restart** to reload
-the current cartridge. The speaker button mutes or restores the two pulse
-voices, triangle, noise and DMC sample playback together. If audio is
-unavailable, use the same button to retry. See the [demo controls](ROMs/README.md)
-for keyboard shortcuts and launch arguments.
+The app opens **Trash Dash** on first launch. After that it reopens the
+last bundled or imported cartridge you selected. If that cartridge is
+missing or cannot load, the app returns to **Trash Dash**.
+
+Use the controller menu to switch cartridges, **Pause** to suspend play
+or **Restart** to reload the current cartridge. The speaker button mutes
+or restores the two pulse voices, triangle, noise and DMC sample playback
+together. If audio is unavailable, use the same button to retry. See the
+[demo controls](ROMs/README.md) for keyboard shortcuts and launch arguments.
 
 Start in [NESApp.swift](NESDemo/NESApp.swift) for window creation, cartridge
 loading and frame timing. See [ConsoleView.swift](NESDemo/ConsoleView.swift)
@@ -50,8 +53,8 @@ in the cartridge menu, even after relaunching. All nine demos remain under
 Invalid imports leave the current cartridge in place.
 
 To delete a copy, choose **Remove Imported ROM…** in the cartridge menu,
-select the title and confirm. Windows playing that ROM return to their
-previous bundled demo. The original file stays where you opened it.
+select the title and confirm. Windows playing that ROM return to
+**Trash Dash**. The original file stays where you opened it.
 
 ## Cartridge support
 

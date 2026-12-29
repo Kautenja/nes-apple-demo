@@ -56,8 +56,10 @@ repository root. Substitute any launch name from the table above.
 
 In Xcode, open **Edit Scheme → Run → Arguments**.
 Add `-Demo BitCrusher` or `-Demo Orbit16` under **Arguments Passed On Launch**.
-Disable that argument to return to Chaos Cartridge.
+This overrides the saved choice for that launch. Disable the argument or
+use `./main.sh run` without a demo to restore your last selection. The app
+starts with **Trash Dash** if there is no available selection.
 
-The `NESDemoCLI` command-line target also defaults to Chaos Cartridge.
+The `NESDemoCLI` command-line target defaults to Trash Dash.
 Pass a path such as `ROMs/Orbit16.nes` from the repository root to test
 another cartridge.
