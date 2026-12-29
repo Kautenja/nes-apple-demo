@@ -17,6 +17,8 @@
 		09AE3D76229B16360008C759 /* emulator_wrapper.mm in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D75229B16360008C759 /* emulator_wrapper.mm */; };
 		09AE3DD4229B29560008C759 /* NESApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3DD3229B29550008C759 /* NESApp.swift */; };
 		09AE3DD6229B29560008C759 /* ConsoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3DD5229B29560008C759 /* ConsoleView.swift */; };
+		B77D0000CCDD998811000001 /* ConsoleSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77D0000CCDD998811000000 /* ConsoleSettings.swift */; };
+		B0C11006229B29560008C759 /* ControllerInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C11005229B29560008C759 /* ControllerInput.swift */; };
 		09AE3DFA229B2A130008C759 /* ppu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D47229B05520008C759 /* ppu.cpp */; };
 		09AE3E05229B2A130008C759 /* cpu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D54229B05520008C759 /* cpu.cpp */; };
 		09AE3E06229B2A130008C759 /* emulator_wrapper.mm in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D75229B16360008C759 /* emulator_wrapper.mm */; };
@@ -42,6 +44,8 @@
 		A000E45447F8DDAB988A6992 /* ConsoleAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D01EE618E704103333BA0D0 /* ConsoleAudio.swift */; };
 		A1B2C3D4E5F60718293A4B50 /* NESApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3DD3229B29550008C759 /* NESApp.swift */; };
 		A1B2C3D4E5F60718293A4B51 /* ConsoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3DD5229B29560008C759 /* ConsoleView.swift */; };
+		B77D0000CCDD998811000002 /* ConsoleSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77D0000CCDD998811000000 /* ConsoleSettings.swift */; };
+		B0C11007229B29560008C759 /* ControllerInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C11005229B29560008C759 /* ControllerInput.swift */; };
 		A1B2C3D4E5F60718293A4B52 /* BitCrusher.nes in Resources */ = {isa = PBXBuildFile; fileRef = 095005C6229B797A003CAF8E /* BitCrusher.nes */; };
 		A1B2C3D4E5F60718293A4B53 /* ChaosCartridge.nes in Resources */ = {isa = PBXBuildFile; fileRef = 09AE3E15229B2CA20008C759 /* ChaosCartridge.nes */; };
 		A1B2C3D4E5F60718293A4B54 /* Orbit16.nes in Resources */ = {isa = PBXBuildFile; fileRef = 095005C8229B8E00003CAF8E /* Orbit16.nes */; };
@@ -102,6 +106,8 @@
 		09AE3DD1229B29550008C759 /* NES Demo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "NES Demo.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		09AE3DD3229B29550008C759 /* NESApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NESApp.swift; sourceTree = "<group>"; };
 		09AE3DD5229B29560008C759 /* ConsoleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleView.swift; sourceTree = "<group>"; };
+		B77D0000CCDD998811000000 /* ConsoleSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleSettings.swift; sourceTree = "<group>"; };
+		B0C11005229B29560008C759 /* ControllerInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerInput.swift; sourceTree = "<group>"; };
 		09AE3DDD229B29560008C759 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		09AE3DE2229B29560008C759 /* NES Demo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "NES Demo.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		09AE3E15229B2CA20008C759 /* ChaosCartridge.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = ChaosCartridge.nes; sourceTree = "<group>"; };
@@ -258,6 +264,8 @@
 			children = (
 				09AE3DD3229B29550008C759 /* NESApp.swift */,
 				09AE3DD5229B29560008C759 /* ConsoleView.swift */,
+				B77D0000CCDD998811000000 /* ConsoleSettings.swift */,
+				B0C11005229B29560008C759 /* ControllerInput.swift */,
 				09AE3DDD229B29560008C759 /* Info.plist */,
 				09AE3E18229B4D370008C759 /* Assets.xcassets */,
 				1D01EE618E704103333BA0D0 /* ConsoleAudio.swift */,
@@ -496,6 +504,8 @@
 				09AE3E05229B2A130008C759 /* cpu.cpp in Sources */,
 				09AE3E06229B2A130008C759 /* emulator_wrapper.mm in Sources */,
 				09AE3DD6229B29560008C759 /* ConsoleView.swift in Sources */,
+				B77D0000CCDD998811000001 /* ConsoleSettings.swift in Sources */,
+				B0C11006229B29560008C759 /* ControllerInput.swift in Sources */,
 				09AE3DD4229B29560008C759 /* NESApp.swift in Sources */,
 				83A346DECE0482EB599EE5E7 /* Blip_Buffer.cpp in Sources */,
 				D5AA50240952E044D98957F1 /* Nes_Apu.cpp in Sources */,
@@ -510,6 +520,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1B2C3D4E5F60718293A4B51 /* ConsoleView.swift in Sources */,
+				B77D0000CCDD998811000002 /* ConsoleSettings.swift in Sources */,
+				B0C11007229B29560008C759 /* ControllerInput.swift in Sources */,
 				A1B2C3D4E5F60718293A4B50 /* NESApp.swift in Sources */,
 				09AE3E07229B2AE30008C759 /* ppu.cpp in Sources */,
 				09AE3E12229B2AE30008C759 /* cpu.cpp in Sources */,

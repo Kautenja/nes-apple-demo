@@ -8,6 +8,9 @@
 #ifndef NES_APU_HPP
 #define NES_APU_HPP
 
+#include <algorithm>
+#include <array>
+#include <cmath>
 #include "common.hpp"
 #include "apu/Nes_Apu.h"
 #include "apu/apu_snapshot.h"
@@ -17,24 +20,38 @@ namespace NES {
 /// The Audio Processing Unit (APU) of the NES.
 class APU {
  private:
-    Blip_Buffer buffer;
+    std::array<Blip_Buffer, Nes_Apu::osc_count> buffers;
+    // Pulse 1, pulse 2, triangle, noise, DMC and master.
+    std::array<float, 6> levels = {{1, 1, 1, 1, 1, 1}};
+    std::array<float, 6> previous = levels;
     Nes_Apu apu;
 
  public:
     static constexpr uint32_t SAMPLE_RATE = 48000;
 
     APU() {
-        if (buffer.sample_rate(SAMPLE_RATE, 50)) throw std::bad_alloc();
-        buffer.clock_rate(CLOCK_RATE);
-        // Sum pulse 1/2, triangle, noise and DMC before converting to PCM.
-        apu.output(&buffer);
+        for (unsigned i = 0; i < buffers.size(); ++i) {
+            if (buffers[i].sample_rate(SAMPLE_RATE, 50)) throw std::bad_alloc();
+            buffers[i].clock_rate(CLOCK_RATE);
+            apu.osc_output(i, &buffers[i]);
+        }
+    }
+
+    void set_clock_rate(long hz) {
+        for (auto& buffer : buffers) buffer.clock_rate(hz);
+    }
+
+    void set_level(unsigned channel, float value) {
+        if (channel < levels.size() && std::isfinite(value))
+            levels[channel] = std::max(0.f, std::min(2.f, value));
     }
 
     void save(apu_snapshot_t& state) const { apu.save_snapshot(&state); }
 
     void restore(const apu_snapshot_t& state) {
         // load_snapshot resets the oscillators. Clear only pending samples.
-        buffer.clear();
+        for (auto& buffer : buffers) buffer.clear();
+        previous = levels;
         apu.load_snapshot(state);
     }
 
@@ -61,7 +78,8 @@ class APU {
 
     inline void reset() {
         apu.reset();
-        buffer.clear();
+        for (auto& buffer : buffers) buffer.clear();
+        previous = levels;
     }
 
     inline NES_Byte read_status() { return apu.read_status(1); }
@@ -78,11 +96,28 @@ class APU {
     /// @brief Run a cycle on the APU (increment number of elapsed cycles).
     inline void cycle() {
         apu.end_frame(1);
-        buffer.end_frame(1);
+        for (auto& buffer : buffers) buffer.end_frame(1);
     }
 
     long read_samples(int16_t* samples, long capacity) {
-        return buffer.read_samples(samples, capacity);
+        // All voices share one clock and fractional phase. Drain silent voices
+        // too, so unmuting never replays old samples. Ramp changes over a block.
+        const long count = std::min(capacity, buffers[0].samples_avail());
+        if (count <= 0) return 0;
+        std::array<float, 1024> mix = {};
+        const long size = std::min(count, long(mix.size()));
+        for (unsigned voice = 0; voice < buffers.size(); ++voice) {
+            buffers[voice].read_samples(samples, size);
+            const float start = previous[voice] * previous.back();
+            const float end = levels[voice] * levels.back();
+            const float delta = (end - start) / size;
+            for (long i = 0; i < size; ++i)
+                mix[i] += samples[i] * (start + (i + 1) * delta);
+        }
+        for (long i = 0; i < size; ++i)
+            samples[i] = static_cast<int16_t>(std::max(-32768.f, std::min(32767.f, mix[i])));
+        previous = levels;
+        return size;
     }
 };
 

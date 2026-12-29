@@ -88,6 +88,19 @@ if smokeTest {
     precondition(emu.audioSampleCount == 0)
     emu.step()
     precondition(emu.audioSampleCount > 0)
+    // A fixed host time slice should produce the same duration at every speed.
+    for rate: Int32 in [1, 2, 3, 4, 5, 6, 7, 8] {
+        emu.setClockQuarters(rate)
+        for _ in 0..<4 {
+            emu.step()
+            precondition((798...800).contains(emu.audioSampleCount))
+        }
+    }
+    emu.setGain(0, channel: 5)
+    emu.step()
+    emu.step()
+    let muted = UnsafeBufferPointer(start: emu.audioSamples, count: Int(emu.audioSampleCount))
+    precondition(muted.allSatisfy { $0 == 0 })
     print("PCM samples \(sampleCount), peak \(peak)")
 }
 print("\(emu.width) × \(emu.height), \(emu.bytesPerRow) bytes per row")

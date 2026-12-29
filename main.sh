@@ -59,6 +59,8 @@ run_demo() {
 test_demos() {
     local demo
     mkdir -p "$derived"
+    xcrun swiftc NESDemo/ControllerInput.swift tests/ControllerInputTests.swift -o "$derived/input-test"
+    "$derived/input-test"
     xcrun clang++ -std=gnu++14 -O2 -Ines/include -Ines/include/apu \
         tests/engine.cpp nes/src/apu/*.cpp -o "$derived/engine-test"
     "$derived/engine-test" "$derived/engine-test.bin"

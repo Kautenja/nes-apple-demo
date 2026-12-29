@@ -51,6 +51,15 @@
 ///
 - (UInt8 * _Nullable)getController:(int)port;
 
+/// Whether player one was latched by the cartridge during the last step.
+@property (readonly, nonatomic) BOOL playerPolled;
+
+/// CPU speed in quarter steps, clamped to 1...8. Four is normal NTSC.
+- (void)setClockQuarters:(int)quarters;
+
+/// Linear gain 0...2 for pulse 1, pulse 2, triangle, noise, DMC and master (0...5).
+- (void)setGain:(float)value channel:(unsigned int)channel;
+
 /// Reset the emulator to its default state
 - (void)reset;
 
@@ -63,7 +72,7 @@
 @property (readonly, nonatomic) const int16_t * _Nonnull audioSamples;
 @property (readonly, nonatomic) NSUInteger audioSampleCount;
 
-/// Run one frame, replacing the previous PCM block even if it was never read.
+/// Run one nominal time slice at the selected speed, replacing the previous PCM block even if it was never read.
 - (void)step;
 
 /// Backup the current emulator state.

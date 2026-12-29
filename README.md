@@ -25,6 +25,18 @@ loading and frame timing. See [ConsoleView.swift](NESDemo/ConsoleView.swift)
 for controls and display layout. The [architecture overview](docs/architecture.md)
 follows a button press through the bridge to the next frame.
 
+## Clock and mixer
+
+Open the sliders button to adjust speed from 25% to 200% in 25% steps.
+The clock also changes pitch. Each voice and the master output range from
+silence to 200%. Tap a voice name to solo it and tap again to hear the mix.
+**Reset** restores normal speed and levels without restarting the game.
+Settings follow the current window across cartridge changes.
+
+On iPhone, the controls open in a sheet. Larger iPad windows can keep the
+mixer beside or below the game. Slide across the directional pad for
+diagonals and hold multiple buttons together.
+
 ## Cartridge support
 
 The [local mapper factory](nes/include/cartridge.hpp) selects one of seven

@@ -265,6 +265,10 @@ class Emulator {
         controllers[1].write_buttons(player2);
     }
 
+    bool take_player_poll() { return controllers[0].take_sampled(); }
+    void set_audio_level(unsigned channel, float level) { apu.set_level(channel, level); }
+    void set_clock_rate(long hz) { apu.set_clock_rate(hz); }
+
     /// Drain the mixed waveform after one CPU frame.
     long read_audio(int16_t* samples, long capacity) {
         return apu.read_samples(samples, capacity);

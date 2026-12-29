@@ -59,8 +59,32 @@ final class Console {
     private var timer: Timer?
     private var active = false
     private var keyboardFocused = false
-    private var keys: UInt8 = 0
-    private var touches: UInt8 = 0
+    @ObservationIgnored private var input = ControllerInput()
+    private(set) var heldButtons: UInt8 = 0
+    private(set) var inputGeneration = 0
+
+    var clockQuarters = 4 {
+        didSet { emulator?.setClockQuarters(Int32(clockQuarters)) }
+    }
+    var levels: [Float] = Array(repeating: 1, count: 6) {
+        didSet { applyMix() }
+    }
+    var solo: Int? {
+        didSet { applyMix() }
+    }
+
+    private func applyMix() {
+        for (index, gain) in levels.enumerated() {
+            let silent = index < 5 && solo != nil && solo != index
+            emulator?.setGain(silent ? 0 : gain, channel: UInt32(index))
+        }
+    }
+
+    func resetMix() {
+        clockQuarters = 4
+        solo = nil
+        levels = Array(repeating: 1, count: 6)
+    }
 
     func load(_ selection: Demo) {
         stop()
@@ -75,6 +99,8 @@ final class Console {
         error = nil
         machine.reset()
         emulator = machine
+        machine.setClockQuarters(Int32(clockQuarters))
+        applyMix()
         paused = false
         start()
     }
@@ -100,19 +126,15 @@ final class Console {
     func setKeyboardFocus(_ focused: Bool) {
         keyboardFocused = focused
         if !focused {
-            keys = 0
-            emulator?.getController(0)?.pointee = touches
+            press(input.keys, down: false, keyboard: true, cancelled: true)
         }
     }
 
-    func press(_ mask: UInt8, down: Bool, keyboard: Bool = false) {
-        guard timer != nil else { return }
-        if keyboard {
-            keys = down ? keys | mask : keys & ~mask
-        } else {
-            touches = down ? touches | mask : touches & ~mask
-        }
-        emulator?.getController(0)?.pointee = keys | touches
+    func press(_ mask: UInt8, down: Bool, keyboard: Bool = false, cancelled: Bool = false) {
+        guard timer != nil, mask != 0 else { return }
+        input.press(mask, down: down, keyboard: keyboard, cancelled: cancelled)
+        heldButtons = input.held
+        emulator?.getController(0)?.pointee = heldButtons
     }
 
     func toggleSound() {
@@ -147,8 +169,9 @@ final class Console {
         timer?.invalidate()
         timer = nil
         updateSound()
-        keys = 0
-        touches = 0
+        input = ControllerInput()
+        heldButtons = 0
+        inputGeneration &+= 1
         emulator?.getController(0)?.pointee = 0
     }
 
@@ -173,7 +196,9 @@ final class Console {
         // SwiftUI key events cannot distinguish left and right Shift.
         let select = keyboardFocused &&
             GCKeyboard.coalesced?.keyboardInput?.button(forKeyCode: .rightShift)?.isPressed == true
-        press(Pad.select.rawValue, down: select, keyboard: true)
+        if select != (input.keys & Pad.select.rawValue != 0) {
+            press(Pad.select.rawValue, down: select, keyboard: true)
+        }
         if let audio, !audio.running {
             // An output route change can stop the graph on any platform.
             // Reopen once. If it fails, keep video running and offer retry.
@@ -182,7 +207,11 @@ final class Console {
         let steps = audio?.framesNeeded ?? 1
         guard steps > 0 else { return }
         for _ in 0..<steps {
+            // Do not consume a quick tap until the game actually reads the pad.
+            var sampled = input
+            emulator.getController(0)?.pointee = sampled.sample()
             emulator.step()
+            if emulator.playerPolled { input = sampled }
             do {
                 try audio?.enqueue(emulator)
             } catch {

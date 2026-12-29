@@ -44,6 +44,20 @@ static void checkVoice(unsigned channel) {
         assert(*range.second - *range.first > 100);
     }
     assert((reads != 0) == (channel == 4));
+
+    auto hasSignal = [&] {
+        for (uint64_t i = 0; i < NES::CYCLES_PER_FRAME; ++i) apu.cycle();
+        const long count = apu.read_samples(pcm.data(), pcm.size());
+        return std::any_of(pcm.begin(), pcm.begin() + count, [](int16_t s) { return s != 0; });
+    };
+    apu.set_level(channel, 0);
+    hasSignal(); // Allow one block for the gain ramp.
+    assert(!hasSignal());
+    apu.set_level(channel, 1);
+    assert(hasSignal());
+    apu.set_level(5, 0);
+    hasSignal();
+    assert(!hasSignal());
 }
 
 static void checkBanks(const char* path, int id) {

@@ -20,8 +20,10 @@ fails, the view displays an error and lets the user choose another demo.
 `Pad` bits. While the timer runs, `Console.press` updates separate
 keyboard and touch masks. SwiftUI handles letters and Enter. Each frame,
 the session checks Right Shift through Game Controller while focused.
-It writes `keys | touches` to controller port zero. Releasing O leaves A
-pressed if a finger still holds the on-screen button.
+The iOS touch surfaces track each finger separately. The session presents
+a candidate input byte to port zero at each step. It consumes pending taps
+only after the cartridge latches that byte via $4016, even at slow clocks.
+Releasing O leaves A pressed while a finger still holds the button.
 See the [key bindings](../ROMs/README.md).
 
 The main actor serializes input, stepping and frame capture. Pausing,
@@ -48,14 +50,18 @@ serialization and the composite video filter are omitted.
 
 ## Audio and frame timing
 
-The main run loop ticks every 29,781 CPU cycles at 1,789,773 Hz. Each
+The timer interval stays at 29,781 / 1,789,773 seconds. The CPU clock and
+cycle budget scale together in quarter steps. The bridge carries fractional
+cycles into the next tick so slow playback preserves input and audio timing.
+Each
 [emulator cycle](../nes/include/emulator.hpp) advances the PPU
 three dots and the CPU and APU once. Mapper and APU interrupts share the
 CPU IRQ line. The DMC reads cartridge samples through the main bus.
 
-The [APU](../nes/include/apu.hpp) mixes both pulse channels,
-triangle, noise and DMC into one Blip buffer at 48 kHz. The bridge drains
-all samples after each frame, even while muted. Its signed 16-bit buffer
+The [APU](../nes/include/apu.hpp) renders each pulse, triangle, noise
+and DMC voice to a separate 48 kHz Blip buffer. It ramps gain changes
+over one block and clamps the sum to signed 16-bit PCM. The bridge drains
+every voice on each step, even when muted or soloing another voice. Its signed 16-bit buffer
 is valid until the next step, reset, restore or machine destruction.
 
 [ConsoleAudio](../NESDemo/ConsoleAudio.swift) copies PCM into

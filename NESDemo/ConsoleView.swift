@@ -5,9 +5,7 @@ import SwiftUI
 import AVFAudio
 import Combine
 
-enum Pad: UInt8 {
-    case a = 1, b = 2, select = 4, start = 8, up = 16, down = 32, left = 64, right = 128
-
+extension Pad {
     static let shortcuts: [KeyEquivalent: Pad] = [
         "o": .a, "p": .b, .return: .start,
         "w": .up, "s": .down, "a": .left, "d": .right
@@ -18,6 +16,7 @@ struct ConsoleView: View {
     @State private var console = Console()
     @Environment(\.scenePhase) private var phase
     @FocusState private var focused: Bool
+    @State private var settingsOpen = false
 
     var body: some View {
         VStack(spacing: 8) {
@@ -37,6 +36,10 @@ struct ConsoleView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
                 Spacer(minLength: 0)
+                Button("Clock and mixer", systemImage: "slider.horizontal.3") {
+                    settingsOpen.toggle()
+                }
+                .tint(settingsOpen ? .orange : .white)
                 Button(console.audioUnavailable ? "Retry sound" : (console.muted ? "Unmute" : "Mute"),
                        systemImage: console.audioUnavailable ? "speaker.badge.exclamationmark" :
                         (console.muted ? "speaker.slash.fill" : "speaker.wave.2.fill")) {
@@ -60,27 +63,23 @@ struct ConsoleView: View {
             .tint(.white)
 
             GeometryReader { area in
-                let wide = area.size.width > area.size.height * 1.45 && area.size.width >= 580
-                let unit = min(58, area.size.width / (wide ? 12 : 6.8))
-                if wide {
-                    HStack(spacing: 8) {
-                        directions(unit)
-                        display
-                        VStack(spacing: 24) {
-                            actions(unit)
-                            options
-                        }
+                let side = area.size.width >= 960 && area.size.height >= 540
+                let below = !side && area.size.width >= 680 && area.size.height >= 900
+                let layout = side ? AnyLayout(HStackLayout(spacing: 14)) : AnyLayout(VStackLayout(spacing: 12))
+                layout {
+                    playfield
+                    if settingsOpen && (side || below) {
+                        ConsoleSettings(console: console, horizontal: below, dismiss: closeSettings)
+                            .frame(width: side ? 334 : nil, height: below ? 328 : nil)
                     }
-                } else {
-                    VStack(spacing: 12) {
-                        display
-                        options
-                        HStack {
-                            directions(unit)
-                            Spacer()
-                            actions(unit)
-                        }
-                    }
+                }
+                .sheet(isPresented: Binding(get: { settingsOpen && !side && !below },
+                                            set: { settingsOpen = $0 }), onDismiss: { focused = true }) {
+                    ConsoleSettings(console: console, horizontal: false, dismiss: closeSettings)
+                        .preferredColorScheme(.dark)
+                        #if os(macOS)
+                        .frame(width: 380, height: 590)
+                        #endif
                 }
             }
             #if os(macOS)
@@ -137,7 +136,101 @@ struct ConsoleView: View {
         #endif
     }
 
+    private func closeSettings() {
+        settingsOpen = false
+        focused = true
+    }
+
+    private var playfield: some View {
+        GeometryReader { area in
+            let wide = area.size.width > area.size.height * 1.45 && area.size.width >= 580
+            let spacious = area.size.width >= 680 && area.size.height >= 600
+            let unit = min(spacious ? 76 : 58, area.size.width / (wide ? 12 : 6.8))
+            if wide {
+                HStack(spacing: 8) {
+                    directions(unit)
+                    display
+                    VStack(spacing: 24) {
+                        actions(unit)
+                        options
+                    }
+                }
+            } else {
+                VStack(spacing: 12) {
+                    display
+                    options
+                    HStack {
+                        directions(unit)
+                        Spacer()
+                        actions(unit)
+                    }
+                }
+            }
+        }
+    }
+
     private var display: some View {
+        ConsoleScreen(console: console).onTapGesture { focused = true }
+    }
+
+    private func directions(_ size: CGFloat) -> some View {
+        VStack(spacing: 0) {
+            key(.up, "▲", size)
+            HStack(spacing: size) {
+                key(.left, "◀", size)
+                key(.right, "▶", size)
+            }
+            key(.down, "▼", size)
+        }
+        .touchControls(.directions, console: console)
+    }
+
+    private func actions(_ size: CGFloat) -> some View {
+        HStack(spacing: 10) {
+            key(.b, "B", size * 1.24).offset(y: 10)
+            key(.a, "A", size * 1.24).offset(y: -10)
+        }
+        #if os(iOS)
+        .padding(.vertical, 10)
+        #endif
+        .touchControls(.actions, console: console)
+    }
+
+    private var options: some View {
+        HStack {
+            key(.select, "SELECT", 62)
+            key(.start, "START", 62)
+        }
+        .touchControls(.options, console: console)
+    }
+
+    private func key(_ button: Pad, _ title: String, _ size: CGFloat) -> some View {
+        let action = button == .a || button == .b
+        let small = button == .select || button == .start
+        return Text(title)
+            .font(small ? .caption.bold() : .title2.bold())
+            .frame(width: size, height: small ? 44 : size)
+            .background(action ? Color(red: 0.8, green: 0.08, blue: 0.17) : Color(white: 0.24),
+                        in: RoundedRectangle(cornerRadius: action ? size / 2 : 9))
+            #if os(iOS)
+            .scaleEffect(console.heldButtons & button.rawValue != 0 ? 0.9 : 1)
+            .brightness(console.heldButtons & button.rawValue != 0 ? 0.15 : 0)
+            .accessibilityAction {
+                console.press(button.rawValue, down: true)
+                console.press(button.rawValue, down: false)
+            }
+            #else
+            .modifier(HoldButton { down in console.press(button.rawValue, down: down) })
+            #endif
+            .accessibilityLabel(String(describing: button))
+            .accessibilityAddTraits(.isButton)
+    }
+}
+
+private struct ConsoleScreen: View {
+    let console: Console
+
+    var body: some View {
         ZStack {
             Color.black
             if let error = console.error {
@@ -151,45 +244,6 @@ struct ConsoleView: View {
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 8))
-        .onTapGesture { focused = true }
-    }
-
-    private func directions(_ size: CGFloat) -> some View {
-        VStack(spacing: 0) {
-            key(.up, "▲", size)
-            HStack(spacing: size) {
-                key(.left, "◀", size)
-                key(.right, "▶", size)
-            }
-            key(.down, "▼", size)
-        }
-    }
-
-    private func actions(_ size: CGFloat) -> some View {
-        HStack(spacing: 10) {
-            key(.b, "B", size * 1.24).offset(y: 10)
-            key(.a, "A", size * 1.24).offset(y: -10)
-        }
-    }
-
-    private var options: some View {
-        HStack {
-            key(.select, "SELECT", 62)
-            key(.start, "START", 62)
-        }
-    }
-
-    private func key(_ button: Pad, _ title: String, _ size: CGFloat) -> some View {
-        let action = button == .a || button == .b
-        let small = button == .select || button == .start
-        return Text(title)
-            .font(small ? .caption.bold() : .title2.bold())
-            .frame(width: size, height: small ? 44 : size)
-            .background(action ? Color(red: 0.8, green: 0.08, blue: 0.17) : Color(white: 0.24),
-                        in: RoundedRectangle(cornerRadius: action ? size / 2 : 9))
-            .modifier(HoldButton { down in console.press(button.rawValue, down: down) })
-            .accessibilityLabel(String(describing: button))
-            .accessibilityAddTraits(.isButton)
     }
 }
 
@@ -209,3 +263,86 @@ private struct HoldButton: ViewModifier {
             .onDisappear { changed(false) }
     }
 }
+
+private extension View {
+    @MainActor @ViewBuilder
+    func touchControls(_ group: TouchGroup, console: Console) -> some View {
+        #if os(iOS)
+        overlay {
+            TouchSurface(group: group, console: console)
+                .id(console.inputGeneration)
+                .accessibilityHidden(true)
+        }
+        #else
+        self
+        #endif
+    }
+}
+
+#if os(iOS)
+import UIKit
+
+/// Track each finger directly, independently of SwiftUI gesture updates.
+private struct TouchSurface: UIViewRepresentable {
+    let group: TouchGroup
+    let console: Console
+
+    func makeUIView(context: Context) -> Contacts {
+        let view = Contacts()
+        view.isMultipleTouchEnabled = true
+        view.group = group
+        view.console = console
+        view.generation = console.inputGeneration
+        return view
+    }
+
+    func updateUIView(_ view: Contacts, context: Context) {}
+
+    final class Contacts: UIView {
+        weak var console: Console?
+        var group = TouchGroup.directions
+        var generation = 0
+        private var contacts: [ObjectIdentifier: UInt8] = [:]
+        private var held: UInt8 = 0
+
+        private func update(_ touches: Set<UITouch>, ending: Bool, cancelled: Bool = false) {
+            for touch in touches {
+                let id = ObjectIdentifier(touch)
+                contacts[id] = ending ? nil : group.buttons(at: touch.location(in: self), in: bounds)
+            }
+            publish(cancelled: cancelled)
+        }
+
+        private func publish(cancelled: Bool) {
+            guard let console, console.inputGeneration == generation else { return }
+            let next = contacts.values.reduce(UInt8(0), |)
+            console.press(held & ~next, down: false, cancelled: cancelled)
+            console.press(next & ~held, down: true)
+            held = next
+        }
+
+        override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+            update(touches, ending: false)
+        }
+
+        override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+            update(touches, ending: false)
+        }
+
+        override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+            update(touches, ending: true)
+        }
+
+        override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+            update(touches, ending: true, cancelled: true)
+        }
+
+        override func didMoveToWindow() {
+            if window == nil {
+                contacts.removeAll()
+                publish(cancelled: true)
+            }
+        }
+    }
+}
+#endif

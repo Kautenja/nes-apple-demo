@@ -21,6 +21,7 @@ class Controller {
     NES_Byte joypad_buttons = 0;
     /// the state of the buttons
     NES_Byte joypad_bits = 0;
+    bool sampled = false;
 
  public:
     // /// the values of buttons on the NES
@@ -45,10 +46,20 @@ class Controller {
     ///
     inline void write_buttons(NES_Byte buttons) { joypad_buttons = buttons; }
 
+    /// At slower clocks a host slice can end before the next $4016 poll.
+    bool take_sampled() {
+        const bool result = sampled;
+        sampled = false;
+        return result;
+    }
+
     /// Strobe the controller.
     inline void strobe(NES_Byte b) {
         is_strobe = (b & 1);
-        if (!is_strobe) joypad_bits = joypad_buttons;
+        if (!is_strobe) {
+            joypad_bits = joypad_buttons;
+            sampled = true;
+        }
     }
 
     /// Read the controller state.
