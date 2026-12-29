@@ -9,10 +9,13 @@ the emulator, timer, held buttons, current frame and error state.
 
 On appearance the view loads the selected demo. The `Demo` launch default
 selects a bundled resource by name, falling back to Chaos Cartridge for
-an absent or unknown value. Choosing a demo or pressing Restart calls
-`Console.load`. It stops the clock, discards the previous frame and
-emulator, looks up the resource and resets a new machine. If loading
-fails, the view displays an error and lets the user choose another demo.
+an absent or unknown value. The picker and drop handler copy a selected
+`.nes` file into temporary storage while access is valid. The window keeps
+that copy for Restart and releases it when the cartridge changes.
+
+`Console.load` constructs the replacement machine before stopping the
+current one. On success it clears the frame, resets the new machine and
+resumes play. A failed import shows an alert and preserves the session.
 
 ## Input and lifecycle
 

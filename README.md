@@ -37,6 +37,16 @@ On iPhone, the controls open in a sheet. Larger iPad windows can keep the
 mixer beside or below the game. Slide across the directional pad for
 diagonals and hold multiple buttons together.
 
+## Open a ROM
+
+Choose **Open ROM…** in the controller menu and select an uncompressed
+`.nes` file in Files or the Mac file picker. You can also drop one file
+onto the console. On Mac, **File → Open ROM…** (⌘O) opens the picker.
+
+**Restart** reloads the window’s temporary copy. Choose any of the nine
+bundled demos to switch back. Imported files stay out of the demo list.
+If a file cannot load, the current cartridge stays in place.
+
 ## Cartridge support
 
 The [local mapper factory](nes/include/cartridge.hpp) selects one of seven

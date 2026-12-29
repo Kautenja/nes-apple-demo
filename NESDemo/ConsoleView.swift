@@ -17,11 +17,35 @@ struct ConsoleView: View {
     @Environment(\.scenePhase) private var phase
     @FocusState private var focused: Bool
     @State private var settingsOpen = false
+    @State private var choosingROM = false
+    @State private var dropTarget = false
+
+    private func finishImport(_ rom: ImportedROM?) {
+        if let rom {
+            console.load(rom)
+        } else {
+            console.importError = "Choose one readable, uncompressed .nes file."
+        }
+        focused = true
+    }
+
+    private func dropROM(_ providers: [NSItemProvider]) -> Bool {
+        guard providers.count == 1, let provider = providers.first else {
+            finishImport(nil)
+            return false
+        }
+        ImportedROM.receive(from: provider) { rom in
+            Task { @MainActor in finishImport(rom) }
+        }
+        return true
+    }
 
     var body: some View {
         VStack(spacing: 8) {
             HStack {
                 Menu {
+                    Button("Open ROM…", systemImage: "folder") { choosingROM = true }
+                    Divider()
                     ForEach(Demo.allCases, id: \.self) { demo in
                         Button(demo.title) {
                             console.load(demo)
@@ -29,7 +53,7 @@ struct ConsoleView: View {
                         }
                     }
                 } label: {
-                    Label(console.demo.title, systemImage: "gamecontroller.fill")
+                    Label(console.title, systemImage: "gamecontroller.fill")
                         .labelStyle(.titleAndIcon)
                         .font(.headline)
                 }
@@ -53,7 +77,7 @@ struct ConsoleView: View {
                 }
                 .disabled(console.error != nil)
                 Button("Restart", systemImage: "arrow.counterclockwise") {
-                    console.load(console.demo)
+                    console.restart()
                     focused = true
                 }
             }
@@ -92,6 +116,28 @@ struct ConsoleView: View {
         .foregroundStyle(.white)
         .background(Color(white: 0.105).ignoresSafeArea())
         .preferredColorScheme(.dark)
+        #if os(macOS)
+        .focusedSceneValue(\.openROM, { choosingROM = true })
+        #endif
+        .overlay {
+            if dropTarget {
+                RoundedRectangle(cornerRadius: 12).stroke(Color.accentColor, lineWidth: 4)
+                    .allowsHitTesting(false)
+            }
+        }
+        .onDrop(of: [.fileURL, .data], isTargeted: $dropTarget, perform: dropROM)
+        .fileImporter(isPresented: $choosingROM, allowedContentTypes: [.data]) { result in
+            let rom = try? ImportedROM(result.get())
+            finishImport(rom)
+        }
+        .alert("Couldn’t open cartridge", isPresented: Binding(
+            get: { console.importError != nil },
+            set: { if !$0 { console.importError = nil } }
+        )) {
+            Button("OK") { focused = true }
+        } message: {
+            Text(console.importError ?? "")
+        }
         .focusable()
         .focusEffectDisabled()
         .focused($focused)
@@ -108,7 +154,7 @@ struct ConsoleView: View {
             console.setKeyboardFocus(value)
         }
         .onAppear {
-            console.load(console.demo)
+            console.restart()
             focused = true
         }
         .onChange(of: phase, initial: true) { _, phase in

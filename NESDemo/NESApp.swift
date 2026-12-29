@@ -3,6 +3,7 @@
 
 import SwiftUI
 import GameController
+import UniformTypeIdentifiers
 
 @main
 struct NESApp: App {
@@ -15,8 +16,86 @@ struct NESApp: App {
         }
         #if os(macOS)
         .defaultSize(width: 820, height: 620)
+        .commands { ROMCommands() }
         #endif
     }
+}
+
+#if os(macOS)
+struct OpenROMKey: FocusedValueKey {
+    typealias Value = () -> Void
+}
+
+extension FocusedValues {
+    var openROM: OpenROMKey.Value? {
+        get { self[OpenROMKey.self] }
+        set { self[OpenROMKey.self] = newValue }
+    }
+}
+
+private struct ROMCommands: Commands {
+    @FocusedValue(\.openROM) private var openROM
+
+    var body: some Commands {
+        CommandGroup(after: .newItem) {
+            Button("Open ROM…") { openROM?() }
+                .keyboardShortcut("o")
+                .disabled(openROM == nil)
+        }
+    }
+}
+#endif
+
+/// Retain a private copy for Restart after the file provider releases its URL.
+final class ImportedROM: Sendable {
+    let title: String
+    let url: URL
+
+    @MainActor static func receive(from provider: NSItemProvider, completion: @escaping @Sendable (ImportedROM?) -> Void) {
+        @MainActor func receiveFile() {
+            // Copy inside the callback while the provider's temporary URL is valid.
+            let name = provider.suggestedName
+            provider.loadInPlaceFileRepresentation(forTypeIdentifier: UTType.data.identifier) { url, _, _ in
+                completion(url.flatMap { try? ImportedROM($0, suggestedName: name) })
+            }
+        }
+
+        if provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) {
+            provider.loadDataRepresentation(forTypeIdentifier: UTType.fileURL.identifier) { data, _ in
+                let url = data.flatMap { URL(dataRepresentation: $0, relativeTo: nil) }
+                if let url, let rom = try? ImportedROM(url) {
+                    completion(rom)
+                } else {
+                    Task { @MainActor in receiveFile() }
+                }
+            }
+        } else {
+            receiveFile()
+        }
+    }
+
+    init(_ source: URL, suggestedName: String? = nil) throws {
+        let scoped = source.startAccessingSecurityScopedResource()
+        defer { if scoped { source.stopAccessingSecurityScopedResource() } }
+        let name = suggestedName.map { URL(fileURLWithPath: $0) }
+        let original = source.pathExtension.lowercased() == "nes" ? source : (name ?? source)
+        guard source.isFileURL, original.pathExtension.lowercased() == "nes",
+              try source.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else {
+            throw CocoaError(.fileReadUnsupportedScheme)
+        }
+        // The core supports at most 255 PRG and 255 CHR banks.
+        let limit = 16 + 255 * (16384 + 8192)
+        let file = try FileHandle(forReadingFrom: source)
+        defer { try? file.close() }
+        guard let bytes = try file.read(upToCount: limit + 1), bytes.count <= limit else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        title = original.deletingPathExtension().lastPathComponent
+        url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".nes")
+        try bytes.write(to: url, options: .atomic)
+    }
+
+    deinit { try? FileManager.default.removeItem(at: url) }
 }
 
 enum Demo: String, CaseIterable {
@@ -48,7 +127,10 @@ enum Demo: String, CaseIterable {
 /// The main actor owns the native buffers. Only immutable copies leave it.
 @MainActor @Observable
 final class Console {
-    private(set) var demo = Demo(rawValue: UserDefaults.standard.string(forKey: "Demo") ?? "") ?? .chaos
+    private var imported: ImportedROM?
+    var title: String { imported?.title ?? demo.title }
+    var importError: String?
+    private var demo = Demo(rawValue: UserDefaults.standard.string(forKey: "Demo") ?? "") ?? .chaos
     private(set) var frame: CGImage?
     private(set) var error: String?
     private(set) var paused = false
@@ -86,16 +168,38 @@ final class Console {
         levels = Array(repeating: 1, count: 6)
     }
 
+    func restart() {
+        if let imported {
+            load(imported)
+        } else {
+            load(demo)
+        }
+    }
+
     func load(_ selection: Demo) {
-        stop()
-        demo = selection
-        frame = nil
-        emulator = nil
         guard let path = Bundle.main.path(forResource: selection.rawValue, ofType: "nes"),
               let machine = NESEmulator(romPath: path) else {
-            error = "Could not load \(selection.title). Try another cartridge."
+            let message = "Could not load \(selection.title). Try another cartridge."
+            if emulator == nil { error = message } else { importError = message }
             return
         }
+        demo = selection
+        imported = nil
+        install(machine)
+    }
+
+    func load(_ rom: ImportedROM) {
+        guard let machine = NESEmulator(romPath: rom.url.path) else {
+            importError = "The file is invalid or uses an unsupported cartridge layout."
+            return
+        }
+        imported = rom
+        install(machine)
+    }
+
+    private func install(_ machine: NESEmulator) {
+        stop()
+        frame = nil
         error = nil
         machine.reset()
         emulator = machine
