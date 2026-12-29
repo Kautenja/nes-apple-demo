@@ -13,6 +13,8 @@ extension Pad {
 }
 
 struct ConsoleView: View {
+    @Environment(ROMLibrary.self) private var library
+    @State private var pendingRemoval: SavedROM?
     @State private var console = Console()
     @Environment(\.scenePhase) private var phase
     @FocusState private var focused: Bool
@@ -22,7 +24,7 @@ struct ConsoleView: View {
 
     private func finishImport(_ rom: ImportedROM?) {
         if let rom {
-            console.load(rom)
+            console.importROM(rom, into: library)
         } else {
             console.importError = "Choose one readable, uncompressed .nes file."
         }
@@ -40,18 +42,38 @@ struct ConsoleView: View {
         return true
     }
 
+    @ViewBuilder private var cartridgeMenu: some View {
+        Button("Open ROM…", systemImage: "folder") { choosingROM = true }
+        Section("Bundled") {
+            ForEach(Demo.allCases, id: \.self) { demo in
+                Button(demo.title) {
+                    console.load(demo)
+                    focused = true
+                }
+            }
+        }
+        if !library.entries.isEmpty {
+            Section("Imported") {
+                ForEach(library.entries) { entry in
+                    Button(entry.title) {
+                        console.load(entry)
+                        focused = true
+                    }
+                }
+            }
+            Menu("Remove Imported ROM…", systemImage: "trash") {
+                ForEach(library.entries) { entry in
+                    Button(entry.title) { pendingRemoval = entry }
+                }
+            }
+        }
+    }
+
     var body: some View {
         VStack(spacing: 8) {
             HStack {
                 Menu {
-                    Button("Open ROM…", systemImage: "folder") { choosingROM = true }
-                    Divider()
-                    ForEach(Demo.allCases, id: \.self) { demo in
-                        Button(demo.title) {
-                            console.load(demo)
-                            focused = true
-                        }
-                    }
+                    cartridgeMenu
                 } label: {
                     Label(console.title, systemImage: "gamecontroller.fill")
                         .labelStyle(.titleAndIcon)
@@ -130,7 +152,29 @@ struct ConsoleView: View {
             let rom = try? ImportedROM(result.get())
             finishImport(rom)
         }
-        .alert("Couldn’t open cartridge", isPresented: Binding(
+        .confirmationDialog("Remove “\(pendingRemoval?.title ?? "")”?",
+                            isPresented: Binding(
+                                get: { pendingRemoval != nil },
+                                set: { if !$0 { pendingRemoval = nil } }
+                            ), titleVisibility: .visible, presenting: pendingRemoval) { entry in
+            Button("Remove", role: .destructive) {
+                do {
+                    try library.remove(entry)
+                } catch {
+                    console.importError = "Could not remove \(entry.title). \(error.localizedDescription)"
+                }
+                focused = true
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
+            Text("Only the app’s copy will be deleted. Windows playing it will return to a bundled demo.")
+        }
+        .onChange(of: library.entries) { _, entries in
+            if let current = console.imported, !entries.contains(current) {
+                console.restoreDemo()
+            }
+        }
+        .alert("Cartridge error", isPresented: Binding(
             get: { console.importError != nil },
             set: { if !$0 { console.importError = nil } }
         )) {
@@ -155,6 +199,9 @@ struct ConsoleView: View {
         }
         .onAppear {
             console.restart()
+            if let error = library.readError {
+                console.importError = "Could not read imported ROMs. \(error)"
+            }
             focused = true
         }
         .onChange(of: phase, initial: true) { _, phase in
