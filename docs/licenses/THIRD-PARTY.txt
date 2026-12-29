@@ -1,5 +1,13 @@
-nes-apple-demo RackNES port
-===========================
+NES Apple Demo
+==============
+
+Copyright 2019-2026 Christian Kauten / Arhythmetic Units.
+The combined program uses GNU GPL version 3. See LICENSE in the app bundle.
+The MIT notice below covers both the original Apple app code and the
+identified nes-py adaptations. Individual file notices remain in effect.
+
+RackNES port
+------------
 
 Source: https://github.com/Arhythmetic-Units/RackNES/tree/cadf3615ab27d2a0064564506c54fceebc955b98/src/nes
 RackNES by Christian Kauten and contributors, GPL-3.0-or-later.

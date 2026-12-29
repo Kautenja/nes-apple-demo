@@ -71,10 +71,12 @@ See [Contributing](CONTRIBUTING.md) for repository checks and style guides.
 
 ## License
 
-The original app code retains its [MIT License](LICENSE). The imported
-RackNES core uses [GPL-3.0-or-later](ROMs/launcher/LICENSE) and includes
-[LGPL sound components](docs/licenses/LGPL-2.1.txt). See the
-[engine notices](docs/licenses/THIRD-PARTY.txt) for attribution and terms.
-Cartridge images are separate from the emulator source. Check the
-license supplied with each cartridge before redistributing it.
+NES Apple Demo combines the original [MIT-licensed app code](docs/licenses/MIT.txt)
+with the RackNES core. The combined program uses the
+[GNU General Public License v3](LICENSE).
+
+The nine standalone demos use the [RackNES Cartridge License](ROMs/LicenseRef-RackNES-Cartridge.txt).
+The [launcher](ROMs/launcher/) uses GPL-3.0-or-later. See the
+[licensing guide](LICENSING.md) for component terms and attribution.
+
 This educational project is independent of Nintendo.
