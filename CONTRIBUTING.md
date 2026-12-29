@@ -1,4 +1,4 @@
-# Contributing to nes-iOS
+# Contributing to nes-apple-demo
 
 Base new work on `main`. Keep a pull request focused on one behavior or
 maintenance task. Explain the reason for the change and what you checked.

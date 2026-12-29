@@ -1,32 +1,33 @@
-# nes-iOS
+# NES Apple Demo
 
-A Nintendo Entertainment System emulator with a SwiftUI interface for
-touch and keyboard input. An Objective-C++ bridge connects the app to
+A Nintendo Entertainment System emulator demo for iPhone, iPad, Mac and
+Apple Vision Pro. The SwiftUI interface supports touch and keyboard
+input. An Objective-C++ bridge connects the app to
 the [RackNES core](https://github.com/Arhythmetic-Units/RackNES/tree/cadf3615ab27d2a0064564506c54fceebc955b98/src/nes),
 adapted from [nes-py](https://github.com/Kautenja/nes-py).
 
 ## Explore the project
 
-Open `nesSwift.xcodeproj` with `./main.sh open`. The [SwiftUI app](NES%20Emulator%20iOS/)
-targets iPhone, iPad, Mac and Vision Pro.
-The `NES Emulator iOS` target specifies iOS 17 and visionOS 1. The
-`NES Emulator macOS` target specifies macOS 14.
+Open `NESDemo.xcodeproj` with `./main.sh open`. The [SwiftUI app](NESDemo/)
+uses the display name **NES Demo**.
+The `NES Demo iOS` target specifies iOS 17 and visionOS 1. The
+`NES Demo macOS` target specifies macOS 14.
 
 The app starts with **Chaos Cartridge** by default. Use the controller
 menu to switch demos, **Pause** to suspend play or **Restart** to reload
 the current cartridge. The speaker button mutes or restores the two pulse
 voices, triangle, noise and DMC sample playback together. If audio is
-unavailable, use the same button to retry. See the [demo controls](ROMs/README.md) for keyboard
-shortcuts and launch arguments.
+unavailable, use the same button to retry. See the [demo controls](ROMs/README.md)
+for keyboard shortcuts and launch arguments.
 
-Start in [NESApp.swift](NES%20Emulator%20iOS/NESApp.swift) for window creation, cartridge loading and frame
-timing. See [ConsoleView.swift](NES%20Emulator%20iOS/ConsoleView.swift) for controls and display layout. The
-[architecture overview](docs/architecture.md) follows a button press
-through the bridge to the next frame.
+Start in [NESApp.swift](NESDemo/NESApp.swift) for window creation, cartridge
+loading and frame timing. See [ConsoleView.swift](NESDemo/ConsoleView.swift)
+for controls and display layout. The [architecture overview](docs/architecture.md)
+follows a button press through the bridge to the next frame.
 
 ## Cartridge support
 
-The [local mapper factory](nesSwift/nes/include/cartridge.hpp) selects one of seven
+The [local mapper factory](nes/include/cartridge.hpp) selects one of seven
 implementations. A matching mapper alone does not guarantee a game will run.
 
 | iNES mapper | Implementation |

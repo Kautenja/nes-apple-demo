@@ -1,4 +1,4 @@
-# nes-iOS agent instructions
+# nes-apple-demo agent instructions
 
 Read the [README](README.md), [contributor guide](CONTRIBUTING.md) and
 [architecture overview](docs/architecture.md) before changing behavior.

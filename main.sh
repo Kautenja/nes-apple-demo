@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")"
 root="$PWD"
-project=nesSwift.xcodeproj
+project=NESDemo.xcodeproj
 derived="$root/.build/DerivedData"
 demos=(ChaosCartridge BitCrusher BreakbeatBandit NoiseDepartment Orbit16 PulseBay Radio1985 RasterDreams TrashDash)
 
@@ -33,7 +33,7 @@ usage_error() {
 }
 
 build_simulator() {
-    xcodebuild -project "$project" -scheme "NES Emulator iOS" \
+    xcodebuild -project "$project" -scheme "NES Demo iOS" \
         -configuration "$1" -destination "generic/platform=iOS Simulator" \
         -derivedDataPath "$derived" \
         "IPHONEOS_DEPLOYMENT_TARGET=${IPHONEOS_DEPLOYMENT_TARGET:-17.0}" build
@@ -41,7 +41,7 @@ build_simulator() {
 
 run_demo() {
     local demo="$1" device="${SIMULATOR_UDID:-booted}" identifier
-    local app="$derived/Build/Products/Debug-iphonesimulator/NES Emulator.app"
+    local app="$derived/Build/Products/Debug-iphonesimulator/NES Demo.app"
     local candidate
     for candidate in "${demos[@]}"; do
         if [[ "$candidate" == "$demo" ]]; then
@@ -59,15 +59,15 @@ run_demo() {
 test_demos() {
     local demo
     mkdir -p "$derived"
-    xcrun clang++ -std=gnu++14 -O2 -InesSwift/nes/include -InesSwift/nes/include/apu \
-        tests/engine.cpp nesSwift/nes/src/apu/*.cpp -o "$derived/engine-test"
+    xcrun clang++ -std=gnu++14 -O2 -Ines/include -Ines/include/apu \
+        tests/engine.cpp nes/src/apu/*.cpp -o "$derived/engine-test"
     "$derived/engine-test" "$derived/engine-test.bin"
-    xcodebuild -project "$project" -scheme nesSwift -configuration Debug \
+    xcodebuild -project "$project" -scheme NESDemoCLI -configuration Debug \
         -destination 'platform=macOS' -derivedDataPath "$derived" \
         CODE_SIGNING_ALLOWED=NO build
     for demo in "${demos[@]}"; do
         printf 'Stepping %s\n' "$demo"
-        "$derived/Build/Products/Debug/nesSwift" "$root/ROMs/$demo.nes" --smoke-test
+        "$derived/Build/Products/Debug/NESDemoCLI" "$root/ROMs/$demo.nes" --smoke-test
     done
 }
 
@@ -93,10 +93,10 @@ case "${1:-help}" in
         ;;
     run) run_demo "${2-ChaosCartridge}" ;;
     mac)
-        xcodebuild -project "$project" -scheme "NES Emulator macOS" \
+        xcodebuild -project "$project" -scheme "NES Demo macOS" \
             -configuration Debug -destination 'platform=macOS' \
             -derivedDataPath "$derived" build
-        open "$derived/Build/Products/Debug/NES Emulator.app"
+        open "$derived/Build/Products/Debug/NES Demo.app"
         ;;
     test) test_demos ;;
     clean)

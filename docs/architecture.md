@@ -2,7 +2,7 @@
 
 ## Window and session
 
-The iOS, visionOS and macOS builds share the [SwiftUI app sources](../NES%20Emulator%20iOS/).
+The iOS, visionOS and macOS builds share the [SwiftUI app sources](../NESDemo/).
 In `NESApp.swift`, `NESApp` creates a `WindowGroup`. Each `ConsoleView`
 keeps its own observable `Console` in SwiftUI state. That session owns
 the emulator, timer, held buttons, current frame and error state.
@@ -32,16 +32,16 @@ the user has not paused. A second start cannot create a duplicate timer.
 
 ## Native ownership and loading
 
-The [bridging header](../nesSwift/nes/nes-Bridging-Header.hpp) imports the
-[NESEmulator interface](../nesSwift/nes/emulator_wrapper.h). The
-[Objective-C++ wrapper](../nesSwift/nes/emulator_wrapper.mm) owns a C++
+The [bridging header](../nes/nes-Bridging-Header.hpp) imports the
+[NESEmulator interface](../nes/emulator_wrapper.h). The
+[Objective-C++ wrapper](../nes/emulator_wrapper.mm) owns a C++
 `Emulator` through `std::unique_ptr`. Construction failures return `nil`
 to Swift. Controller, RAM and screen pointers borrow native storage and
 must never outlive their machine.
 
-The [ROM loader](../nesSwift/nes/include/rom.hpp) checks the iNES header
+The [ROM loader](../nes/include/rom.hpp) checks the iNES header
 and payload length. RackNES rejects trainers. The
-[cartridge factory](../nesSwift/nes/include/cartridge.hpp) checks board
+[cartridge factory](../nes/include/cartridge.hpp) checks board
 layouts, creates a mapper and gives both buses access to it. The app uses
 the CPU, PPU, APU and in-memory snapshot support from RackNES. Rack patch
 serialization and the composite video filter are omitted.
@@ -49,16 +49,16 @@ serialization and the composite video filter are omitted.
 ## Audio and frame timing
 
 The main run loop ticks every 29,781 CPU cycles at 1,789,773 Hz. Each
-[emulator cycle](../nesSwift/nes/include/emulator.hpp) advances the PPU
+[emulator cycle](../nes/include/emulator.hpp) advances the PPU
 three dots and the CPU and APU once. Mapper and APU interrupts share the
 CPU IRQ line. The DMC reads cartridge samples through the main bus.
 
-The [APU](../nesSwift/nes/include/apu.hpp) mixes both pulse channels,
+The [APU](../nes/include/apu.hpp) mixes both pulse channels,
 triangle, noise and DMC into one Blip buffer at 48 kHz. The bridge drains
 all samples after each frame, even while muted. Its signed 16-bit buffer
 is valid until the next step, reset, restore or machine destruction.
 
-[ConsoleAudio](../NES%20Emulator%20iOS/ConsoleAudio.swift) copies PCM into
+[ConsoleAudio](../NESDemo/ConsoleAudio.swift) copies PCM into
 floating-point buffers on the main actor. An AVAudioPlayerNode feeds the
 AVAudioEngine mixer, which converts to the output device format. The
 audio callback never reads emulator memory. Two frames prime playback.
@@ -78,8 +78,8 @@ graph and its pending buffers. A new graph starts on resume or unmute.
 
 ## Command-line smoke test
 
-[main.sh](../main.sh) builds the macOS `nesSwift` tool for `./main.sh test`
-and invokes it once per bundled demo. The [tool](../nesSwift/main.swift)
+[main.sh](../main.sh) builds the macOS `NESDemoCLI` tool for `./main.sh test`
+and invokes it once per bundled demo. The [tool](../NESDemoCLI/main.swift)
 checks video, controller input, audio and backup over 90 frames. It renders
 the player graph offline at 44.1 kHz stereo. The [native tests](../tests/engine.cpp)
 exercise the five voices separately and check mapper banks using synthetic

@@ -58,6 +58,6 @@ In Xcode, open **Edit Scheme → Run → Arguments**.
 Add `-Demo BitCrusher` or `-Demo Orbit16` under **Arguments Passed On Launch**.
 Disable that argument to return to Chaos Cartridge.
 
-The `nesSwift` command-line target also defaults to Chaos Cartridge.
+The `NESDemoCLI` command-line target also defaults to Chaos Cartridge.
 Pass a path such as `ROMs/Orbit16.nes` from the repository root to test
 another cartridge.

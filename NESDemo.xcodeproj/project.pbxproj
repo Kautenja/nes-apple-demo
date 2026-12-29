@@ -82,7 +82,7 @@
 		095005C6229B797A003CAF8E /* BitCrusher.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = BitCrusher.nes; sourceTree = "<group>"; };
 		095005C8229B8E00003CAF8E /* Orbit16.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = Orbit16.nes; sourceTree = "<group>"; };
 		095005CA229B8E00003CAF8E /* LicenseRef-RackNES-Cartridge.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LicenseRef-RackNES-Cartridge.txt"; sourceTree = "<group>"; };
-		09AE3D18229B05260008C759 /* nesSwift */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = nesSwift; sourceTree = BUILT_PRODUCTS_DIR; };
+		09AE3D18229B05260008C759 /* NESDemoCLI */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = NESDemoCLI; sourceTree = BUILT_PRODUCTS_DIR; };
 		09AE3D1B229B05260008C759 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		09AE3D25229B05520008C759 /* controller.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = controller.hpp; sourceTree = "<group>"; };
 		09AE3D26229B05520008C759 /* cpu.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = cpu.hpp; sourceTree = "<group>"; };
@@ -99,11 +99,11 @@
 		09AE3D72229B06570008C759 /* nes-Bridging-Header.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = "nes-Bridging-Header.hpp"; sourceTree = "<group>"; };
 		09AE3D75229B16360008C759 /* emulator_wrapper.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = emulator_wrapper.mm; sourceTree = "<group>"; };
 		09AE3D77229B164E0008C759 /* emulator_wrapper.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = emulator_wrapper.h; sourceTree = "<group>"; };
-		09AE3DD1229B29550008C759 /* NES Emulator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "NES Emulator.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		09AE3DD1229B29550008C759 /* NES Demo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "NES Demo.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		09AE3DD3229B29550008C759 /* NESApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NESApp.swift; sourceTree = "<group>"; };
 		09AE3DD5229B29560008C759 /* ConsoleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleView.swift; sourceTree = "<group>"; };
 		09AE3DDD229B29560008C759 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		09AE3DE2229B29560008C759 /* NES Emulator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "NES Emulator.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		09AE3DE2229B29560008C759 /* NES Demo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "NES Demo.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		09AE3E15229B2CA20008C759 /* ChaosCartridge.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = ChaosCartridge.nes; sourceTree = "<group>"; };
 		09AE3E18229B4D370008C759 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0EA6B41B90E82CC9276545C8 /* THIRD-PARTY.txt */ = {isa = PBXFileReference; includeInIndex = 1; name = "THIRD-PARTY.txt"; path = "docs/licenses/THIRD-PARTY.txt"; sourceTree = "<group>"; };
@@ -170,8 +170,9 @@
 			isa = PBXGroup;
 			children = (
 				09AE3E14229B2CA20008C759 /* ROMs */,
-				09AE3D1A229B05260008C759 /* nesSwift */,
-				09AE3DD2229B29550008C759 /* NES Emulator iOS */,
+				09AE3D22229B05520008C759 /* nes */,
+				09AE3D1A229B05260008C759 /* NESDemoCLI */,
+				09AE3DD2229B29550008C759 /* NESDemo */,
 				09AE3D19229B05260008C759 /* Products */,
 				15A1E49C009122AF609A0E3F /* Engine licenses */,
 			);
@@ -180,20 +181,19 @@
 		09AE3D19229B05260008C759 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				09AE3D18229B05260008C759 /* nesSwift */,
-				09AE3DD1229B29550008C759 /* NES Emulator.app */,
-				09AE3DE2229B29560008C759 /* NES Emulator.app */,
+				09AE3D18229B05260008C759 /* NESDemoCLI */,
+				09AE3DD1229B29550008C759 /* NES Demo.app */,
+				09AE3DE2229B29560008C759 /* NES Demo.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		09AE3D1A229B05260008C759 /* nesSwift */ = {
+		09AE3D1A229B05260008C759 /* NESDemoCLI */ = {
 			isa = PBXGroup;
 			children = (
-				09AE3D22229B05520008C759 /* nes */,
 				09AE3D1B229B05260008C759 /* main.swift */,
 			);
-			path = nesSwift;
+			path = NESDemoCLI;
 			sourceTree = "<group>";
 		};
 		09AE3D22229B05520008C759 /* nes */ = {
@@ -253,7 +253,7 @@
 			path = src;
 			sourceTree = "<group>";
 		};
-		09AE3DD2229B29550008C759 /* NES Emulator iOS */ = {
+		09AE3DD2229B29550008C759 /* NESDemo */ = {
 			isa = PBXGroup;
 			children = (
 				09AE3DD3229B29550008C759 /* NESApp.swift */,
@@ -262,7 +262,7 @@
 				09AE3E18229B4D370008C759 /* Assets.xcassets */,
 				1D01EE618E704103333BA0D0 /* ConsoleAudio.swift */,
 			);
-			path = "NES Emulator iOS";
+			path = NESDemo;
 			sourceTree = "<group>";
 		};
 		09AE3E14229B2CA20008C759 /* ROMs */ = {
@@ -334,9 +334,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		09AE3D17229B05260008C759 /* nesSwift */ = {
+		09AE3D17229B05260008C759 /* NESDemoCLI */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 09AE3D1F229B05260008C759 /* Build configuration list for PBXNativeTarget "nesSwift" */;
+			buildConfigurationList = 09AE3D1F229B05260008C759 /* Build configuration list for PBXNativeTarget "NESDemoCLI" */;
 			buildPhases = (
 				09AE3D14229B05260008C759 /* Sources */,
 				09AE3D15229B05260008C759 /* Frameworks */,
@@ -346,14 +346,14 @@
 			);
 			dependencies = (
 			);
-			name = nesSwift;
-			productName = nesSwift;
-			productReference = 09AE3D18229B05260008C759 /* nesSwift */;
+			name = NESDemoCLI;
+			productName = NESDemoCLI;
+			productReference = 09AE3D18229B05260008C759 /* NESDemoCLI */;
 			productType = "com.apple.product-type.tool";
 		};
-		09AE3DD0229B29550008C759 /* NES Emulator iOS */ = {
+		09AE3DD0229B29550008C759 /* NES Demo iOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 09AE3DF4229B29560008C759 /* Build configuration list for PBXNativeTarget "NES Emulator iOS" */;
+			buildConfigurationList = 09AE3DF4229B29560008C759 /* Build configuration list for PBXNativeTarget "NES Demo iOS" */;
 			buildPhases = (
 				09AE3DCD229B29550008C759 /* Sources */,
 				09AE3DCE229B29550008C759 /* Frameworks */,
@@ -363,14 +363,14 @@
 			);
 			dependencies = (
 			);
-			name = "NES Emulator iOS";
-			productName = "NES Emulator iOS";
-			productReference = 09AE3DD1229B29550008C759 /* NES Emulator.app */;
+			name = "NES Demo iOS";
+			productName = "NES Demo iOS";
+			productReference = 09AE3DD1229B29550008C759 /* NES Demo.app */;
 			productType = "com.apple.product-type.application";
 		};
-		09AE3DE1229B29560008C759 /* NES Emulator macOS */ = {
+		09AE3DE1229B29560008C759 /* NES Demo macOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 09AE3DF7229B29560008C759 /* Build configuration list for PBXNativeTarget "NES Emulator macOS" */;
+			buildConfigurationList = 09AE3DF7229B29560008C759 /* Build configuration list for PBXNativeTarget "NES Demo macOS" */;
 			buildPhases = (
 				09AE3DDE229B29560008C759 /* Sources */,
 				09AE3DDF229B29560008C759 /* Frameworks */,
@@ -380,9 +380,9 @@
 			);
 			dependencies = (
 			);
-			name = "NES Emulator macOS";
-			productName = "NES Emulator macOS";
-			productReference = 09AE3DE2229B29560008C759 /* NES Emulator.app */;
+			name = "NES Demo macOS";
+			productName = "NES Demo macOS";
+			productReference = 09AE3DE2229B29560008C759 /* NES Demo.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -406,7 +406,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 09AE3D13229B05260008C759 /* Build configuration list for PBXProject "nesSwift" */;
+			buildConfigurationList = 09AE3D13229B05260008C759 /* Build configuration list for PBXProject "NESDemo" */;
 			compatibilityVersion = "Xcode 9.3";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -419,9 +419,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				09AE3D17229B05260008C759 /* nesSwift */,
-				09AE3DD0229B29550008C759 /* NES Emulator iOS */,
-				09AE3DE1229B29560008C759 /* NES Emulator macOS */,
+				09AE3D17229B05260008C759 /* NESDemoCLI */,
+				09AE3DD0229B29550008C759 /* NES Demo iOS */,
+				09AE3DE1229B29560008C759 /* NES Demo macOS */,
 			);
 		};
 /* End PBXProject section */
@@ -648,10 +648,10 @@
 				GCC_INPUT_FILETYPE = automatic;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/nesSwift/nes/include/apu",
+					"$(SRCROOT)/nes/include/apu",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_OBJC_BRIDGING_HEADER = "nesSwift/nes/nes-Bridging-Header.hpp";
+				SWIFT_OBJC_BRIDGING_HEADER = "nes/nes-Bridging-Header.hpp";
 				SWIFT_PRECOMPILE_BRIDGING_HEADER = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -667,10 +667,10 @@
 				GCC_INPUT_FILETYPE = automatic;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/nesSwift/nes/include/apu",
+					"$(SRCROOT)/nes/include/apu",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_OBJC_BRIDGING_HEADER = "nesSwift/nes/nes-Bridging-Header.hpp";
+				SWIFT_OBJC_BRIDGING_HEADER = "nes/nes-Bridging-Header.hpp";
 				SWIFT_PRECOMPILE_BRIDGING_HEADER = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -685,19 +685,19 @@
 				GCC_OPTIMIZATION_LEVEL = 2;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/nesSwift/nes/include/apu",
+					"$(SRCROOT)/nes/include/apu",
 				);
-				INFOPLIST_FILE = "NES Emulator iOS/Info.plist";
+				INFOPLIST_FILE = "NESDemo/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.github.kautenja.NES-Emulator";
-				PRODUCT_NAME = "NES Emulator";
+				PRODUCT_NAME = "NES Demo";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
-				SWIFT_OBJC_BRIDGING_HEADER = "nesSwift/nes/nes-Bridging-Header.hpp";
+				SWIFT_OBJC_BRIDGING_HEADER = "nes/nes-Bridging-Header.hpp";
 				SWIFT_PRECOMPILE_BRIDGING_HEADER = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
@@ -714,19 +714,19 @@
 				GCC_OPTIMIZATION_LEVEL = 2;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/nesSwift/nes/include/apu",
+					"$(SRCROOT)/nes/include/apu",
 				);
-				INFOPLIST_FILE = "NES Emulator iOS/Info.plist";
+				INFOPLIST_FILE = "NESDemo/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.github.kautenja.NES-Emulator";
-				PRODUCT_NAME = "NES Emulator";
+				PRODUCT_NAME = "NES Demo";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
-				SWIFT_OBJC_BRIDGING_HEADER = "nesSwift/nes/nes-Bridging-Header.hpp";
+				SWIFT_OBJC_BRIDGING_HEADER = "nes/nes-Bridging-Header.hpp";
 				SWIFT_PRECOMPILE_BRIDGING_HEADER = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
@@ -745,7 +745,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/nesSwift/nes/include/apu",
+					"$(SRCROOT)/nes/include/apu",
 				);
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -753,9 +753,9 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.github.kautenja.NES-Emulator";
-				PRODUCT_NAME = "NES Emulator";
+				PRODUCT_NAME = "NES Demo";
 				SDKROOT = macosx;
-				SWIFT_OBJC_BRIDGING_HEADER = "nesSwift/nes/nes-Bridging-Header.hpp";
+				SWIFT_OBJC_BRIDGING_HEADER = "nes/nes-Bridging-Header.hpp";
 				SWIFT_PRECOMPILE_BRIDGING_HEADER = NO;
 				SWIFT_VERSION = 5.0;
 			};
@@ -771,7 +771,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/nesSwift/nes/include/apu",
+					"$(SRCROOT)/nes/include/apu",
 				);
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -779,9 +779,9 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.github.kautenja.NES-Emulator";
-				PRODUCT_NAME = "NES Emulator";
+				PRODUCT_NAME = "NES Demo";
 				SDKROOT = macosx;
-				SWIFT_OBJC_BRIDGING_HEADER = "nesSwift/nes/nes-Bridging-Header.hpp";
+				SWIFT_OBJC_BRIDGING_HEADER = "nes/nes-Bridging-Header.hpp";
 				SWIFT_PRECOMPILE_BRIDGING_HEADER = NO;
 				SWIFT_VERSION = 5.0;
 			};
@@ -790,7 +790,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		09AE3D13229B05260008C759 /* Build configuration list for PBXProject "nesSwift" */ = {
+		09AE3D13229B05260008C759 /* Build configuration list for PBXProject "NESDemo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				09AE3D1D229B05260008C759 /* Debug */,
@@ -799,7 +799,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		09AE3D1F229B05260008C759 /* Build configuration list for PBXNativeTarget "nesSwift" */ = {
+		09AE3D1F229B05260008C759 /* Build configuration list for PBXNativeTarget "NESDemoCLI" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				09AE3D20229B05260008C759 /* Debug */,
@@ -808,7 +808,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		09AE3DF4229B29560008C759 /* Build configuration list for PBXNativeTarget "NES Emulator iOS" */ = {
+		09AE3DF4229B29560008C759 /* Build configuration list for PBXNativeTarget "NES Demo iOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				09AE3DF5229B29560008C759 /* Debug */,
@@ -817,7 +817,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		09AE3DF7229B29560008C759 /* Build configuration list for PBXNativeTarget "NES Emulator macOS" */ = {
+		09AE3DF7229B29560008C759 /* Build configuration list for PBXNativeTarget "NES Demo macOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				09AE3DF8229B29560008C759 /* Debug */,
