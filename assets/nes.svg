@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>NES</title>
+  <desc>A recessed directional pad and two red action buttons in a geometric NES wordmark.</desc>
+  <rect x="82" y="82" width="860" height="860" rx="180" fill="#cacaca"/>
+  <g fill="#1c1d1f" fill-rule="evenodd" transform="translate(152 410) scale(6)">
+    <path d="M0 34V0H24Q40 0 40 16V34H25V15Q25 11 21 11H15V34Z
+             M6 23H9V26H12V29H9V32H6V29H3V26H6Z"/>
+    <path d="M44 0H79V10H58V13H77V21H58Q58 24 62 24H79V34H59Q44 34 44 20Z"/>
+    <path d="M120 0V10H96V13H108Q120 13 120 23.5T108 34H83V24H106V21H95Q83 21 83 10.5T95 0Z"/>
+    <circle cx="103" cy="28" r="3" fill="#ff0000"/>
+    <circle cx="112" cy="28" r="3" fill="#ff0000"/>
+  </g>
+</svg>

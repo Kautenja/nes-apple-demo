@@ -16,6 +16,7 @@
 #include "main_bus.hpp"
 #include "mapper.hpp"
 #include "picture_bus.hpp"
+#include <memory>
 #include <string>
 
 /// An NES Emulator and OpenAI Gym interface
@@ -27,6 +28,8 @@ private:
 
     /// the virtual cartridge with ROM and mapper data
     Cartridge cartridge;
+    // Both buses and their backups borrow this mapper.
+    std::unique_ptr<Mapper> mapper;
     /// the 2 controllers on the emulator
     Controller controllers[2];
 

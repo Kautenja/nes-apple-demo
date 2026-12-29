@@ -10,13 +10,13 @@
 #import <Foundation/Foundation.h>
 #import "emulator_wrapper.h"
 #import "emulator.hpp"
+#include <memory>
 
 // Use an extension on NESEmulator because we need to use Emulator,
 // but we couldn't do it in mywrapper.h, which is visible from Swift and thus
 // can't contain C++ stuff.
 @interface NESEmulator () {
-    /// a pointer to the C++ emulator
-    Emulator* emulator;
+    std::unique_ptr<Emulator> emulator;
 }
 @end
 
@@ -25,7 +25,11 @@
 - (instancetype)initWithRomPath:(NSString *)romPath {
     self = [super init];
     if (self) {
-        emulator = new Emulator(std::string([romPath UTF8String]));
+        try {
+            emulator = std::make_unique<Emulator>(romPath.fileSystemRepresentation);
+        } catch (...) {
+            return nil;
+        }
     }
     return self;
 }
@@ -55,7 +59,7 @@
 }
 
 - (UInt8*)getController:(int)port {
-    return emulator->get_controller(port);
+    return port >= 0 && port < 2 ? emulator->get_controller(port) : nullptr;
 }
 
 - (void)reset {

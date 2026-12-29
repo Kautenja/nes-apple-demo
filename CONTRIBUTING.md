@@ -36,7 +36,7 @@ launch the app.
 
 ## Runtime changes
 
--   For input, hold on-screen A and press X. Release X and verify that A
+-   For input, hold on-screen A and press O. Release O and verify that A
     stays active until the touch ends. Check the [keyboard map](ROMs/README.md).
 -   For lifecycle changes, pause and background the app. Verify that it
     remains paused on return. Resume, change demos and check for stuck

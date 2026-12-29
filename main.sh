@@ -15,7 +15,8 @@ Usage: ./main.sh <command> [options]
   open                   Open the project in Xcode
   build [Debug|Release]  Build the iOS Simulator app (default Debug)
   run [demo]             Build Debug, install and launch on a booted simulator
-  test                   Build the macOS CLI and step each bundled demo once
+  mac                    Build and launch the native macOS app
+  test                   Check demo frames and controller ports with the macOS CLI
   clean                  Remove only .build/DerivedData
   help                   Show this help
 
@@ -62,7 +63,7 @@ test_demos() {
         CODE_SIGNING_ALLOWED=NO build
     for demo in "${demos[@]}"; do
         printf 'Stepping %s\n' "$demo"
-        "$derived/Build/Products/Debug/nesSwift" "$root/ROMs/$demo.nes"
+        "$derived/Build/Products/Debug/nesSwift" "$root/ROMs/$demo.nes" --smoke-test
     done
 }
 
@@ -87,6 +88,12 @@ case "${1:-help}" in
         esac
         ;;
     run) run_demo "${2-ChaosCartridge}" ;;
+    mac)
+        xcodebuild -project "$project" -scheme "NES Emulator macOS" \
+            -configuration Debug -destination 'platform=macOS' \
+            -derivedDataPath "$derived" build
+        open "$derived/Build/Products/Debug/NES Emulator.app"
+        ;;
     test) test_demos ;;
     clean)
         [[ ! -L .build ]] || usage_error "Refusing to clean through a .build symlink"

@@ -6,7 +6,7 @@
 //
 
 #include "emulator.hpp"
-#include "log.hpp"
+#include <stdexcept>
 
 Emulator::Emulator(std::string rom_path) {
     // set the read callbacks
@@ -27,13 +27,15 @@ Emulator::Emulator(std::string rom_path) {
     bus.set_write_callback(OAMDATA, [&](NES_Byte b) {ppu.set_OAM_data(b);});
     // set the interrupt callback for the PPU
     ppu.set_interrupt_callback([&](){ cpu.interrupt(bus, CPU::NMI_INTERRUPT); });
-    // load the ROM from disk, expect that the Python code has validated it
     cartridge.loadFromFile(rom_path);
     // create the mapper based on the mapper ID in the iNES header of the ROM
-    Mapper* mapper(Mapper::create(cartridge, [&](){ picture_bus.update_mirroring(); }));
+    mapper.reset(Mapper::create(cartridge, [this]() { picture_bus.update_mirroring(); }));
+    if (!mapper) {
+        throw std::runtime_error("Unsupported mapper");
+    }
     // give the IO buses a pointer to the mapper
-    bus.set_mapper(mapper);
-    picture_bus.set_mapper(mapper);
+    bus.set_mapper(mapper.get());
+    picture_bus.set_mapper(mapper.get());
 }
 
 void Emulator::DMA(NES_Byte page) {

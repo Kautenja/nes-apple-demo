@@ -12,7 +12,8 @@
 
 #import <Foundation/Foundation.h>
 
-/// An NES emulator.
+/// Serialize all calls and buffer access. Buffers are borrowed until deallocation.
+/// Reset preserves addresses. A step can overwrite screen and RAM contents.
 @interface NESEmulator : NSObject
 
 /// The width of the screen
@@ -25,30 +26,30 @@
 @property (readonly, nonatomic) int bytesPerRow;
 
 /// Disable the default initializer for the object
-- (instancetype)init NS_UNAVAILABLE;
+- (nonnull instancetype)init NS_UNAVAILABLE;
 
 /// Initialize a new NES Emulator with given ROM.
-/// @param rom_path the path to the ROM to initialize the emulator with
-- (instancetype)initWithRomPath:(NSString *)rom_path;
+/// Returns nil for unreadable, truncated or unsupported cartridges.
+- (nullable instancetype)initWithRomPath:(NSString * _Nonnull)romPath;
 
-/// Return a 32-bit pointer to the screen buffer's first address.
+/// Return pixels UInt32 values, bytesPerRow bytes apart between rows.
 ///
-/// @return a 32-bit pointer to the screen buffer's first address
+/// @return pixels UInt32 values, bytesPerRow bytes apart between rows
 ///
-- (UInt32*)getScreenBuffer;
+- (UInt32 * _Nonnull)getScreenBuffer;
 
-/// Return a 8-bit pointer to the RAM buffer's first address.
+/// Return the first of 2048 RAM bytes.
 ///
-/// @return a 8-bit pointer to the RAM buffer's first address
+/// @return the first of 2048 RAM bytes
 ///
-- (UInt8*)getMemoryBuffer;
+- (UInt8 * _Nonnull)getMemoryBuffer;
 
 /// Return a pointer to a controller port
 ///
-/// @param port the port of the controller to return the pointer to
-/// @return a pointer to the byte buffer for the controller state
+/// @param port 0 or 1, otherwise returns null
+/// @return a pointer to one mutable byte of controller state
 ///
-- (UInt8*)getController:(int)port;
+- (UInt8 * _Nullable)getController:(int)port;
 
 /// Reset the emulator to its default state
 - (void)reset;

@@ -6,16 +6,24 @@
 //
 
 #include "cartridge.hpp"
-#include "log.hpp"
+#include <stdexcept>
 #include <fstream>
 
 void Cartridge::loadFromFile(std::string path) {
     // create a stream to load the ROM file
     std::ifstream romFile (path, std::ios_base::binary | std::ios_base::in);
+    romFile.exceptions(std::ios::failbit | std::ios::badbit);
     // create a byte vector for the iNES header
     std::vector<NES_Byte> header;
     header.resize(0x10);
     romFile.read(reinterpret_cast<char*>(&header[0]), 0x10);
+    if (header[0] != 'N' || header[1] != 'E' || header[2] != 'S' ||
+        header[3] != 0x1a || !header[4]) {
+        throw std::runtime_error("Invalid iNES header");
+    }
+    if (header[6] & 0x04) {
+        romFile.ignore(512);  // Skip the optional trainer before PRG ROM.
+    }
     // read internal data
     name_table_mirroring = header[6] & 0xB;
     mapper_number = ((header[6] >> 4) & 0xf) | (header[7] & 0xf0);

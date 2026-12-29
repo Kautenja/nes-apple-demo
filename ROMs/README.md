@@ -35,13 +35,15 @@ without audio.
 In **Chaos Cartridge**, press **A** to freeze or resume the animation.
 Press **Left** or **Right** to switch engines.
 
-| NES control | Keyboard   |
-| ----------- | ---------- |
-| D-pad       | Arrow keys |
-| A           | X          |
-| B           | Z          |
-| Select      | Space      |
-| Start       | Return     |
+The keyboard follows the RackNES Player 1 defaults.
+
+| NES control | Keyboard    |
+| ----------- | ----------- |
+| D-pad       | W, A, S, D  |
+| A           | O           |
+| B           | P           |
+| Select      | Right Shift |
+| Start       | Enter       |
 
 Tap the display to restore keyboard focus.
 

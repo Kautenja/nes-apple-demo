@@ -11,7 +11,7 @@ access. Use DocC comments for contracts that callers cannot infer from types.
 -   Keep timer and emulator access on the main actor. Check pause, scene
     deactivation and view disappearance when changing the frame loop.
 -   Route button changes through `Console.press`. Update the keyboard and
-    touch masks independently. Releasing X while holding the
+    touch masks independently. Releasing O while holding the
     on-screen A button must leave A pressed.
 -   Surface load and display errors in the view. Allow the user to restart
     or select another demo without relaunching the app.

@@ -29,6 +29,8 @@ protected:
     Cartridge& cartridge;
 
 public:
+    virtual ~Mapper() = default;
+
     /// an enumeration of mapper IDs
     enum Type {
         NROM  = 0,

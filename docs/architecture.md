@@ -18,9 +18,11 @@ fails, the view displays an error and lets the user choose another demo.
 
 `ConsoleView.swift` maps gestures and key events to the same eight
 `Pad` bits. While the timer runs, `Console.press` updates separate
-keyboard and touch masks. It writes `keys | touches` to controller
-port zero. For example, releasing X leaves A pressed if a finger still
-holds the on-screen button. See the [key bindings](../ROMs/README.md).
+keyboard and touch masks. SwiftUI handles letters and Enter. Each frame,
+the session checks Right Shift through Game Controller while focused.
+It writes `keys | touches` to controller port zero. Releasing O leaves A
+pressed if a finger still holds the on-screen button.
+See the [key bindings](../ROMs/README.md).
 
 The main actor serializes input, stepping and frame capture. Pausing,
 leaving the active scene or hiding the view invalidates the timer and
@@ -60,6 +62,6 @@ rejects unsupported IDs and owns the mapper used by both buses.
 
 [main.sh](../main.sh) builds the macOS `nesSwift` tool for `./main.sh test`
 and invokes it once per bundled demo. The [tool](../nesSwift/main.swift)
-reads native buffers, resets the machine and steps one frame. It bypasses
+checks the frame after 60 steps and exercises the controller byte. It bypasses
 SwiftUI, so input, scene transitions and image presentation need separate
 [manual checks](../CONTRIBUTING.md#runtime-changes).
