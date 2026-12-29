@@ -5,7 +5,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 root="$PWD"
 project=nesSwift.xcodeproj
 derived="$root/.build/DerivedData"
-demos=(ChaosCartridge BitCrusher Orbit16)
+demos=(ChaosCartridge BitCrusher BreakbeatBandit NoiseDepartment Orbit16 PulseBay Radio1985)
 
 usage() {
     cat <<'EOF'
@@ -19,7 +19,8 @@ Usage: ./main.sh <command> [options]
   clean                  Remove only .build/DerivedData
   help                   Show this help
 
-Demo names: ChaosCartridge (default), BitCrusher, Orbit16
+Demo names: ChaosCartridge (default), BitCrusher, BreakbeatBandit,
+            NoiseDepartment, Orbit16, PulseBay, Radio1985
 Set SIMULATOR_UDID to select a specific booted simulator.
 Set IPHONEOS_DEPLOYMENT_TARGET to override the simulator default of 17.0.
 EOF
@@ -40,10 +41,13 @@ build_simulator() {
 run_demo() {
     local demo="$1" device="${SIMULATOR_UDID:-booted}" identifier
     local app="$derived/Build/Products/Debug-iphonesimulator/NES Emulator.app"
-    case "$demo" in
-        ChaosCartridge|BitCrusher|Orbit16) ;;
-        *) usage_error "Unknown demo: $demo" ;;
-    esac
+    local candidate
+    for candidate in "${demos[@]}"; do
+        if [[ "$candidate" == "$demo" ]]; then
+            break
+        fi
+    done
+    [[ "$candidate" == "$demo" ]] || usage_error "Unknown demo: $demo"
 
     build_simulator Debug
     identifier=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")

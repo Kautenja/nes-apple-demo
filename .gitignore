@@ -34,8 +34,15 @@ build/
 *.srm
 *.state
 
-# Bundled demos referenced by the Xcode project
+# RackNES cartridges and launcher
 !/ROMs/BitCrusher.nes
+!/ROMs/BreakbeatBandit.nes
 !/ROMs/ChaosCartridge.nes
+!/ROMs/Launcher.nes
+!/ROMs/NoiseDepartment.nes
 !/ROMs/Orbit16.nes
+!/ROMs/PulseBay.nes
+!/ROMs/Radio1985.nes
+!/ROMs/RasterDreams.nes
+!/ROMs/TrashDash.nes
 !/ROMs/LicenseRef-RackNES-Cartridge.txt

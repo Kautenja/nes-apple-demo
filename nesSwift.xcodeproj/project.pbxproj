@@ -9,6 +9,10 @@
 /* Begin PBXBuildFile section */
 		095005C7229B797A003CAF8E /* BitCrusher.nes in Resources */ = {isa = PBXBuildFile; fileRef = 095005C6229B797A003CAF8E /* BitCrusher.nes */; };
 		095005C9229B8E00003CAF8E /* Orbit16.nes in Resources */ = {isa = PBXBuildFile; fileRef = 095005C8229B8E00003CAF8E /* Orbit16.nes */; };
+		CA7D0000AABBCCDD00000001 /* BreakbeatBandit.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000000 /* BreakbeatBandit.nes */; };
+		CA7D0000AABBCCDD00000011 /* NoiseDepartment.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000010 /* NoiseDepartment.nes */; };
+		CA7D0000AABBCCDD00000021 /* PulseBay.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000020 /* PulseBay.nes */; };
+		CA7D0000AABBCCDD00000031 /* Radio1985.nes in Resources */ = {isa = PBXBuildFile; fileRef = CA7D0000AABBCCDD00000030 /* Radio1985.nes */; };
 		095005CB229B8E00003CAF8E /* LicenseRef-RackNES-Cartridge.txt in Resources */ = {isa = PBXBuildFile; fileRef = 095005CA229B8E00003CAF8E /* LicenseRef-RackNES-Cartridge.txt */; };
 		09AE3D1C229B05260008C759 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D1B229B05260008C759 /* main.swift */; };
 		09AE3D62229B05520008C759 /* ppu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D47229B05520008C759 /* ppu.cpp */; };
@@ -73,6 +77,10 @@
 /* Begin PBXFileReference section */
 		095005C6229B797A003CAF8E /* BitCrusher.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = BitCrusher.nes; sourceTree = "<group>"; };
 		095005C8229B8E00003CAF8E /* Orbit16.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = Orbit16.nes; sourceTree = "<group>"; };
+		CA7D0000AABBCCDD00000000 /* BreakbeatBandit.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = BreakbeatBandit.nes; sourceTree = "<group>"; };
+		CA7D0000AABBCCDD00000010 /* NoiseDepartment.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = NoiseDepartment.nes; sourceTree = "<group>"; };
+		CA7D0000AABBCCDD00000020 /* PulseBay.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = PulseBay.nes; sourceTree = "<group>"; };
+		CA7D0000AABBCCDD00000030 /* Radio1985.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = Radio1985.nes; sourceTree = "<group>"; };
 		095005CA229B8E00003CAF8E /* LicenseRef-RackNES-Cartridge.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LicenseRef-RackNES-Cartridge.txt"; sourceTree = "<group>"; };
 		09AE3D18229B05260008C759 /* nesSwift */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = nesSwift; sourceTree = BUILT_PRODUCTS_DIR; };
 		09AE3D1B229B05260008C759 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
@@ -261,6 +269,10 @@
 				095005C6229B797A003CAF8E /* BitCrusher.nes */,
 				09AE3E15229B2CA20008C759 /* ChaosCartridge.nes */,
 				095005C8229B8E00003CAF8E /* Orbit16.nes */,
+				CA7D0000AABBCCDD00000000 /* BreakbeatBandit.nes */,
+				CA7D0000AABBCCDD00000010 /* NoiseDepartment.nes */,
+				CA7D0000AABBCCDD00000020 /* PulseBay.nes */,
+				CA7D0000AABBCCDD00000030 /* Radio1985.nes */,
 				095005CA229B8E00003CAF8E /* LicenseRef-RackNES-Cartridge.txt */,
 			);
 			path = ROMs;
@@ -370,6 +382,10 @@
 				09AE3DDC229B29560008C759 /* LaunchScreen.storyboard in Resources */,
 				09AE3E19229B4D370008C759 /* Assets.xcassets in Resources */,
 				095005C9229B8E00003CAF8E /* Orbit16.nes in Resources */,
+				CA7D0000AABBCCDD00000001 /* BreakbeatBandit.nes in Resources */,
+				CA7D0000AABBCCDD00000011 /* NoiseDepartment.nes in Resources */,
+				CA7D0000AABBCCDD00000021 /* PulseBay.nes in Resources */,
+				CA7D0000AABBCCDD00000031 /* Radio1985.nes in Resources */,
 				095005CB229B8E00003CAF8E /* LicenseRef-RackNES-Cartridge.txt in Resources */,
 				095005C7229B797A003CAF8E /* BitCrusher.nes in Resources */,
 				09AE3E16229B2CA20008C759 /* ChaosCartridge.nes in Resources */,

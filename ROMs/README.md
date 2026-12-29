@@ -1,13 +1,34 @@
 # RackNES demos
 
-These three unmodified mapper 0 cartridges come from
+All ten ROMs are unmodified copies from
 [RackNES](https://github.com/Arhythmetic-Units/RackNES/tree/cadf3615ab27d2a0064564506c54fceebc955b98/demos).
-They are distributed under the [RackNES Cartridge License](LicenseRef-RackNES-Cartridge.txt).
+The nine standalone cartridges use the [RackNES Cartridge License](LicenseRef-RackNES-Cartridge.txt).
+The launcher uses [GPL-3.0-or-later](launcher/LICENSE). Its
+[source and build script](launcher/) are included. With cc65 installed,
+run `python3 ROMs/launcher/build.py` from the repository root to rebuild
+`ROMs/launcher/Launcher.nes`.
+
+## Cartridge support
+
+The app bundles seven mapper 0 demos. Use the file stem as the launch name.
+
+| Demo              | Launch name       |
+| ----------------- | ----------------- |
+| Chaos Cartridge   | `ChaosCartridge`  |
+| Bit Crusher       | `BitCrusher`      |
+| Breakbeat Bandit  | `BreakbeatBandit` |
+| Noise Department  | `NoiseDepartment` |
+| Orbit 16          | `Orbit16`         |
+| Pulse Bay         | `PulseBay`        |
+| Radio 1985        | `Radio1985`       |
+
+Three ROMs are available in the repository only. `RasterDreams.nes` and
+`TrashDash.nes` require mapper 4 (MMC3), which this core does not support.
+`Launcher.nes` relies on RackNES to populate the menu and load selections.
 
 ## Playing a demo
 
-Open the controller menu to select **Chaos Cartridge**, **Bit Crusher**
-or **Orbit 16**. **Restart** reloads the selected demo. **Pause** and
+Open the controller menu to select a demo. **Restart** reloads the selected demo. **Pause** and
 **Resume** stop and start emulation. The emulator displays these demos
 without audio.
 
@@ -27,7 +48,7 @@ Tap the display to restore keyboard focus.
 ## Choosing a launch demo
 
 With an iOS simulator running, use `./main.sh run Orbit16` from the
-repository root. The other demo names are `ChaosCartridge` and `BitCrusher`.
+repository root. Substitute any launch name from the table above.
 
 In Xcode, open **Edit Scheme → Run → Arguments**.
 Add `-Demo BitCrusher` or `-Demo Orbit16` under **Arguments Passed On Launch**.
