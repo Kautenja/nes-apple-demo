@@ -1,0 +1,16 @@
+* text=auto
+*.swift text eol=lf
+*.h text eol=lf
+*.mm text eol=lf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.pbxproj text eol=lf
+*.storyboard text eol=lf
+*.png binary
+*.pdf binary
+*.nes binary
+*.sketch binary

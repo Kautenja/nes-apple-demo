@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Arcade pad</title>
+  <desc>A wired pixel gamepad with a cross pad and cyan and pink buttons.</desc>
+  <rect x="82" y="82" width="860" height="860" rx="180" fill="#cacaca"/>
+  <g fill="#1c1d1f">
+    <path d="M480 400V280H520V240H704V304H544V400Z"/>
+    <path fill-rule="evenodd" d="M156 484H196V404H236V364H788V404H828V484H868V724H828V764H708V724H668V684H356V724H316V764H196V724H156Z
+             M292 444H364V508H428V580H364V644H292V580H228V508H292Z"/>
+    <path fill="#00e5f5" d="M584 548H608V524H664V548H688V604H664V628H608V604H584Z"/>
+    <path fill="#ff3983" d="M704 476H728V452H784V476H808V532H784V556H728V532H704Z"/>
+  </g>
+</svg>

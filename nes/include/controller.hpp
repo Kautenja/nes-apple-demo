@@ -1,0 +1,83 @@
+//  Program:      nes-py
+//  File:         controller.hpp
+//  Description:  This class houses the logic and data for an NES controller
+//
+//  Copyright (c) 2019 Christian Kauten. All rights reserved.
+//
+
+#ifndef NES_CONTROLLER_HPP
+#define NES_CONTROLLER_HPP
+
+#include "common.hpp"
+
+namespace NES {
+
+/// A standard NES controller.
+class Controller {
+ private:
+    /// whether strobe is on
+    bool is_strobe = true;
+    /// the emulation of the buttons on the controller
+    NES_Byte joypad_buttons = 0;
+    /// the state of the buttons
+    NES_Byte joypad_bits = 0;
+    bool sampled = false;
+
+ public:
+    // /// the values of buttons on the NES
+    // enum class NESButtons {
+    //     NoOp =   0b00000000,
+    //     A =      0b00000001,
+    //     B =      0b00000010,
+    //     Select = 0b00000100,
+    //     Start =  0b00001000,
+    //     Up =     0b00010000,
+    //     Down =   0b00100000,
+    //     Left =   0b01000000,
+    //     Right =  0b10000000,
+    // };
+
+    /// Return a pointer to the joypad buffer.
+    inline NES_Byte* get_joypad_buffer() { return &joypad_buttons; }
+
+    /// Write buttons to the virtual controller.
+    ///
+    /// @param buttons the button bitmap to write to the controller
+    ///
+    inline void write_buttons(NES_Byte buttons) { joypad_buttons = buttons; }
+
+    /// At slower clocks a host slice can end before the next $4016 poll.
+    bool take_sampled() {
+        const bool result = sampled;
+        sampled = false;
+        return result;
+    }
+
+    /// Strobe the controller.
+    inline void strobe(NES_Byte b) {
+        is_strobe = (b & 1);
+        if (!is_strobe) {
+            joypad_bits = joypad_buttons;
+            sampled = true;
+        }
+    }
+
+    /// Read the controller state.
+    ///
+    /// @return a state from the controller
+    ///
+    inline NES_Byte read() {
+        NES_Byte ret;
+        if (is_strobe) {
+            ret = (joypad_buttons & 1);
+        } else {
+            ret = (joypad_bits & 1);
+            joypad_bits >>= 1;
+        }
+        return ret | 0x40;
+    }
+};
+
+}  // namespace NES
+
+#endif  // NES_CONTROLLER_HPP

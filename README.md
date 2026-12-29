@@ -1,26 +1,113 @@
-# nes-iOS
+# NES Apple Demo
 
-![IMG_0820](https://user-images.githubusercontent.com/2184469/58431766-f666ba80-8074-11e9-9d5e-4e58a4d1f787.png)
+A Nintendo Entertainment System emulator demo for iPhone, iPad, Mac and
+Apple Vision Pro. The SwiftUI interface supports touch and keyboard
+input. An Objective-C++ bridge connects the app to
+the [RackNES core](https://github.com/Arhythmetic-Units/RackNES/tree/cadf3615ab27d2a0064564506c54fceebc955b98/src/nes),
+adapted from [nes-py](https://github.com/Kautenja/nes-py).
 
-An NES emulator for iOS based on the [nes-py](https://github.com/Kautenja/nes-py) emulation system.
+## Explore the project
 
-# Usage
+Open `NESDemo.xcodeproj` with `./main.sh open`. The [SwiftUI app](NESDemo/)
+uses the display name **NES Demo**.
+The `NES Demo iOS` target specifies iOS 17 and visionOS 1. The
+`NES Demo macOS` target specifies macOS 14.
 
-Download the repository and open the Xcode project using Xcode > 10.
-No additional frameworks (i.e., Cocoa pods, carthage repositories, or 
-swift packages) are necessary to build and install the code.
+The app opens **Trash Dash** on first launch. After that it reopens the
+last bundled or imported cartridge you selected. If that cartridge is
+missing or cannot load, the app returns to **Trash Dash**.
 
-# Compatibility
+Use the controller menu to switch cartridges, **Pause** to suspend play
+or **Restart** to reload the current cartridge. The speaker button mutes
+or restores the two pulse voices, triangle, noise and DMC sample playback
+together. If audio is unavailable, use the same button to retry. See the
+[demo controls](ROMs/README.md) for keyboard shortcuts and launch arguments.
 
-[nes-py](https://github.com/Kautenja/nes-py) implements some, but not 
-all, of the cartridge mappers required to run certain ROMs. You can 
-check the compatibility for each ROM in the following
-[list](https://github.com/Kautenja/nes-py/blob/master/nesmapper.txt).
+Start in [NESApp.swift](NESDemo/NESApp.swift) for window creation, cartridge
+loading and frame timing. See [ConsoleView.swift](NESDemo/ConsoleView.swift)
+for controls and display layout. The [architecture overview](docs/architecture.md)
+follows a button press through the bridge to the next frame.
 
-# Disclaimer
+## Clock and mixer
 
-**This project is provided for educational purposes only. It is not
-affiliated with and has not been approved by Nintendo.** Furthermore,
-arbitrary code execution is forbidden in iOS AppStore apps so this 
-project is provided open-source only with no immediate plans for 
-publication on the AppStore or through other means (i.e., Jailbreak).
+Use the sliders button to adjust speed continuously from 25% to 200%.
+The clock also changes pitch. Each voice and the master output range from
+silence to 200%. Tap a voice name to solo it and tap again to hear the mix.
+Double-tap a slider (double-click on Mac) to return just that control to 100%.
+**Reset** restores normal speed and levels without restarting the game.
+Settings follow the current window across cartridge changes.
+
+On iPhone, the controls open in a sheet. Larger iPad windows can keep the
+mixer beside or below the game. Slide across the directional pad for
+diagonals and hold multiple buttons together.
+
+## Open a ROM
+
+Choose **Open ROM…** in the controller menu and select an uncompressed
+`.nes` file in Files or the Mac file picker. You can also drop one file
+onto the console. On Mac, **File → Open ROM…** (⌘O) opens the picker.
+
+The app saves a copy in Application Support. Choose it under **Imported**
+in the cartridge menu, even after relaunching. All nine demos remain under
+**Bundled**. Different files with the same name get numbered copies.
+Invalid imports leave the current cartridge in place.
+
+To delete a copy, choose **Remove Imported ROM…** in the cartridge menu,
+select the title and confirm. Windows playing that ROM return to
+**Trash Dash**. The original file stays where you opened it.
+
+## Cartridge support
+
+The [local mapper factory](nes/include/cartridge.hpp) selects one of seven
+implementations. A matching mapper alone does not guarantee a game will run.
+
+| iNES mapper | Implementation |
+| ----------- | -------------- |
+| 0           | NROM           |
+| 1           | MMC1           |
+| 2           | UNROM          |
+| 3           | CNROM          |
+| 4           | MMC3B/C        |
+| 7           | AxROM          |
+| 9           | MMC2           |
+
+Use cartridge images you have permission to use. Keep personal ROMs and
+save files local. Do not attach game images to issues or pull requests.
+
+## Development
+
+From the repository root, use [main.sh](main.sh) for local development.
+
+```sh
+./main.sh help
+./main.sh check
+./main.sh mac
+./main.sh build Release
+./main.sh run Orbit16
+./main.sh test
+```
+
+Build, run and test require Xcode on macOS. The simulator build defaults
+to Debug with an iOS 17.0 deployment target. Boot a simulator before
+running the app. Set `SIMULATOR_UDID` to select one if several are running.
+Use `./main.sh mac` to build and launch the native Mac app. Device builds
+require a signing team selected locally in Xcode.
+
+The tests check bank switching, all five audio voices and 90 frames of
+each demo. They verify video, controller ports, snapshot restoration,
+PCM timing and offline stereo rendering through the app’s audio graph.
+Test the SwiftUI controls and speaker output separately.
+
+See [Contributing](CONTRIBUTING.md) for repository checks and style guides.
+
+## License
+
+NES Apple Demo combines the original [MIT-licensed app code](docs/licenses/MIT.txt)
+with the RackNES core. The combined program uses the
+[GNU General Public License v3](LICENSE).
+
+The nine standalone demos use the [RackNES Cartridge License](ROMs/LicenseRef-RackNES-Cartridge.txt).
+The [launcher](ROMs/launcher/) uses GPL-3.0-or-later. See the
+[licensing guide](LICENSING.md) for component terms and attribution.
+
+This educational project is independent of Nintendo.
