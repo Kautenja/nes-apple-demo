@@ -1,13 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <title>NES</title>
-  <desc>A recessed directional pad and two red action buttons in a geometric NES wordmark.</desc>
+  <title>Arcade pad</title>
+  <desc>A wired pixel gamepad with a cross pad and cyan and pink buttons.</desc>
   <rect x="82" y="82" width="860" height="860" rx="180" fill="#cacaca"/>
-  <g fill="#1c1d1f" fill-rule="evenodd" transform="translate(152 410) scale(6)">
-    <path d="M0 34V0H24Q40 0 40 16V34H25V15Q25 11 21 11H15V34Z
-             M6 23H9V26H12V29H9V32H6V29H3V26H6Z"/>
-    <path d="M44 0H79V10H58V13H77V21H58Q58 24 62 24H79V34H59Q44 34 44 20Z"/>
-    <path d="M120 0V10H96V13H108Q120 13 120 23.5T108 34H83V24H106V21H95Q83 21 83 10.5T95 0Z"/>
-    <circle cx="103" cy="28" r="3" fill="#ff0000"/>
-    <circle cx="112" cy="28" r="3" fill="#ff0000"/>
+  <g fill="#1c1d1f">
+    <path d="M480 400V280H520V240H704V304H544V400Z"/>
+    <path fill-rule="evenodd" d="M156 484H196V404H236V364H788V404H828V484H868V724H828V764H708V724H668V684H356V724H316V764H196V724H156Z
+             M292 444H364V508H428V580H364V644H292V580H228V508H292Z"/>
+    <path fill="#00e5f5" d="M584 548H608V524H664V548H688V604H664V628H608V604H584Z"/>
+    <path fill="#ff3983" d="M704 476H728V452H784V476H808V532H784V556H728V532H704Z"/>
   </g>
 </svg>
