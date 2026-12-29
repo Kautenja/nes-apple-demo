@@ -10,7 +10,9 @@
 #import <Foundation/Foundation.h>
 #import "emulator_wrapper.h"
 #include "include/emulator.hpp"
+#include <algorithm>
 #include <array>
+#include <cmath>
 #include <memory>
 
 // Use an extension on NESEmulator because we need to use Emulator,
@@ -21,8 +23,8 @@
     // A frame produces ~799 samples. Leave room for fractional resampling.
     std::array<int16_t, 1024> samples;
     NSUInteger sampleCount;
-    int speedQuarters;
-    unsigned fractionalCycles;
+    uint64_t clockHz;
+    uint64_t cycleRemainder;
 }
 @end
 
@@ -32,7 +34,7 @@
     self = [super init];
     if (self) {
         try {
-            speedQuarters = 4;
+            clockHz = NES::CLOCK_RATE;
             emulator = std::make_unique<NES::Emulator>();
             if (!emulator->load_game(romPath.fileSystemRepresentation)) return nil;
         } catch (...) {
@@ -70,9 +72,15 @@
     return port >= 0 && port < 2 ? emulator->get_controller(port) : nullptr;
 }
 
-- (void)setClockQuarters:(int)quarters {
-    speedQuarters = std::max(1, std::min(8, quarters));
-    emulator->set_clock_rate((NES::CLOCK_RATE * speedQuarters + 2) / 4);
+- (double)clockMultiplier {
+    return double(clockHz) / NES::CLOCK_RATE;
+}
+
+- (void)setClockMultiplier:(double)multiplier {
+    if (!std::isfinite(multiplier)) return;
+    const double speed = std::max(0.25, std::min(2.0, multiplier));
+    clockHz = std::lround(NES::CLOCK_RATE * speed);
+    emulator->set_clock_rate(clockHz);
 }
 
 - (void)setGain:(float)value channel:(unsigned int)channel {
@@ -80,7 +88,7 @@
 }
 
 - (void)reset {
-    fractionalCycles = 0;
+    cycleRemainder = 0;
     _playerPolled = NO;
     sampleCount = 0;
     emulator->reset();
@@ -105,9 +113,9 @@
 - (void)step {
     // Vary the CPU budget and resampler together. Keep the host timer and
     // PCM duration fixed, carrying fractional cycles into the next slice.
-    const auto budget = NES::CYCLES_PER_FRAME * speedQuarters + fractionalCycles;
-    fractionalCycles = budget % 4;
-    for (uint64_t cycle = 0; cycle < budget / 4; ++cycle)
+    const auto budget = NES::CYCLES_PER_FRAME * clockHz + cycleRemainder;
+    cycleRemainder = budget % NES::CLOCK_RATE;
+    for (uint64_t cycle = 0; cycle < budget / NES::CLOCK_RATE; ++cycle)
         emulator->cycle([] {});
     _playerPolled = emulator->take_player_poll();
     sampleCount = emulator->read_audio(samples.data(), samples.size());

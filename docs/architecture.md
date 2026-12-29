@@ -54,8 +54,9 @@ serialization and the composite video filter are omitted.
 ## Audio and frame timing
 
 The timer interval stays at 29,781 / 1,789,773 seconds. The CPU clock and
-cycle budget scale together in quarter steps. The bridge carries fractional
-cycles into the next tick so slow playback preserves input and audio timing.
+cycle budget scale continuously from 25% to 200%. The bridge uses the same
+whole-Hz clock for the CPU and audio resampler and carries fractional
+cycles into the next tick.
 Each
 [emulator cycle](../nes/include/emulator.hpp) advances the PPU
 three dots and the CPU and APU once. Mapper and APU interrupts share the

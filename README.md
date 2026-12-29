@@ -27,9 +27,10 @@ follows a button press through the bridge to the next frame.
 
 ## Clock and mixer
 
-Open the sliders button to adjust speed from 25% to 200% in 25% steps.
+Use the sliders button to adjust speed continuously from 25% to 200%.
 The clock also changes pitch. Each voice and the master output range from
 silence to 200%. Tap a voice name to solo it and tap again to hear the mix.
+Double-tap a slider (double-click on Mac) to return just that control to 100%.
 **Reset** restores normal speed and levels without restarting the game.
 Settings follow the current window across cartridge changes.
 

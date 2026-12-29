@@ -145,8 +145,8 @@ final class Console {
     private(set) var heldButtons: UInt8 = 0
     private(set) var inputGeneration = 0
 
-    var clockQuarters = 4 {
-        didSet { emulator?.setClockQuarters(Int32(clockQuarters)) }
+    var clockMultiplier = 1.0 {
+        didSet { emulator?.clockMultiplier = clockMultiplier }
     }
     var levels: [Float] = Array(repeating: 1, count: 6) {
         didSet { applyMix() }
@@ -163,7 +163,7 @@ final class Console {
     }
 
     func resetMix() {
-        clockQuarters = 4
+        clockMultiplier = 1.0
         solo = nil
         levels = Array(repeating: 1, count: 6)
     }
@@ -203,7 +203,7 @@ final class Console {
         error = nil
         machine.reset()
         emulator = machine
-        machine.setClockQuarters(Int32(clockQuarters))
+        machine.clockMultiplier = clockMultiplier
         applyMix()
         paused = false
         start()

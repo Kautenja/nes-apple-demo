@@ -54,8 +54,8 @@
 /// Whether player one was latched by the cartridge during the last step.
 @property (readonly, nonatomic) BOOL playerPolled;
 
-/// CPU speed in quarter steps, clamped to 1...8. Four is normal NTSC.
-- (void)setClockQuarters:(int)quarters;
+/// CPU speed relative to NTSC, clamped to 0.25...2.0.
+@property (nonatomic) double clockMultiplier;
 
 /// Linear gain 0...2 for pulse 1, pulse 2, triangle, noise, DMC and master (0...5).
 - (void)setGain:(float)value channel:(unsigned int)channel;

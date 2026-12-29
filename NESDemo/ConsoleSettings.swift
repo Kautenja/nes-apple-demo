@@ -23,6 +23,7 @@ struct ConsoleSettings: View {
                         clock
                         channel(5)
                         soloHint
+                        resetHint
                     }
                     VStack(spacing: 4) { voices }
                 }
@@ -35,7 +36,7 @@ struct ConsoleSettings: View {
                         soloHint
                         Divider()
                         channel(5)
-                        soloHint
+                        resetHint
                     }
                 }
             }
@@ -45,18 +46,28 @@ struct ConsoleSettings: View {
         .tint(.orange)
     }
 
+    private var resetHint: some View {
+        #if os(macOS)
+        let hint = Text("Double-click a slider to reset it.")
+        #else
+        let hint = Text("Double-tap a slider to reset it.")
+        #endif
+        return hint.font(.caption).foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     private var clock: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        let speed = console.clockMultiplier.formatted(.percent.precision(.fractionLength(0...1)))
+        return VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text("CPU clock").bold()
                 Spacer()
-                Text("\(console.clockQuarters * 25)%").monospacedDigit()
+                Text(speed).monospacedDigit()
             }
-            Slider(value: Binding(get: { Double(console.clockQuarters) },
-                                  set: { console.clockQuarters = Int($0) }),
-                   in: 1...8, step: 1)
+            Slider(value: $console.clockMultiplier, in: 0.25...2)
+                .resetOnDoubleTap { console.clockMultiplier = 1 }
                 .accessibilityLabel("CPU clock")
-                .accessibilityValue("\(console.clockQuarters * 25) percent")
+                .accessibilityValue(speed)
             Text("Speed and pitch change together.")
                 .font(.caption).foregroundStyle(.secondary)
         }
@@ -91,6 +102,7 @@ struct ConsoleSettings: View {
                 Text("Master").bold().frame(width: 92, alignment: .leading)
             }
             Slider(value: $console.levels[index], in: 0...2)
+                .resetOnDoubleTap { console.levels[index] = 1 }
                 .accessibilityLabel(names[index])
                 .accessibilityValue(percent(index))
             Text(percent(index)).font(.caption.monospacedDigit())
@@ -101,5 +113,13 @@ struct ConsoleSettings: View {
 
     private func percent(_ index: Int) -> String {
         "\(Int((console.levels[index] * 100).rounded()))%"
+    }
+}
+
+private extension View {
+    func resetOnDoubleTap(_ reset: @escaping () -> Void) -> some View {
+        contentShape(Rectangle())
+            .simultaneousGesture(TapGesture(count: 2).onEnded { reset() })
+            .accessibilityAction(named: Text("Reset to 100%")) { reset() }
     }
 }

@@ -89,8 +89,10 @@ if smokeTest {
     emu.step()
     precondition(emu.audioSampleCount > 0)
     // A fixed host time slice should produce the same duration at every speed.
-    for rate: Int32 in [1, 2, 3, 4, 5, 6, 7, 8] {
-        emu.setClockQuarters(rate)
+    precondition(emu.clockMultiplier == 1)
+    for rate in [0.25, 0.375, 0.731, 0.999, 1.0, 1.001, 1.2345, 1.875, 2.0] {
+        emu.clockMultiplier = rate
+        precondition(abs(emu.clockMultiplier - rate) < 0.000001)
         for _ in 0..<4 {
             emu.step()
             precondition((798...800).contains(emu.audioSampleCount))
