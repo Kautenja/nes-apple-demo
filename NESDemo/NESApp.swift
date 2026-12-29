@@ -7,9 +7,12 @@ import UniformTypeIdentifiers
 
 @main
 struct NESApp: App {
+    @State private var library = ROMLibrary()
+
     var body: some Scene {
         WindowGroup {
             ConsoleView()
+                .environment(library)
                 #if os(macOS)
                 .frame(minWidth: 540, minHeight: 440)
                 #endif
@@ -46,7 +49,7 @@ private struct ROMCommands: Commands {
 }
 #endif
 
-/// Retain a private copy for Restart after the file provider releases its URL.
+/// Stage a provider file until validation and transfer to the library.
 final class ImportedROM: Sendable {
     let title: String
     let url: URL
@@ -127,7 +130,7 @@ enum Demo: String, CaseIterable {
 /// The main actor owns the native buffers. Only immutable copies leave it.
 @MainActor @Observable
 final class Console {
-    private var imported: ImportedROM?
+    private(set) var imported: SavedROM?
     var title: String { imported?.title ?? demo.title }
     var importError: String?
     private var demo = Demo(rawValue: UserDefaults.standard.string(forKey: "Demo") ?? "") ?? .chaos
@@ -188,13 +191,30 @@ final class Console {
         install(machine)
     }
 
-    func load(_ rom: ImportedROM) {
+    func restoreDemo() {
+        load(demo)
+    }
+
+    func load(_ rom: SavedROM) {
         guard let machine = NESEmulator(romPath: rom.url.path) else {
-            importError = "The file is invalid or uses an unsupported cartridge layout."
+            importError = "Could not load \(rom.title). Try importing the file again."
             return
         }
         imported = rom
         install(machine)
+    }
+
+    func importROM(_ rom: ImportedROM, into library: ROMLibrary) {
+        guard let machine = NESEmulator(romPath: rom.url.path) else {
+            importError = "The file is invalid or uses an unsupported cartridge layout."
+            return
+        }
+        do {
+            imported = try library.save(staged: rom.url, title: rom.title)
+            install(machine)
+        } catch {
+            importError = "Could not save \(rom.title). \(error.localizedDescription)"
+        }
     }
 
     private func install(_ machine: NESEmulator) {

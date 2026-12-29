@@ -43,9 +43,14 @@ Choose **Open ROM…** in the controller menu and select an uncompressed
 `.nes` file in Files or the Mac file picker. You can also drop one file
 onto the console. On Mac, **File → Open ROM…** (⌘O) opens the picker.
 
-**Restart** reloads the window’s temporary copy. Choose any of the nine
-bundled demos to switch back. Imported files stay out of the demo list.
-If a file cannot load, the current cartridge stays in place.
+The app saves a copy in Application Support. Choose it under **Imported**
+in the cartridge menu, even after relaunching. All nine demos remain under
+**Bundled**. Different files with the same name get numbered copies.
+Invalid imports leave the current cartridge in place.
+
+To delete a copy, choose **Remove Imported ROM…** in the cartridge menu,
+select the title and confirm. Windows playing that ROM return to their
+previous bundled demo. The original file stays where you opened it.
 
 ## Cartridge support
 

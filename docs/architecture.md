@@ -10,12 +10,16 @@ the emulator, timer, held buttons, current frame and error state.
 On appearance the view loads the selected demo. The `Demo` launch default
 selects a bundled resource by name, falling back to Chaos Cartridge for
 an absent or unknown value. The picker and drop handler copy a selected
-`.nes` file into temporary storage while access is valid. The window keeps
-that copy for Restart and releases it when the cartridge changes.
+`.nes` file into temporary storage while access is valid. The console
+validates the staged copy by constructing a replacement machine. The
+shared [ROM library](../NESDemo/ROMLibrary.swift) then moves the copy
+into Application Support and rebuilds its menu list from disk on launch.
+Restart reads the saved file. Removing an entry returns each affected
+window to its last bundled demo.
 
-`Console.load` constructs the replacement machine before stopping the
-current one. On success it clears the frame, resets the new machine and
-resumes play. A failed import shows an alert and preserves the session.
+Only after loading and saving succeed does the console stop the current
+machine, clear the frame, reset the replacement and resume play. A failed
+import shows an alert and preserves the session.
 
 ## Input and lifecycle
 
