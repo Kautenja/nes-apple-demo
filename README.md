@@ -56,10 +56,15 @@ name get numbered copies. Invalid imports leave the current cartridge in place.
 
 ## Manage games
 
-Open the game library with the controller button. Search by title or filename
-and tap a game to play it. The controller icon marks the current game.
-Use the menu beside an import to rename it or remove its local copy.
-Renaming changes the display name and keeps the original filename searchable.
+Tap the controller button to open the game library. **Bundled** shows the
+ten demos with pixel art covers. **Imported** lists local copies. The library
+opens to the current game’s collection and marks it with a controller icon.
+Search within a collection and tap a game to play it.
+
+In **Imported**, open the menu beside a game and choose **Edit Game** to
+set its title, add searchable notes or choose a cover image from a file.
+The app saves a local thumbnail. The original filename stays searchable.
+Clear the title to restore it. Swipe a row or use its menu to remove a copy.
 
 To clean up several builds, search for their shared name, tap **Select**,
 then tap individual imports or **Select All**. Only matching imports are

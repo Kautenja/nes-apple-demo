@@ -31,7 +31,8 @@ populate its menu and load selections.
 
 ## Playing a demo
 
-Open the controller menu to select a demo. **Restart** reloads it.
+Tap the controller button and choose a demo under **Bundled**.
+**Restart** reloads it.
 **Pause** stops both picture and sound. The speaker button lets you mute
 audio while playing. **Pulse Bay** starts silent. Hold a note to hear it.
 In **Noise Department**, press **A** to trigger a sound.

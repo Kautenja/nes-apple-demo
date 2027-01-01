@@ -13,6 +13,9 @@ final class ROMLibrary {
     private let directory: URL
     private let defaults: UserDefaults
     private var names: [String: String]
+    private var notes: [String: String]
+    private static let notesKey = "ImportedROMNotes"
+    private(set) var artworkRevision = 0
     private static let namesKey = "ImportedROMNames"
     private(set) var entries: [SavedROM] = []
     private(set) var readError: String?
@@ -22,6 +25,7 @@ final class ROMLibrary {
         .appending(component: "ROMs"), defaults: UserDefaults = .standard) {
         self.directory = directory
         self.defaults = defaults
+        notes = defaults.dictionary(forKey: Self.notesKey) as? [String: String] ?? [:]
         names = defaults.dictionary(forKey: Self.namesKey) as? [String: String] ?? [:]
         do {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -41,8 +45,33 @@ final class ROMLibrary {
         names[entry.url.lastPathComponent] ?? entry.title
     }
 
+    func note(for entry: SavedROM) -> String {
+        notes[entry.url.lastPathComponent] ?? ""
+    }
+
+    func coverURL(for entry: SavedROM) -> URL {
+        directory.appending(component: "Covers").appending(component: entry.url.lastPathComponent + ".png")
+    }
+
+    /// Write the thumbnail first so a failed write leaves the editor's text uncommitted.
+    func update(_ entry: SavedROM, name: String, note: String, cover: Data?) throws {
+        guard entries.contains(entry) else { throw CocoaError(.fileNoSuchFile) }
+        let url = coverURL(for: entry)
+        if let cover {
+            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try cover.write(to: url, options: .atomic)
+        } else if FileManager.default.fileExists(atPath: url.path) {
+            try FileManager.default.removeItem(at: url)
+        }
+        artworkRevision += 1
+        let trimmed = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        notes[entry.url.lastPathComponent] = trimmed.isEmpty ? nil : trimmed
+        defaults.set(notes, forKey: Self.notesKey)
+        rename(entry, to: name)
+    }
+
     /// Keep filenames stable for duplicate detection, restart and other windows.
-    func rename(_ entry: SavedROM, to name: String) {
+    private func rename(_ entry: SavedROM, to name: String) {
         guard entries.contains(entry) else { return }
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         names[entry.url.lastPathComponent] = trimmed.isEmpty || trimmed == entry.title ? nil : trimmed
@@ -53,7 +82,7 @@ final class ROMLibrary {
     func matching(_ query: String) -> [SavedROM] {
         entries.filter {
             query.isEmpty || name(for: $0).localizedStandardContains(query) ||
-                $0.title.localizedStandardContains(query)
+                $0.url.lastPathComponent.localizedStandardContains(query) || note(for: $0).localizedStandardContains(query)
         }
     }
 
@@ -104,6 +133,10 @@ final class ROMLibrary {
         guard let index = entries.firstIndex(of: entry) else { return }
         try FileManager.default.removeItem(at: entries[index].url)
         entries.remove(at: index)
+        try? FileManager.default.removeItem(at: coverURL(for: entry))
+        if notes.removeValue(forKey: entry.url.lastPathComponent) != nil {
+            defaults.set(notes, forKey: Self.notesKey)
+        }
         if names.removeValue(forKey: entry.url.lastPathComponent) != nil {
             defaults.set(names, forKey: Self.namesKey)
         }

@@ -17,6 +17,7 @@
 		09AE3D76229B16360008C759 /* emulator_wrapper.mm in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3D75229B16360008C759 /* emulator_wrapper.mm */; };
 		09AE3DD4229B29560008C759 /* NESApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3DD3229B29550008C759 /* NESApp.swift */; };
 		09AE3DD6229B29560008C759 /* ConsoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3DD5229B29560008C759 /* ConsoleView.swift */; };
+		F1CCA206229B29560008C759 /* GameLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1CCA205229B29560008C759 /* GameLibrary.swift */; };
 		B77D0000CCDD998811000001 /* ConsoleSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77D0000CCDD998811000000 /* ConsoleSettings.swift */; };
 		B0C11006229B29560008C759 /* ControllerInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C11005229B29560008C759 /* ControllerInput.swift */; };
 		B0C12006229B29560008C759 /* ROMLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C12005229B29560008C759 /* ROMLibrary.swift */; };
@@ -46,6 +47,7 @@
 		A000E45447F8DDAB988A6992 /* ConsoleAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D01EE618E704103333BA0D0 /* ConsoleAudio.swift */; };
 		A1B2C3D4E5F60718293A4B50 /* NESApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3DD3229B29550008C759 /* NESApp.swift */; };
 		A1B2C3D4E5F60718293A4B51 /* ConsoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AE3DD5229B29560008C759 /* ConsoleView.swift */; };
+		F1CCA207E5F60718293A4B51 /* GameLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1CCA205229B29560008C759 /* GameLibrary.swift */; };
 		B77D0000CCDD998811000002 /* ConsoleSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77D0000CCDD998811000000 /* ConsoleSettings.swift */; };
 		B0C11007229B29560008C759 /* ControllerInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C11005229B29560008C759 /* ControllerInput.swift */; };
 		B0C12007229B29560008C759 /* ROMLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C12005229B29560008C759 /* ROMLibrary.swift */; };
@@ -110,6 +112,7 @@
 		09AE3DD1229B29550008C759 /* NES Demo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "NES Demo.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		09AE3DD3229B29550008C759 /* NESApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NESApp.swift; sourceTree = "<group>"; };
 		09AE3DD5229B29560008C759 /* ConsoleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleView.swift; sourceTree = "<group>"; };
+		F1CCA205229B29560008C759 /* GameLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameLibrary.swift; sourceTree = "<group>"; };
 		B77D0000CCDD998811000000 /* ConsoleSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleSettings.swift; sourceTree = "<group>"; };
 		B0C11005229B29560008C759 /* ControllerInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerInput.swift; sourceTree = "<group>"; };
 		B0C12005229B29560008C759 /* ROMLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ROMLibrary.swift; sourceTree = "<group>"; };
@@ -271,6 +274,7 @@
 			children = (
 				09AE3DD3229B29550008C759 /* NESApp.swift */,
 				09AE3DD5229B29560008C759 /* ConsoleView.swift */,
+				F1CCA205229B29560008C759 /* GameLibrary.swift */,
 				B77D0000CCDD998811000000 /* ConsoleSettings.swift */,
 				B0C11005229B29560008C759 /* ControllerInput.swift */,
 				B0C12005229B29560008C759 /* ROMLibrary.swift */,
@@ -516,6 +520,7 @@
 				09AE3E05229B2A130008C759 /* cpu.cpp in Sources */,
 				09AE3E06229B2A130008C759 /* emulator_wrapper.mm in Sources */,
 				09AE3DD6229B29560008C759 /* ConsoleView.swift in Sources */,
+				F1CCA206229B29560008C759 /* GameLibrary.swift in Sources */,
 				B77D0000CCDD998811000001 /* ConsoleSettings.swift in Sources */,
 				B0C11006229B29560008C759 /* ControllerInput.swift in Sources */,
 				B0C12006229B29560008C759 /* ROMLibrary.swift in Sources */,
@@ -533,6 +538,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1B2C3D4E5F60718293A4B51 /* ConsoleView.swift in Sources */,
+				F1CCA207E5F60718293A4B51 /* GameLibrary.swift in Sources */,
 				B77D0000CCDD998811000002 /* ConsoleSettings.swift in Sources */,
 				B0C11007229B29560008C759 /* ControllerInput.swift in Sources */,
 				B0C12007229B29560008C759 /* ROMLibrary.swift in Sources */,
