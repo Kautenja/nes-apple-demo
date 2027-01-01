@@ -11,13 +11,18 @@ struct SavedROM: Identifiable, Equatable {
 @MainActor @Observable
 final class ROMLibrary {
     private let directory: URL
+    private let defaults: UserDefaults
+    private var names: [String: String]
+    private static let namesKey = "ImportedROMNames"
     private(set) var entries: [SavedROM] = []
     private(set) var readError: String?
 
     init(directory: URL = URL.applicationSupportDirectory
         .appending(component: Bundle.main.bundleIdentifier ?? "NESDemo")
-        .appending(component: "ROMs")) {
+        .appending(component: "ROMs"), defaults: UserDefaults = .standard) {
         self.directory = directory
+        self.defaults = defaults
+        names = defaults.dictionary(forKey: Self.namesKey) as? [String: String] ?? [:]
         do {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             let files = try FileManager.default.contentsOfDirectory(
@@ -32,8 +37,28 @@ final class ROMLibrary {
         }
     }
 
+    func name(for entry: SavedROM) -> String {
+        names[entry.url.lastPathComponent] ?? entry.title
+    }
+
+    /// Keep filenames stable for duplicate detection, restart and other windows.
+    func rename(_ entry: SavedROM, to name: String) {
+        guard entries.contains(entry) else { return }
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        names[entry.url.lastPathComponent] = trimmed.isEmpty || trimmed == entry.title ? nil : trimmed
+        defaults.set(names, forKey: Self.namesKey)
+        sortEntries()
+    }
+
+    func matching(_ query: String) -> [SavedROM] {
+        entries.filter {
+            query.isEmpty || name(for: $0).localizedStandardContains(query) ||
+                $0.title.localizedStandardContains(query)
+        }
+    }
+
     private func sortEntries() {
-        entries.sort { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
+        entries.sort { name(for: $0).localizedStandardCompare(name(for: $1)) == .orderedAscending }
     }
 
     /// Consume a validated staging file without overwriting a namesake.
@@ -63,10 +88,25 @@ final class ROMLibrary {
         }
     }
 
-    func remove(_ entry: SavedROM, defaults: UserDefaults = .standard) throws {
+    func remove(_ selection: [SavedROM]) -> [String] {
+        var failures: [String] = []
+        for entry in selection {
+            do {
+                try remove(entry)
+            } catch {
+                failures.append("\(entry.title).nes — \(error.localizedDescription)")
+            }
+        }
+        return failures
+    }
+
+    func remove(_ entry: SavedROM) throws {
         guard let index = entries.firstIndex(of: entry) else { return }
         try FileManager.default.removeItem(at: entries[index].url)
         entries.remove(at: index)
+        if names.removeValue(forKey: entry.url.lastPathComponent) != nil {
+            defaults.set(names, forKey: Self.namesKey)
+        }
         Cartridge.imported(entry).forgetIfSelected(defaults: defaults)
     }
 }

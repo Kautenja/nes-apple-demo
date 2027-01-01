@@ -17,7 +17,7 @@ The app opens **Trash Dash** on first launch. After that it reopens the
 last bundled or imported cartridge you selected. If that cartridge is
 missing or cannot load, the app returns to **Trash Dash**.
 
-Use the controller menu to switch cartridges, **Pause** to suspend play
+Tap the controller button to switch cartridges, **Pause** to suspend play
 or **Restart** to reload the current cartridge. The speaker button mutes
 or restores the two pulse voices, triangle, noise and DMC sample playback
 together. If audio is unavailable, use the same button to retry. See the
@@ -43,7 +43,7 @@ diagonals and hold multiple buttons together.
 
 ## Open a ROM
 
-Choose **Open ROM…** in the controller menu and select an uncompressed
+Choose **Open ROM…** in the game library and select an uncompressed
 `.nes` file in Files or the Mac file picker. You can also drop one file
 onto the console. On Mac, **File → Open ROM…** (⌘O) opens the picker.
 
@@ -51,14 +51,21 @@ The app also registers as a viewer for `.nes` files. Open one from Files,
 Finder or another app’s share menu to import and play it. If another app
 opens `.nes` files by default on Mac, use **Open With** in Finder.
 
-The app saves a copy in Application Support. Choose it under **Imported**
-in the cartridge menu, even after relaunching. All ten demos remain under
-**Bundled**. Different files with the same name get numbered copies.
-Invalid imports leave the current cartridge in place.
+The app saves a copy in Application Support. Different files with the same
+name get numbered copies. Invalid imports leave the current cartridge in place.
 
-To delete a copy, choose **Remove Imported ROM…** in the cartridge menu,
-select the title and confirm. Windows playing that ROM return to
-**Trash Dash**. The original file stays where you opened it.
+## Manage games
+
+Open the game library with the controller button. Search by title or filename
+and tap a game to play it. The controller icon marks the current game.
+Use the menu beside an import to rename it or remove its local copy.
+Renaming changes the display name and keeps the original filename searchable.
+
+To clean up several builds, search for their shared name, tap **Select**,
+then tap individual imports or **Select All**. Only matching imports are
+selected. Changing the search clears the selection. Tap **Remove Selected**
+and confirm. Bundled games and original files stay intact. Windows playing
+a removed game return to **Trash Dash**.
 
 ## Cartridge support
 

@@ -7,7 +7,10 @@ struct ROMLibraryTests {
         let root = URL.temporaryDirectory.appending(component: UUID().uuidString)
         let directory = root.appending(component: "ROMs")
         defer { try? files.removeItem(at: root) }
-        let library = ROMLibrary(directory: directory)
+        let suite = "ROMLibraryTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let library = ROMLibrary(directory: directory, defaults: defaults)
         precondition(library.entries.isEmpty && library.readError == nil)
 
         let staged = root.appending(component: "staged.nes")
@@ -20,14 +23,11 @@ struct ROMLibraryTests {
         let second = try save(2)
         let duplicate = try save(1)
         precondition(duplicate == first && second.title == "Test Game (2)")
-        let reopened = ROMLibrary(directory: directory)
+        let reopened = ROMLibrary(directory: directory, defaults: defaults)
         precondition(reopened.entries.count == 2 && reopened.entries.contains(first))
         let bytes = try Data(contentsOf: first.url)
         precondition(bytes == Data([1]))
 
-        let suite = "ROMLibraryTests.\(UUID().uuidString)"
-        let defaults = UserDefaults(suiteName: suite)!
-        defer { defaults.removePersistentDomain(forName: suite) }
         func startup() -> Cartridge {
             Cartridge.startup(entries: reopened.entries, defaults: defaults)
         }
@@ -42,13 +42,27 @@ struct ROMLibraryTests {
         precondition(startup() == .imported(second))
 
         // A source outside the library must never be removed.
-        try reopened.remove(SavedROM(url: staged), defaults: defaults)
+        try reopened.remove(SavedROM(url: staged))
         precondition(files.fileExists(atPath: staged.path))
-        try reopened.remove(first, defaults: defaults)
+        try reopened.remove(first)
         precondition(!files.fileExists(atPath: first.url.path))
-        precondition(ROMLibrary(directory: directory).entries == [second])
+        precondition(ROMLibrary(directory: directory, defaults: defaults).entries == [second])
         precondition(startup() == .imported(second))
-        try reopened.remove(second, defaults: defaults)
+        reopened.rename(second, to: "  Nightly  ")
+        let restored = ROMLibrary(directory: directory, defaults: defaults)
+        precondition(restored.name(for: second) == "Nightly")
+        precondition(restored.matching("night") == [second])
+        precondition(restored.matching("game") == [second])
+        precondition(startup() == .imported(second))
+        let third = try reopened.save(staged: staged, title: "Other")
+        try Data([3]).write(to: staged)
+        let fourth = try reopened.save(staged: staged, title: "Nightly v2")
+        let failures = reopened.remove(reopened.matching("night"))
+        precondition(failures.isEmpty && reopened.entries == [third])
+        precondition(!files.fileExists(atPath: fourth.url.path))
+        try reopened.remove(third)
+        precondition(reopened.entries.isEmpty)
+        precondition(reopened.name(for: second) == second.title)
         precondition(startup() == .bundled(.trash))
 
         let namesake = SavedROM(url: directory.appending(component: "Orbit16.nes"))
@@ -56,7 +70,7 @@ struct ROMLibraryTests {
         precondition(Cartridge.startup(entries: [namesake], defaults: defaults) == .imported(namesake))
         precondition(startup() == .bundled(.trash))
         precondition(Cartridge.startup(entries: [namesake], defaults: defaults) == .bundled(.trash))
-        precondition(ROMLibrary(directory: directory).entries.isEmpty)
+        precondition(ROMLibrary(directory: directory, defaults: defaults).entries.isEmpty)
         print("ROM library persistence, selection, duplicate and removal tests passed")
     }
 }

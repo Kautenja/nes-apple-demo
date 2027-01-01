@@ -12,9 +12,220 @@ extension Pad {
     ]
 }
 
+private struct GameLibrary: View {
+    @Environment(ROMLibrary.self) private var library
+    @Environment(\.dismiss) private var dismiss
+    let current: Cartridge
+    let play: (Cartridge) -> Void
+    let openFile: () -> Void
+
+    @State private var query = ""
+    @State private var selecting = false
+    @State private var selected: Set<URL> = []
+    @State private var pending: [SavedROM] = []
+    @State private var failures: [String] = []
+    @State private var editing: SavedROM?
+    @State private var name = ""
+
+    var body: some View {
+        let imports = library.matching(query)
+        let demos = Demo.allCases.filter {
+            query.isEmpty || $0.title.localizedStandardContains(query) || $0.rawValue.localizedStandardContains(query)
+        }
+        NavigationStack {
+            List {
+                if !imports.isEmpty {
+                    Section("Imported (\(imports.count))") {
+                        ForEach(imports) { entry in
+                            importedRow(entry)
+                        }
+                    }
+                }
+                if !selecting && !demos.isEmpty {
+                    Section("Bundled") {
+                        ForEach(demos, id: \.self) { demo in
+                            gameButton(.bundled(demo), title: demo.title)
+                        }
+                    }
+                }
+            }
+            .overlay {
+                if imports.isEmpty && (selecting || demos.isEmpty) {
+                    ContentUnavailableView.search(text: query)
+                }
+            }
+            // Keep selection actions visible while filtering on compact screens.
+            .safeAreaInset(edge: .top) {
+                HStack {
+                    Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                    TextField("Search games", text: $query)
+                        .textFieldStyle(.plain)
+                        .autocorrectionDisabled()
+                        .submitLabel(.search)
+                    if !query.isEmpty {
+                        Button("Clear search", systemImage: "xmark.circle.fill") { query = "" }
+                            .labelStyle(.iconOnly)
+                            .buttonStyle(.plain)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .padding(10)
+                .background(.quaternary, in: RoundedRectangle(cornerRadius: 10))
+                .padding(.horizontal)
+                .padding(.vertical, 8)
+                .background(.bar)
+            }
+            #if !os(visionOS)
+            .scrollDismissesKeyboard(.immediately)
+            #endif
+            .navigationTitle(selecting ? "Select Imports" : "Games")
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(selecting ? "Cancel" : "Close") {
+                        if selecting {
+                            selecting = false
+                            selected.removeAll()
+                        } else {
+                            dismiss()
+                        }
+                    }
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    if selecting {
+                        Button(selected.count == imports.count ? "Deselect All" : "Select All") {
+                            selected = selected.count == imports.count ? [] : Set(imports.map(\.id))
+                        }
+                        .disabled(imports.isEmpty)
+                    } else if !library.entries.isEmpty {
+                        Button("Select") { selecting = true }
+                    }
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                Group {
+                    if selecting {
+                        Button(role: .destructive) {
+                            pending = imports.filter { selected.contains($0.id) }
+                        } label: {
+                            Label("Remove Selected (\(selected.count))", systemImage: "trash")
+                        }
+                        .disabled(selected.isEmpty)
+                    } else {
+                        Button("Open ROM…", systemImage: "folder", action: openFile)
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .padding()
+                .frame(maxWidth: .infinity)
+                .background(.bar)
+            }
+        }
+        #if os(macOS)
+        .frame(width: 480, height: 560)
+        #endif
+        .onChange(of: query) { selected.removeAll() }
+        .onChange(of: library.entries) {
+            selected.formIntersection(imports.map(\.id))
+            if library.entries.isEmpty { selecting = false }
+        }
+        .alert("Rename Game", isPresented: Binding(
+            get: { editing != nil }, set: { if !$0 { editing = nil } }
+        ), presenting: editing) { entry in
+            TextField(entry.title, text: $name)
+            Button("Save") { library.rename(entry, to: name) }
+            Button("Cancel", role: .cancel) {}
+        } message: { entry in
+            Text("Leave blank to use “\(entry.title)”.")
+        }
+        .alert(pending.count == 1 ? "Remove “\(pending.first?.title ?? "")”?" :
+                "Remove \(pending.count) imported games?", isPresented: Binding(
+            get: { !pending.isEmpty }, set: { if !$0 { pending = [] } }
+        ), presenting: pending) { entries in
+            Button("Remove", role: .destructive) {
+                failures = library.remove(entries)
+                selecting = false
+                selected.removeAll()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
+            Text("Only app copies will be deleted. Windows playing these games will return to Trash Dash.")
+        }
+        .alert("Could not remove some games", isPresented: Binding(
+            get: { !failures.isEmpty }, set: { if !$0 { failures = [] } }
+        )) {
+            Button("OK") {}
+        } message: {
+            Text(failures.joined(separator: "\n"))
+        }
+    }
+
+    private func importedRow(_ entry: SavedROM) -> some View {
+        HStack {
+            gameButton(.imported(entry), title: library.name(for: entry))
+            if !selecting {
+                Menu {
+                    Button("Rename", systemImage: "pencil") {
+                        name = library.name(for: entry)
+                        editing = entry
+                    }
+                    Button("Remove", systemImage: "trash", role: .destructive) { pending = [entry] }
+                } label: {
+                    Image(systemName: "ellipsis.circle").frame(width: 44, height: 44)
+                }
+                .accessibilityLabel("Actions for \(entry.title)")
+            }
+        }
+        .swipeActions(allowsFullSwipe: false) {
+            if !selecting {
+                Button("Remove", systemImage: "trash") { pending = [entry] }.tint(.red)
+            }
+        }
+    }
+
+    private func gameButton(_ game: Cartridge, title: String) -> some View {
+        Button {
+            if selecting, case .imported(let entry) = game {
+                if !selected.insert(entry.id).inserted { selected.remove(entry.id) }
+            } else {
+                play(game)
+            }
+        } label: {
+            HStack {
+                if selecting, case .imported(let entry) = game {
+                    let checked = selected.contains(entry.id)
+                    Image(systemName: checked ? "checkmark.circle.fill" : "circle")
+                        .foregroundStyle(checked ? Color.accentColor : .secondary)
+                        .accessibilityLabel(checked ? "Selected" : "Unselected")
+                }
+                VStack(alignment: .leading) {
+                    Text(title)
+                    if title != game.title {
+                        Text(game.title).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                Spacer()
+                if game == current {
+                    Image(systemName: "gamecontroller.fill")
+                        .foregroundStyle(.orange)
+                        .accessibilityLabel("Current game")
+                }
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
 struct ConsoleView: View {
     @Environment(ROMLibrary.self) private var library
-    @State private var pendingRemoval: SavedROM?
+    @State private var libraryOpen = false
+    @State private var importAfterDismiss = false
+    @State private var nextGame: Cartridge?
     @State private var console = Console()
     @Environment(\.scenePhase) private var phase
     @FocusState private var focused: Bool
@@ -57,43 +268,33 @@ struct ConsoleView: View {
         return true
     }
 
-    @ViewBuilder private var cartridgeMenu: some View {
-        Button("Open ROM…", systemImage: "folder") { choosingROM = true }
-        Section("Bundled") {
-            ForEach(Demo.allCases, id: \.self) { demo in
-                Button(demo.title) {
-                    console.select(.bundled(demo))
-                    focused = true
-                }
-            }
-        }
-        if !library.entries.isEmpty {
-            Section("Imported") {
-                ForEach(library.entries) { entry in
-                    Button(entry.title) {
-                        console.select(.imported(entry))
-                        focused = true
-                    }
-                }
-            }
-            Menu("Remove Imported ROM…", systemImage: "trash") {
-                ForEach(library.entries) { entry in
-                    Button(entry.title) { pendingRemoval = entry }
-                }
-            }
+    private var gameTitle: String {
+        if case .imported(let entry) = console.cartridge { return library.name(for: entry) }
+        return console.title
+    }
+
+    private func libraryDismissed() {
+        focused = true
+        if importAfterDismiss {
+            importAfterDismiss = false
+            choosingROM = true
+        } else if let game = nextGame {
+            nextGame = nil
+            if game != console.cartridge { console.select(game) }
         }
     }
 
     var body: some View {
         VStack(spacing: 8) {
             HStack {
-                Menu {
-                    cartridgeMenu
+                Button {
+                    libraryOpen = true
                 } label: {
-                    Label(console.title, systemImage: "gamecontroller.fill")
+                    Label(gameTitle, systemImage: "gamecontroller.fill")
                         .labelStyle(.titleAndIcon)
                         .font(.headline)
                 }
+                .accessibilityHint("Open game library")
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
                 Spacer(minLength: 0)
@@ -172,22 +373,15 @@ struct ConsoleView: View {
         // Open files in an existing window instead of starting another session.
         .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
         #endif
-        .confirmationDialog("Remove “\(pendingRemoval?.title ?? "")”?",
-                            isPresented: Binding(
-                                get: { pendingRemoval != nil },
-                                set: { if !$0 { pendingRemoval = nil } }
-                            ), titleVisibility: .visible, presenting: pendingRemoval) { entry in
-            Button("Remove", role: .destructive) {
-                do {
-                    try library.remove(entry)
-                } catch {
-                    console.importError = "Could not remove \(entry.title). \(error.localizedDescription)"
-                }
-                focused = true
+        .sheet(isPresented: $libraryOpen, onDismiss: libraryDismissed) {
+            GameLibrary(current: console.cartridge) { game in
+                nextGame = game
+                libraryOpen = false
+            } openFile: {
+                importAfterDismiss = true
+                libraryOpen = false
             }
-            Button("Cancel", role: .cancel) {}
-        } message: { _ in
-            Text("Only the app’s copy will be deleted. Windows playing it will return to Trash Dash.")
+            .preferredColorScheme(.dark)
         }
         .onChange(of: library.entries) { _, entries in
             if case .imported(let current) = console.cartridge, !entries.contains(current) {
