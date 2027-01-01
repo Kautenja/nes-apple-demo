@@ -31,6 +31,21 @@ struct ConsoleView: View {
         focused = true
     }
 
+    /// Import a file that another app or the system asked this app to open.
+    private func openFile(_ url: URL) {
+        finishImport(try? ImportedROM(url))
+        #if !os(macOS)
+        // Some apps hand over a copy in this container's inbox. The library
+        // has its own copy, so discard that one and leave other files alone.
+        let file = url.resolvingSymlinksInPath()
+        let home = URL.homeDirectory.resolvingSymlinksInPath()
+        if file.path.hasPrefix(home.path + "/"),
+           file.deletingLastPathComponent().lastPathComponent.hasSuffix("Inbox") {
+            try? FileManager.default.removeItem(at: file)
+        }
+        #endif
+    }
+
     private func dropROM(_ providers: [NSItemProvider]) -> Bool {
         guard providers.count == 1, let provider = providers.first else {
             finishImport(nil)
@@ -152,6 +167,11 @@ struct ConsoleView: View {
             let rom = try? ImportedROM(result.get())
             finishImport(rom)
         }
+        .onOpenURL(perform: openFile)
+        #if os(macOS)
+        // Open files in an existing window instead of starting another session.
+        .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
+        #endif
         .confirmationDialog("Remove “\(pendingRemoval?.title ?? "")”?",
                             isPresented: Binding(
                                 get: { pendingRemoval != nil },

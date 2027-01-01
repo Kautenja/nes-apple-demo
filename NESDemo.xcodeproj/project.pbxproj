@@ -112,6 +112,7 @@
 		B0C11005229B29560008C759 /* ControllerInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerInput.swift; sourceTree = "<group>"; };
 		B0C12005229B29560008C759 /* ROMLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ROMLibrary.swift; sourceTree = "<group>"; };
 		09AE3DDD229B29560008C759 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B0C12008229B29560008C759 /* Info-macOS.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-macOS.plist"; sourceTree = "<group>"; };
 		09AE3DE2229B29560008C759 /* NES Demo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "NES Demo.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		09AE3E15229B2CA20008C759 /* ChaosCartridge.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = ChaosCartridge.nes; sourceTree = "<group>"; };
 		09AE3E18229B4D370008C759 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -271,6 +272,7 @@
 				B0C11005229B29560008C759 /* ControllerInput.swift */,
 				B0C12005229B29560008C759 /* ROMLibrary.swift */,
 				09AE3DDD229B29560008C759 /* Info.plist */,
+				B0C12008229B29560008C759 /* Info-macOS.plist */,
 				09AE3E18229B4D370008C759 /* Assets.xcassets */,
 				1D01EE618E704103333BA0D0 /* ConsoleAudio.swift */,
 			);
@@ -594,7 +596,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -649,7 +651,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -767,6 +769,7 @@
 					"$(inherited)",
 					"$(SRCROOT)/nes/include/apu",
 				);
+				INFOPLIST_FILE = "NESDemo/Info-macOS.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -793,6 +796,7 @@
 					"$(inherited)",
 					"$(SRCROOT)/nes/include/apu",
 				);
+				INFOPLIST_FILE = "NESDemo/Info-macOS.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",

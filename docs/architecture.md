@@ -14,8 +14,10 @@ in the current app container. An explicit `-Demo` argument overrides the
 saved choice for that launch. Missing or unreadable cartridges and first
 launches default to Trash Dash.
 
-The picker and drop handler copy a selected `.nes` file into temporary
-storage while access is valid. The console
+The picker, drop handler and `onOpenURL` copy a selected `.nes` file into
+temporary storage while access is valid. Each platform's property list
+declares the `.nes` type so the system can offer the app for those files.
+On macOS an opened file goes to an existing window. The console
 validates the staged copy by constructing a replacement machine. The
 shared [ROM library](../NESDemo/ROMLibrary.swift) then moves the copy
 into Application Support and rebuilds its menu list from disk on launch.
