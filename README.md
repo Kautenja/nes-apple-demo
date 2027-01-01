@@ -47,6 +47,10 @@ Choose **Open ROM…** in the controller menu and select an uncompressed
 `.nes` file in Files or the Mac file picker. You can also drop one file
 onto the console. On Mac, **File → Open ROM…** (⌘O) opens the picker.
 
+The app also registers as a viewer for `.nes` files. Open one from Files,
+Finder or another app’s share menu to import and play it. If another app
+opens `.nes` files by default on Mac, use **Open With** in Finder.
+
 The app saves a copy in Application Support. Choose it under **Imported**
 in the cartridge menu, even after relaunching. All nine demos remain under
 **Bundled**. Different files with the same name get numbered copies.
