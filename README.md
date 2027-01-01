@@ -52,7 +52,7 @@ Finder or another app’s share menu to import and play it. If another app
 opens `.nes` files by default on Mac, use **Open With** in Finder.
 
 The app saves a copy in Application Support. Choose it under **Imported**
-in the cartridge menu, even after relaunching. All nine demos remain under
+in the cartridge menu, even after relaunching. All ten demos remain under
 **Bundled**. Different files with the same name get numbered copies.
 Invalid imports leave the current cartridge in place.
 
@@ -110,7 +110,7 @@ NES Apple Demo combines the original [MIT-licensed app code](docs/licenses/MIT.t
 with the RackNES core. The combined program uses the
 [GNU General Public License v3](LICENSE).
 
-The nine standalone demos use the [RackNES Cartridge License](ROMs/LicenseRef-RackNES-Cartridge.txt).
+The ten standalone demos use the [RackNES Cartridge License](ROMs/LicenseRef-RackNES-Cartridge.txt).
 The [launcher](ROMs/launcher/) uses GPL-3.0-or-later. See the
 [licensing guide](LICENSING.md) for component terms and attribution.
 

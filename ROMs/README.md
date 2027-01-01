@@ -1,8 +1,9 @@
 # RackNES demos
 
-All ten ROMs are unmodified copies from
-[RackNES](https://github.com/Arhythmetic-Units/RackNES/tree/cadf3615ab27d2a0064564506c54fceebc955b98/demos).
-The nine standalone cartridges use the [RackNES Cartridge License](LicenseRef-RackNES-Cartridge.txt).
+[Trash Dash and Trash Dash 3](https://github.com/Arhythmetic-Units/RackNES/tree/d3202a7120474bdd9cbc8f71ad37b9cd6219a245/demos)
+and the remaining [demos](https://github.com/Arhythmetic-Units/RackNES/tree/cadf3615ab27d2a0064564506c54fceebc955b98/demos)
+are unmodified copies from RackNES.
+The ten standalone cartridges use the [RackNES Cartridge License](LicenseRef-RackNES-Cartridge.txt).
 The launcher uses [GPL-3.0-or-later](launcher/LICENSE). Its
 [source and build script](launcher/) are included. With cc65 installed,
 run `python3 ROMs/launcher/build.py` from the repository root to rebuild
@@ -10,7 +11,7 @@ run `python3 ROMs/launcher/build.py` from the repository root to rebuild
 
 ## Cartridge support
 
-The app bundles seven NROM demos and two MMC3 games.
+The app bundles seven NROM demos and three MMC3 games.
 
 | Demo              | Launch name       |
 | ----------------- | ----------------- |
@@ -23,6 +24,7 @@ The app bundles seven NROM demos and two MMC3 games.
 | Radio 1985        | `Radio1985`       |
 | Raster Dreams     | `RasterDreams`    |
 | Trash Dash        | `TrashDash`       |
+| Trash Dash 3      | `TrashDash3`      |
 
 Only `Launcher.nes` stays outside the app. It relies on the RackNES host to
 populate its menu and load selections.

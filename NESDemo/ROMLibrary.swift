@@ -81,6 +81,7 @@ enum Demo: String, CaseIterable {
     case radio = "Radio1985"
     case raster = "RasterDreams"
     case trash = "TrashDash"
+    case trash3 = "TrashDash3"
 
     var title: String {
         switch self {
@@ -93,6 +94,7 @@ enum Demo: String, CaseIterable {
         case .radio: "Radio 1985"
         case .raster: "Raster Dreams"
         case .trash: "Trash Dash"
+        case .trash3: "Trash Dash 3"
         }
     }
 }

@@ -39,6 +39,7 @@
 		5F1D8A3722A3B099D5D14C09 /* apu_snapshot.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6D7AFC115FEBCD8BD01E9268 /* apu_snapshot.cpp */; };
 		6FD1EA87B80750B89FE2411C /* Blip_Buffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4194280B267DCC9B49E20A46 /* Blip_Buffer.cpp */; };
 		70933C045A900537C8C42769 /* TrashDash.nes in Resources */ = {isa = PBXBuildFile; fileRef = B54B6DBD2CB66F14110025F4 /* TrashDash.nes */; };
+		AB3903815A900537C8C42769 /* TrashDash3.nes in Resources */ = {isa = PBXBuildFile; fileRef = A71F01622CB66F14110025F4 /* TrashDash3.nes */; };
 		796E0F2EE2051065F38C4502 /* THIRD-PARTY.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0EA6B41B90E82CC9276545C8 /* THIRD-PARTY.txt */; };
 		83A346DECE0482EB599EE5E7 /* Blip_Buffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4194280B267DCC9B49E20A46 /* Blip_Buffer.cpp */; };
 		901EDDBFB807117105526CC9 /* LGPL-2.1.txt in Resources */ = {isa = PBXBuildFile; fileRef = 4004236E27FC15CFDE7A56CE /* LGPL-2.1.txt */; };
@@ -67,6 +68,7 @@
 		D2DF322B8B93FB98CF975731 /* Nes_Apu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8864D9BA312686F28CE9CE8B /* Nes_Apu.cpp */; };
 		D5AA50240952E044D98957F1 /* Nes_Apu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8864D9BA312686F28CE9CE8B /* Nes_Apu.cpp */; };
 		E673578AE81DDF9EB8D3C5E1 /* TrashDash.nes in Resources */ = {isa = PBXBuildFile; fileRef = B54B6DBD2CB66F14110025F4 /* TrashDash.nes */; };
+		DEA11379E81DDF9EB8D3C5E1 /* TrashDash3.nes in Resources */ = {isa = PBXBuildFile; fileRef = A71F01622CB66F14110025F4 /* TrashDash3.nes */; };
 		E89FF0D7E6D3F21C8DBCEC1B /* RasterDreams.nes in Resources */ = {isa = PBXBuildFile; fileRef = C8DA32490D1B7612D3421C73 /* RasterDreams.nes */; };
 		F7739C6A08F3D6309B70BD4E /* Blip_Buffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4194280B267DCC9B49E20A46 /* Blip_Buffer.cpp */; };
 		FD625B0CB56525CD856E6C00 /* apu_snapshot.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6D7AFC115FEBCD8BD01E9268 /* apu_snapshot.cpp */; };
@@ -142,6 +144,7 @@
 		A4F4CD674EC50703C45A9450 /* config.hpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.h; path = config.hpp; sourceTree = "<group>"; };
 		A7966A3134D91ACB43E2C690 /* Blip_Buffer.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Blip_Buffer.h; sourceTree = "<group>"; };
 		B54B6DBD2CB66F14110025F4 /* TrashDash.nes */ = {isa = PBXFileReference; includeInIndex = 1; path = TrashDash.nes; sourceTree = "<group>"; };
+		A71F01622CB66F14110025F4 /* TrashDash3.nes */ = {isa = PBXFileReference; includeInIndex = 1; path = TrashDash3.nes; sourceTree = "<group>"; };
 		C8DA32490D1B7612D3421C73 /* RasterDreams.nes */ = {isa = PBXFileReference; includeInIndex = 1; path = RasterDreams.nes; sourceTree = "<group>"; };
 		CA7D0000AABBCCDD00000000 /* BreakbeatBandit.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = BreakbeatBandit.nes; sourceTree = "<group>"; };
 		CA7D0000AABBCCDD00000010 /* NoiseDepartment.nes */ = {isa = PBXFileReference; lastKnownFileType = file; path = NoiseDepartment.nes; sourceTree = "<group>"; };
@@ -292,6 +295,7 @@
 				095005CA229B8E00003CAF8E /* LicenseRef-RackNES-Cartridge.txt */,
 				C8DA32490D1B7612D3421C73 /* RasterDreams.nes */,
 				B54B6DBD2CB66F14110025F4 /* TrashDash.nes */,
+				A71F01622CB66F14110025F4 /* TrashDash3.nes */,
 			);
 			path = ROMs;
 			sourceTree = "<group>";
@@ -459,6 +463,7 @@
 				17D9E970007274EF4C8DF88D /* THIRD-PARTY.txt in Resources */,
 				E89FF0D7E6D3F21C8DBCEC1B /* RasterDreams.nes in Resources */,
 				E673578AE81DDF9EB8D3C5E1 /* TrashDash.nes in Resources */,
+				DEA11379E81DDF9EB8D3C5E1 /* TrashDash3.nes in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -480,6 +485,7 @@
 				796E0F2EE2051065F38C4502 /* THIRD-PARTY.txt in Resources */,
 				11AB24063A430A6B03CE7DF2 /* RasterDreams.nes in Resources */,
 				70933C045A900537C8C42769 /* TrashDash.nes in Resources */,
+				AB3903815A900537C8C42769 /* TrashDash3.nes in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -20,7 +20,7 @@ including Nes_Snd_Emu and Blip_Buffer under
 ## Cartridges and launcher
 
 The [RackNES Cartridge License](ROMs/LicenseRef-RackNES-Cartridge.txt)
-covers the nine standalone games and instruments in [ROMs](ROMs/).
+covers the ten standalone games and instruments in [ROMs](ROMs/).
 It permits sharing complete, unmodified ROMs for free for noncommercial
 purposes. Include the cartridge license and retain all copyright and
 attribution notices. Earlier GPL grants remain valid.

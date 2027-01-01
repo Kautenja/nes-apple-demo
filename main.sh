@@ -5,7 +5,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 root="$PWD"
 project=NESDemo.xcodeproj
 derived="$root/.build/DerivedData"
-demos=(ChaosCartridge BitCrusher BreakbeatBandit NoiseDepartment Orbit16 PulseBay Radio1985 RasterDreams TrashDash)
+demos=(ChaosCartridge BitCrusher BreakbeatBandit NoiseDepartment Orbit16 PulseBay Radio1985 RasterDreams TrashDash TrashDash3)
 
 usage() {
     cat <<'EOF'
@@ -21,7 +21,8 @@ Usage: ./main.sh <command> [options]
   help                   Show this help
 
 Demo names: ChaosCartridge, BitCrusher, BreakbeatBandit,
-            NoiseDepartment, Orbit16, PulseBay, Radio1985, RasterDreams, TrashDash
+            NoiseDepartment, Orbit16, PulseBay, Radio1985, RasterDreams,
+            TrashDash, TrashDash3
 Without a demo, restore the last cartridge or start Trash Dash.
 Set SIMULATOR_UDID to select a specific booted simulator.
 Set IPHONEOS_DEPLOYMENT_TARGET to override the simulator default of 17.0.
